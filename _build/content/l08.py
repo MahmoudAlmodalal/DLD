@@ -33,12 +33,12 @@ LECTURE = {
         "تصميم دوائر المقارنة <span class='mono'>LT</span> و<span class='mono'>EQ</span> و<span class='mono'>GT</span> من جدول الحقيقة إلى الخريطة إلى بوابات فعلية.",
         "التمييز بين المبسّط <span class='en'>implicant</span> والمبسّط الأولي <span class='en'>prime implicant</span> والجوهري <span class='en'>essential</span>.",
         "استخدام الحالات غير المحددة <span class='mono'>X</span> لتكبير المجموعات وتقليل عدد الحدود، مع قبول أكثر من تغطية صحيحة.",
-        "تطبيق المثال <span class='mono'>f = Σm(4,5,6,12,13) + d(3,7,9)</span> والحصول على <span class='mono'>A'D + B'C'D</span> ثم <span class='mono'>A'D + C'D</span>.",
+        "تطبيق المثال <span class='mono'>f = Σm(4,5,6,12,13) + d(3,7,9)</span> والحصول على <span class='mono'>A'D + B'C'D</span> ثم <span class='mono'>A'D + C'D</span> — مع التنبيه إلى أن هذا المثال يرقّم الخانات بترتيب <span class='mono'>CDAB</span> (<span class='mono'>C</span> هو البت الأعلى) تماشياً مع السلايد، بخلاف بقية المحاضرة التي تستخدم <span class='mono'>ABCD</span>.",
     ],
     "pages": [
         {
             "title_ar": "خريطة أربعة متغيرات",
-            "title_en": "Four-input K-maps — 16 Minterms · slides 1–3",
+            "title_en": "Four-input K-maps — 16 Minterms · slides 2–3",
             "blocks": [
                 ("p", "لدالة لها أربعة مدخلات <span class='mono'>A, B, C, D</span> نحتاج <span class='mono'>16</span> خانة: صفوفها <span class='mono'>AB</span> وأعمدتها <span class='mono'>CD</span>، وكلاهما بالترتيب الرمادي <span class='mono'>00, 01, 11, 10</span>. القواعد هي نفسها في خريطة الثلاثة متغيرات، ولكن عدد الاحتمالات أكبر."),
                 ("cols", [
@@ -84,7 +84,7 @@ LECTURE = {
         },
         {
             "title_ar": "مثال التصميم — أقل من LT",
-            "title_en": "Design Example — LT (A<B) · slides 4–5",
+            "title_en": "Design Example — LT (A&lt;B) · slide 4",
             "blocks": [
                 ("p", "نقارن العددين الثنائيين <span class='mono'>AB</span> و<span class='mono'>CD</span> (كل منهما بتان). المخرج <span class='mono'>LT</span> يساوي 1 عندما يكون <span class='mono'>AB &lt; CD</span>. الآحاد عند <span class='mono'>m1, m2, m3, m6, m7, m11</span>."),
                 ("html", km(["00", "01", "11", "10"],
@@ -127,7 +127,7 @@ LECTURE = {
         },
         {
             "title_ar": "مثال التصميم — المساواة EQ",
-            "title_en": "Design Example — Equality · slides 4–5",
+            "title_en": "Design Example — Equality · slide 4",
             "blocks": [
                 ("p", "المخرج <span class='mono'>EQ</span> يساوي 1 إذا كان <span class='mono'>AB = CD</span>. في هذه الحالة تتطابق الأرقام: <span class='mono'>00=00</span> أو <span class='mono'>01=01</span> أو <span class='mono'>10=10</span> أو <span class='mono'>11=11</span>، أي عند <span class='mono'>m0, m5, m10, m15</span> فقط."),
                 ("html", km(["00", "01", "11", "10"],
@@ -171,7 +171,7 @@ LECTURE = {
         },
         {
             "title_ar": "مثال التصميم — أكبر من GT",
-            "title_en": "Design Example — Greater Than · slides 4–5",
+            "title_en": "Design Example — Greater Than · slide 4",
             "blocks": [
                 ("p", "المخرج <span class='mono'>GT</span> يساوي 1 عندما <span class='mono'>AB &gt; CD</span>. الآحاد عند <span class='mono'>m4, m8, m9, m12, m13, m14</span>. لاحظ أنها «معكوسة» مواقع آحاد <span class='mono'>LT</span> حول القطر، وهو تذكير بصري بأن المقارنة تعتمد على قيمة العددين لا على موضع الخانة وحده."),
                 ("html", km(["00", "01", "11", "10"],
@@ -213,7 +213,7 @@ LECTURE = {
         },
         {
             "title_ar": "الخطوات العملية للتنفيذ",
-            "title_en": "Physical Implementation — Table → Map → SOP → Gates · slides 6–7",
+            "title_en": "Physical Implementation — Table → Map → SOP → Gates · slide 5",
             "blocks": [
                 ("p", "التصميم العملي أربع خطوات متتالية: جدول الحقيقة، ثم الخريطة، ثم أبسط صيغة <span class='en'>SOP</span>، وأخيراً التنفيذ بالبوابات. نطبّقها هنا على دالة المساواة <span class='mono'>EQ</span>."),
                 ("ol", [
@@ -261,7 +261,7 @@ LECTURE = {
         },
         {
             "title_ar": "مثال تصغير رباعي المتغيرات",
-            "title_en": "Four-variable Reduction Example · slides 8–9",
+            "title_en": "Four-variable Reduction Example · slides 7–9, 13",
             "blocks": [
                 ("p", "هذا مثال السلايد الذي يختبر تغطية كل الآحاد مع تقليل عدد المستطيلات. الخريطة فيها إحدى عشرة خانة <span class='mono'>1</span>، والصيغة المعطاة تضم ستة حدود؛ المهم أن يتحقق الطالب من أن كل حد يغطي آحاداً فعلية."),
                 ("html", km(["00", "01", "11", "10"],
@@ -305,7 +305,7 @@ LECTURE = {
         },
         {
             "title_ar": "المبسّطات الأولية والجوهرية",
-            "title_en": "Prime & Essential Prime Implicants · slides 10–13",
+            "title_en": "Prime & Essential Prime Implicants · slides 7–9, 13",
             "blocks": [
                 ("p", "أي خانة <span class='mono'>1</span> أو مجموعة خانات تمثل حداً من حدود الدالة تُسمى مبسّطاً <span class='en'>implicant</span>. إذا كان المبسّط <b>أكبر ما يمكن</b> بحيث لا يمكن دمج معه متغير آخر فهو <b>أولي</b> <span class='en'>prime</span>. وإذا كان يغطي خانة لا يغطيها غيره فهو <b>جوهري</b> <span class='en'>essential</span>."),
                 ("cols", [
@@ -350,7 +350,7 @@ LECTURE = {
         },
         {
             "title_ar": "إجراء التغطية واختيار الحدود",
-            "title_en": "Covering Procedure · slides 14–16",
+            "title_en": "Covering Procedure · slides 13–14",
             "blocks": [
                 ("p", "الهدف مزدوج: تكبير كل مبسّط حتى يصبح أولياً لتقليل <b>حروف</b> الحد، ثم تغطية الخريطة بأقل عدد من المبسّطات لتقليل <b>عدد الحدود</b>. نبدأ دائماً بالمبسّطات الجوهرية."),
                 ("ol", [
@@ -360,15 +360,15 @@ LECTURE = {
                     "غطّ الخانات المتبقية بأقل عدد من الأوليات غير الجوهرية.",
                 ]),
                 ("html", km(["00", "01", "11", "10"],
-                            [("00", ["1", "1", "0", "4"]),
+                            [("00", ["1", "1", "0", "1"]),
                              ("01", ["0", "1", "1", "0"]),
                              ("11", ["0", "1", "1", "0"]),
-                             ("10", ["0", "0", "0", "2"])],
+                             ("10", ["0", "0", "0", "1"])],
                             corner="AB\\CD", groups=[[1, 1, 0, 4], [0, 3, 3, 0], [0, 3, 3, 0], [0, 0, 0, 2]])),
                 ("example", {"title": "اختيار التغطية النهائية", "en": "Essentials first", "steps": [
                     "الجوهريات: <span class='mono'>A'B'C'</span> و<span class='mono'>B'CD'</span> و<span class='mono'>BD</span> — تؤخذ مباشرة.",
                     "بعدها كل الآحاد مغطاة، فلا حاجة إلى <span class='mono'>A'B'D'</span>.",
-                    "لو أخذنا <span class='mono'>A'B'D'</span> بدل اثنين منهما لاحتجنا حداً إضافياً لتغطية <span class='mono'>m1</span>.",
+                    "لو أخذنا <span class='mono'>A'B'D'</span> بدل اثنين منهما لاحتجنا حدّين إضافيين لتغطية <span class='mono'>m1</span> و<span class='mono'>m10</span>.",
                     "الصيغة النهائية ثلاثة حدود فقط.",
                 ], "answer": "<span class='mono'>F = A'B'C' + B'CD' + BD</span>"}),
                 ("table", {"head": ["المرحلة", "العملية", "النتيجة"], "rows": [
@@ -396,8 +396,51 @@ LECTURE = {
             ],
         },
         {
+            "title_ar": "أمثلة السلايدات 10–12 و21 — تغطيات إضافية",
+            "title_en": "Extra Worked Maps — slides 10–12, 21",
+            "blocks": [
+                ("p", "نكمل هنا أمثلة السلايدات التي تُدرَّب على قراءة الخريطة واختيار المبسّطات الجوهرية، مع الانتباه إلى ترقيم الخانات في كل مثال."),
+                ("example", {"title": "السلايد 10 — <span class='mono'>F=Σ(0,2,3,5,7,8,9,10,11,13,15)</span>", "en": "Eleven minterms", "steps": [
+                    "نضع آحاداً في الخانات المذكورة ونبحث عن أكبر المستطيلات.",
+                    "المبسّطات الجوهرية: <span class='mono'>BD</span> و<span class='mono'>B'D'</span> — كل منهما يغطي خانة لا يغطيها غيره.",
+                    "صيغة أولى: <span class='mono'>F=BD+B'D'+CD+AD</span>.",
+                    "صيغة مكافئة: <span class='mono'>F=BD+B'D'+B'C+AD=BD+B'D'+B'C+AB'</span>.",
+                ], "answer": "<span class='mono'>F=BD+B'D'+B'C+AD</span> — الجوهريات BD وB'D'"}),
+                ("example", {"title": "السلايد 11 — زاوية <span class='mono'>CD\\AB</span>", "en": "Corner convention", "steps": [
+                    "الصفوف <span class='mono'>CD</span> والأعمدة <span class='mono'>AB</span> بترتيب غراي.",
+                    "المبسّطات الأولية: <span class='mono'>B'D · A'CD · BC' · ABC · ABD</span>.",
+                    "الجوهريات: <span class='mono'>B'D</span> و<span class='mono'>A'CD</span> و<span class='mono'>BC'</span>.",
+                    "الصيغة النهائية: <span class='mono'>F=B'D+A'CD+BC'+ABC</span>.",
+                ], "answer": "<span class='mono'>F=B'D+A'CD+BC'+ABC</span>"}),
+                ("example", {"title": "السلايد 12 — خريطة <span class='mono'>D1:0</span> و<span class='mono'>D3:2</span>", "en": "Different row/column labels", "steps": [
+                    "الصفوف تحمل <span class='mono'>D1</span> (ثابت 0) والأعمدة <span class='mono'>D3</span> (ثابت 2).",
+                    "نقرأ الحدود مباشرة من ثوابت الصف والعمود بعد حذف المتغيرات المتغيرة.",
+                    "الناتج: <span class='mono'>S_a = D̄₃D₁ + D̄₃D₂D̄₀ + D₃D̄₂D̄₁ + D₃D̄₂D̄₀</span>.",
+                ], "answer": "<span class='mono'>S_a = D̄₃D₁ + D̄₃D₂D̄₀ + D₃D̄₂D̄₁ + D₃D̄₂D̄₀</span>"}),
+                ("example", {"title": "السلايد 21 — مثالا <span class='mono'>S_a</span> و<span class='mono'>S_b</span>", "en": "Two outputs from one map", "steps": [
+                    "نفس ترقيم الصفوف <span class='mono'>D1:0</span> والأعمدة <span class='mono'>D3:2</span>.",
+                    "المخرج الأول: <span class='mono'>S_a = D₃ + D₂D₀ + D̄₂D̄₀ + D₁</span>.",
+                    "المخرج الثاني: <span class='mono'>S_b = D̄₂ + D₁D₀ + D̄₁D̄₀</span>.",
+                    "التحقق: كل حد يغطي مجموعة خانات متجاورة بقوة 2.",
+                ], "answer": "<span class='mono'>S_a=D₃+D₂D₀+D̄₂D̄₀+D₁ · S_b=D̄₂+D₁D₀+D̄₁D̄₀</span>"}),
+                ("drill", {"title": "تدريب سريع — أمثلة إضافية", "items": [
+                    ("الجوهريات في مثال السلايد 10", "<span class='mono'>BD · B'D'</span>"),
+                    ("صيغة السلايد 11", "<span class='mono'>B'D+A'CD+BC'+ABC</span>"),
+                    ("المخرج S في السلايد 14", "<span class='mono'>Σm(1,2,4,7)</span>"),
+                    ("المخرج C في السلايد 14", "<span class='mono'>Σm(3,5,6,7)</span>")]}),
+            ],
+            "traps": [
+                "خلط ترتيب <span class='mono'>ABCD</span> مع ترتيب <span class='mono'>CDAB</span> أو <span class='mono'>D3D2D1D0</span> داخل المثال نفسه.",
+                "اعتبار كل مبسّط أولي جوهرياً دون فحص الخانة وحيدة التغطية.",
+            ],
+            "memory": [
+                "الجوهريات تؤخذ قبل غير الجوهريات.",
+                "ترتيب الترقيم يُكتب فوق الخريطة قبل قراءة أي حد.",
+            ],
+        },
+        {
             "title_ar": "الحالات غير المحددة X",
-            "title_en": "Don't-care Conditions · slides 17–19",
+            "title_en": "Don't-care Conditions · slides 15–19",
             "blocks": [
                 ("p", "بعض تركيبات المتغيرات لا تحدث عملياً، أو لا يهمّ أن يكون المخرج فيها 0 أو 1. نضع فيها العلامة <span class='mono'>X</span> بدل 0 أو 1، ونسميها حالة غير محددة <span class='en'>don't care</span>. يجوز اعتبار <span class='mono'>X</span> واحداً إذا كان في مصلحة التصغير، وصفراً إذا تُرِك خارج الدائرة."),
                 ("cols", [
@@ -438,9 +481,9 @@ LECTURE = {
         },
         {
             "title_ar": "تصغير f مع وبدون حالات X",
-            "title_en": "Main Example — With and Without Don't Cares · slides 20–22",
+            "title_en": "Main Example — With and Without Don't Cares · slides 17, 20",
             "blocks": [
-                ("p", "المثال الأساسي: <span class='mono'>f(A,B,C,D) = Σm(4,5,6,12,13) + d(3,7,9)</span>. الخريطة هنا مرسومة بصفوف <span class='mono'>CD</span> وأعمدة <span class='mono'>AB</span> كما في السلايد؛ الآحاد عند <span class='mono'>m4,m5,m6,m12,m13</span> وغير المحددات عند <span class='mono'>m3,m7,m9</span>."),
+                ("p", "المثال الأساسي: <span class='mono'>f(A,B,C,D) = Σm(4,5,6,12,13) + d(3,7,9)</span>. الخريطة هنا مرسومة بصفوف <span class='mono'>CD</span> وأعمدة <span class='mono'>AB</span> كما في السلايد، أي أن ترقيم الخانات هو <span class='mono'>m = 8C + 4D + 2A + B</span> و<span class='mono'>C</span> هو البت الأعلى — وليس الترتيب <span class='mono'>ABCD</span> المستخدم في صفحات المقارنة. الآحاد عند <span class='mono'>m4,m5,m6,m12,m13</span> وغير المحددات عند <span class='mono'>m3,m7,m9</span>."),
                 ("html", '<div style="display:flex;gap:2mm;justify-content:space-around">'
                  '<div><div style="font-size:7pt;font-weight:800;text-align:center">بدون X</div>'
                  + km(["00", "01", "11", "10"],
@@ -486,7 +529,7 @@ LECTURE = {
         },
         {
             "title_ar": "تغطيات بديلة وخلاصة المحاضرة",
-            "title_en": "Alternative Covers & Lecture Summary · slides 23–23",
+            "title_en": "Alternative Covers & Lecture Summary · slides 19, 21–22",
             "blocks": [
                 ("p", "عند وجود حالات <span class='mono'>X</span> قد توجد أكثر من تغطية صحيحة للدالة نفسها؛ كلها مقبولة إذا غطّت كل الآحاد ولم تضع حداً يخص X وحده. نختم بمقارنة تغطيتين وردتا في السلايد."),
                 ("html", '<div style="display:flex;gap:2mm;justify-content:space-around">'
@@ -564,9 +607,9 @@ LECTURE = {
          "sol": "القاعدة <span class='mono'>4 − log2(8) = 4 − 3 = 1</span>؛ يُحذف ثلاثة متغيرات ويبقى متغير واحد."},
         {"cat": "CALC", "q": "في مثال المبسّطات، كم مبسّطاً جوهرياً توجد؟", "answers": ["3", "ثلاثة"], "ph": "عدد الجوهريات",
          "sol": "الجوهريات: <span class='mono'>A'B'C'</span> و<span class='mono'>B'CD'</span> و<span class='mono'>BD</span>؛ أما <span class='mono'>A'B'D'</span> فأولي غير جوهري."},
-        {"cat": "CALC", "q": "أكمل: في خريطة بصفوف <span class='mono'>CD</span> وأعمدة <span class='mono'>AB</span>، ما الحد الناتج عن الدمج بين الصفين <span class='mono'>01</span> و<span class='mono'>11</span>؟", "answers": ["A'D"],
+        {"cat": "CALC", "q": "أكمل: في خريطة بصفوف <span class='mono'>CD</span> وأعمدة <span class='mono'>AB</span>، ما الحد الناتج عن الدمج بين الصفين <span class='mono'>01</span> و<span class='mono'>11</span> في العمودين <span class='mono'>AB=00</span> و<span class='mono'>01</span>؟", "answers": ["A'D"],
          "ph": "مثال: A'D",
-         "sol": "الصفان لهما <span class='mono'>D=1</span> و<span class='mono'>A=0</span>، ويتغير <span class='mono'>C</span> ⇒ <span class='mono'>A'D</span>."},
+         "sol": "الصفان لهما <span class='mono'>D=1</span> ويتغير <span class='mono'>C</span>، والعمودان لهما <span class='mono'>A=0</span> ويتغير <span class='mono'>B</span> ⇒ <span class='mono'>A'D</span>."},
         {"cat": "CALC", "q": "بعد استخدام <span class='mono'>X</span> عند <span class='mono'>m7</span>، اكتب الحدّين النهائيين للدالة f.", "answers": ["A'D+C'D", "A'D + C'D"], "ph": "A'D + ...",
          "sol": "يصبح الصف <span class='mono'>C=0,D=1</span> مستطيلاً كاملاً ⇒ <span class='mono'>C'D</span>، ومع <span class='mono'>A'D</span> الناتج <span class='mono'>A'D + C'D</span>."},
 
@@ -587,7 +630,7 @@ LECTURE = {
          "sol": "الآحاد عند <span class='mono'>0,5,10,15</span> ولا تتجاور؛ لذا أربعة حدود من أربعة حروف."},
         {"cat": "DESIGN", "q": "صمّم أبسط صيغة لـ <span class='mono'>f = Σm(4,5,6,12,13) + d(3,7,9)</span> مستفيداً من حالات <span class='mono'>X</span>.", "answers": ["A'D+C'D"], "ph": "A'D + ...",
          "sol": "نستخدم <span class='mono'>X</span> عند <span class='mono'>m7</span> لتكوين <span class='mono'>C'D</span>، فتصبح <span class='mono'>A'D + C'D</span>."},
-        {"cat": "DESIGN", "q": "اكتب خطوات taking المبسّطات الجوهرية في المثال ثم النتيجة النهائية.", "answers": ["A'B'C'+B'CD'+BD"], "ph": "ثلاثة حدود",
+        {"cat": "DESIGN", "q": "اكتب خطوات أخذ المبسّطات الجوهرية في المثال ثم النتيجة النهائية.", "answers": ["A'B'C'+B'CD'+BD"], "ph": "ثلاثة حدود",
          "sol": "نرسم الأوليات، نحدد الجوهريات الثلاثة، ثم نجد أن تغطية الآحاد كاملة فلا نضيف <span class='mono'>A'B'D'</span>."},
 
         {"cat": "TRAP", "q": "طالب كتب <span class='mono'>f = A'D + B'C'D</span> كإجابة نهائية رغم وجود <span class='mono'>d(3,7,9)</span>. صحّح له.", "answers": ["A'D+C'D"], "ph": "الصيغة الصحيحة",

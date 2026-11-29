@@ -174,7 +174,7 @@ table.met-table tr.hl-green td { background: var(--green-soft); color: #14532D; 
 .quiz-solution { display: none; background: var(--green-soft); border: 1px solid var(--green-border); border-radius: 7px; padding: 7px 10px; font-size: 0.77rem; color: var(--navy); line-height: 1.65; }
 .show-solutions .quiz-solution, .quiz-card.reveal-one .quiz-solution { display: block; }
 @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .roadmap-grid, .exam-footer-grid, .lab-result-grid, .mcq-options { grid-template-columns: 1fr; } .cover-title-ar { font-size: 1.55rem; } .page-header { flex-wrap: wrap; justify-content: center; text-align: center; } }
-@media print { @page { size: A4 portrait; margin: 0; } body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
+@media print { body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
 .ltr, .topic-pill, .lec-pill, .page-pill, .sec-sub, .roadmap-card p, svg { direction: ltr; unicode-bidi: isolate; }
 .ov { display: inline-block; border-top: 1.6px solid currentColor; line-height: 1.04; padding-top: 1px; margin: 0 0.5px; }
 .action-btn.amber-btn { background: var(--amber); color: #fff; }
@@ -315,7 +315,7 @@ table.met-table tr.dc-row td { background: var(--amber-soft); font-weight: 800; 
 .box-tag.purple { background: var(--purple); }
 table.met-table th.sub-th { background: #1E3A5F; font-size: 0.72rem; }
 table.met-table tr.bad-row td { background: var(--red-soft); color: var(--red); font-weight: 800; }
-.tbl-ltr { direction: ltr; font-family: var(--font-mono); }
+.tbl-ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
 .kmap-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px; text-align: center; }
 .kmap-card-eq { margin-top: 4px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--navy); direction: ltr; }
 .student-only-note { font-size: 0.72rem; color: var(--text-muted); }
@@ -492,6 +492,26 @@ body:not(.show-solutions) .solutions-only { display:none; }
   a { text-decoration:none; color:inherit; }
 }
 
+
+/* === FINAL A4 PRINT OVERRIDES (single source of truth) === */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .global-toolbar, .toolbar, .no-print, .doc-nav, .q-toolbar, .lab-btn, .lab-tabs,
+  .mini-sol-btn, .mcq-opt input, .lab-card input, .lab-card select, .lab-card textarea,
+  .quiz-card textarea, .lab-card .lab-out { display:none !important; }
+  #docBody, .pages-wrapper { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  .a4-page, .chapter, .unified-section { display:block !important; width:auto !important; max-width:100% !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; break-inside:auto !important; page-break-inside:auto !important; break-after:auto !important; page-break-after:auto !important; }
+  .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
+  .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
+  .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
+  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .solutions-only { display:none !important; }
+  body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
+  .quiz-solution { display:none !important; }
+  body.mode-answers .quiz-solution, body.show-solutions .quiz-solution { display:block !important; }
+  a { text-decoration:none; color:inherit; }
+}
 </style>
 </head>
 <body>
@@ -599,7 +619,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                   كل متغير ثنائي (<span class="ltr">A, B, C, x, y, z</span>) يأخذ إحدى قيمتين فقط: <span class="mono">0</span> أو <span class="mono">1</span>، وتُسمى الخانة الواحدة <strong>بت (<span class="ltr">bit = Binary Digit</span>)</strong>. إلكترونياً تُستخدم مجالات جهد (<span class="ltr">Voltage Ranges</span>) لتمثيل <span class="ltr">HIGH (1)</span> و <span class="ltr">LOW (0)</span>، وتفصل بينهما منطقة محظورة <strong>غير صالحة (<span class="ltr">Invalid / Undefined</span>)</strong>.
                 </p>
                 <div class="svg-box">
-                  <svg viewbox="0 0 340 165" width="320" height="155" aria-label="مستويات الجهد المنطقي">
+                  <svg viewBox="0 0 340 165" width="320" height="155" aria-label="مستويات الجهد المنطقي">
                     <rect x="0" y="0" width="340" height="165" fill="#FFFFFF"></rect>
                     <!-- Y axis -->
                     <line x1="65" y1="15" x2="65" y2="152" stroke="#0B2545" stroke-width="2"></line>
@@ -655,7 +675,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="section-content">
             <div class="grid-2">
               <div class="svg-box">
-                <svg viewbox="0 0 360 135" width="340" height="128" aria-label="الموجة الدورية ومخطط التوقيت">
+                <svg viewBox="0 0 360 135" width="340" height="128" aria-label="الموجة الدورية ومخطط التوقيت">
                   <rect x="0" y="0" width="360" height="135" fill="#fff"></rect>
                   <text x="10" y="28" font-family="Inter" font-size="10" font-weight="800" fill="#0B2545">CLK</text>
                   <polyline points="42,35 62,35 62,12 102,12 102,35 142,35 142,12 182,12 182,35 222,35 222,12 262,12 262,35 302,35 302,12 342,12" fill="none" stroke="#0B2545" stroke-width="2.2"></polyline>
@@ -919,7 +939,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="section-content">
             <div class="grid-2">
               <div class="svg-box">
-                <svg viewbox="0 0 360 150" width="340" height="142" aria-label="خريطة مسارات التحويل بين الأنظمة">
+                <svg viewBox="0 0 360 150" width="340" height="142" aria-label="خريطة مسارات التحويل بين الأنظمة">
                   <rect x="0" y="0" width="360" height="150" fill="#fff"></rect>
                   <!-- Nodes -->
                   <rect x="135" y="10" width="90" height="34" rx="8" fill="#0B2545"></rect>
@@ -1361,7 +1381,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               </div>
               <div style="display:flex; flex-direction:column; gap:8px;">
                 <div class="svg-box">
-                  <svg viewbox="0 0 330 118" width="315" height="112" aria-label="مخطط شريحة 7408 IC">
+                  <svg viewBox="0 0 330 118" width="315" height="112" aria-label="مخطط شريحة 7408 IC">
                     <rect x="0" y="0" width="330" height="118" fill="#fff"></rect>
                     <rect x="40" y="22" width="250" height="72" rx="6" fill="#F1F5F9" stroke="#0B2545" stroke-width="2"></rect>
                     <path d="M40,48 A10,10 0 0,1 40,68" fill="#CBD5E1" stroke="#0B2545" stroke-width="1.6"></path>
@@ -1459,7 +1479,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card">
                 <div class="gate-head"><span class="gate-name">AND Gate</span><span class="gate-eq">X = A · B</span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 150 62" width="138" height="56" aria-label="AND Gate">
+                  <svg viewBox="0 0 150 62" width="138" height="56" aria-label="AND Gate">
                     <line x1="12" y1="20" x2="48" y2="20" stroke="#0B2545" stroke-width="2"></line>
                     <line x1="12" y1="42" x2="48" y2="42" stroke="#0B2545" stroke-width="2"></line>
                     <path d="M48,10 L76,10 A21,21 0 0,1 76,52 L48,52 Z" fill="#EAF3FC" stroke="#0B2545" stroke-width="2.2"></path>
@@ -1480,7 +1500,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card">
                 <div class="gate-head"><span class="gate-name">OR Gate</span><span class="gate-eq">X = A + B</span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 150 62" width="138" height="56" aria-label="OR Gate">
+                  <svg viewBox="0 0 150 62" width="138" height="56" aria-label="OR Gate">
                     <line x1="12" y1="20" x2="53" y2="20" stroke="#0B2545" stroke-width="2"></line>
                     <line x1="12" y1="42" x2="53" y2="42" stroke="#0B2545" stroke-width="2"></line>
                     <path d="M44,10 Q64,10 98,31 Q64,52 44,52 Q58,31 44,10 Z" fill="#EAF3FC" stroke="#0B2545" stroke-width="2.2"></path>
@@ -1501,7 +1521,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card">
                 <div class="gate-head"><span class="gate-name">NOT (Inverter)</span><span class="gate-eq">X = <span class="overline">A</span></span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 150 62" width="138" height="56" aria-label="NOT Gate">
+                  <svg viewBox="0 0 150 62" width="138" height="56" aria-label="NOT Gate">
                     <line x1="16" y1="31" x2="50" y2="31" stroke="#0B2545" stroke-width="2"></line>
                     <polygon points="50,12 50,50 88,31" fill="#EAF3FC" stroke="#0B2545" stroke-width="2.2"></polygon>
                     <circle cx="94" cy="31" r="5" fill="#fff" stroke="#0B2545" stroke-width="2.2"></circle>
@@ -1535,7 +1555,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card universal">
                 <div class="gate-head"><span class="gate-name">NAND (Universal ★)</span><span class="gate-eq">X = <span class="overline">A·B</span></span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 165 62" width="150" height="54" aria-label="NAND Gate">
+                  <svg viewBox="0 0 165 62" width="150" height="54" aria-label="NAND Gate">
                     <line x1="12" y1="20" x2="48" y2="20" stroke="#0B2545" stroke-width="2"></line>
                     <line x1="12" y1="42" x2="48" y2="42" stroke="#0B2545" stroke-width="2"></line>
                     <path d="M48,10 L76,10 A21,21 0 0,1 76,52 L48,52 Z" fill="#E8F8EE" stroke="#0B2545" stroke-width="2.2"></path>
@@ -1552,7 +1572,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card universal">
                 <div class="gate-head"><span class="gate-name">NOR (Universal ★)</span><span class="gate-eq">X = <span class="overline">A+B</span></span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 165 62" width="150" height="54" aria-label="NOR Gate">
+                  <svg viewBox="0 0 165 62" width="150" height="54" aria-label="NOR Gate">
                     <line x1="12" y1="20" x2="53" y2="20" stroke="#0B2545" stroke-width="2"></line>
                     <line x1="12" y1="42" x2="53" y2="42" stroke="#0B2545" stroke-width="2"></line>
                     <path d="M44,10 Q64,10 98,31 Q64,52 44,52 Q58,31 44,10 Z" fill="#E8F8EE" stroke="#0B2545" stroke-width="2.2"></path>
@@ -1569,7 +1589,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card">
                 <div class="gate-head"><span class="gate-name">XOR (Exclusive-OR)</span><span class="gate-eq">X = A ⊕ B</span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 165 62" width="150" height="54" aria-label="XOR Gate">
+                  <svg viewBox="0 0 165 62" width="150" height="54" aria-label="XOR Gate">
                     <line x1="12" y1="20" x2="50" y2="20" stroke="#0B2545" stroke-width="2"></line>
                     <line x1="12" y1="42" x2="50" y2="42" stroke="#0B2545" stroke-width="2"></line>
                     <path d="M40,10 Q54,31 40,52" fill="none" stroke="#0B2545" stroke-width="2.2"></path>
@@ -1586,7 +1606,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="gate-card">
                 <div class="gate-head"><span class="gate-name">XNOR (Comparator)</span><span class="gate-eq">X = <span class="overline">A ⊕ B</span></span></div>
                 <div class="svg-box" style="padding:4px;">
-                  <svg viewbox="0 0 165 62" width="150" height="54" aria-label="XNOR Gate">
+                  <svg viewBox="0 0 165 62" width="150" height="54" aria-label="XNOR Gate">
                     <line x1="12" y1="20" x2="50" y2="20" stroke="#0B2545" stroke-width="2"></line>
                     <line x1="12" y1="42" x2="50" y2="42" stroke="#0B2545" stroke-width="2"></line>
                     <path d="M40,10 Q54,31 40,52" fill="none" stroke="#0B2545" stroke-width="2.2"></path>
@@ -1654,7 +1674,7 @@ Ch1: 1's complement has TWO zeros (+0 and -0); 2's complement has ONE zero and r
 </div>
 
 <div class="cheat-grid"><div class="cheat-card"><h3>① القوى والأساسات — Powers &amp; Bases</h3>
-    <table><tr><th>Base</th><th>Symbols</th><th>Group bits</th></tr>
+    <table dir="ltr" class="tbl-ltr"><tr><th>Base</th><th>Symbols</th><th>Group bits</th></tr>
       <tr><td>Binary (2)</td><td>0,1</td><td>1</td></tr>
       <tr><td>Octal (8)</td><td>0–7</td><td>3</td></tr>
       <tr><td>Decimal (10)</td><td>0–9</td><td>—</td></tr>
@@ -1692,7 +1712,7 @@ Gray 1010 → Binary 1100</span>
   </div>
 
   <div class="cheat-card"><h3>④ الأعداد الموقّعة — Signed Numbers</h3>
-    <table><tr><th>Type</th><th>Range (n bits)</th><th>Zeros</th></tr>
+    <table dir="ltr" class="tbl-ltr"><tr><th>Type</th><th>Range (n bits)</th><th>Zeros</th></tr>
       <tr><td>Sign-magnitude</td><td>−(2^(n−1)−1) … +(2^(n−1)−1)</td><td>two</td></tr>
       <tr><td>1's complement</td><td>−(2^(n−1)−1) … +(2^(n−1)−1)</td><td>two</td></tr>
       <tr><td>2's complement</td><td>−2^(n−1) … +(2^(n−1)−1)</td><td>one</td></tr></table>

@@ -76,38 +76,45 @@ LECTURE = {
         },
         {
             "title_ar": "الترميز العشري الثنائي BCD",
-            "title_en": "Binary Coded Decimal — slides 3–4",
+            "title_en": "Binary Coded Decimal — slides 4–5",
             "blocks": [
-                ("p", "يمثّل <span class='en'>Binary Coded Decimal</span> كل <b>رقم عشري</b> بأربع بتات مستقلة. فالعدد <span class='mono'>329₁₀</span> يُكتب <span class='mono'>0011 0010 1001</span>؛ لأن 3⇒<span class='mono'>0011</span> و2⇒<span class='mono'>0010</span> و9⇒<span class='mono'>1001</span>. هذا <b>ليس</b> نفسه <span class='mono'>001100101001₂</span>، فذاك تمثيل ثنائي كامل للعدد كله. السبب في استخدام <span class='en'>BCD</span> هو أن الإنسان يفكر عشرياً بينما الآلة تتعامل ثنائياً."),
+                ("p", "يمثّل <span class='en'>Binary Coded Decimal</span> كل <b>رقم عشري</b> بأربع بتات مستقلة. فالعدد <span class='mono'>329₁₀</span> يُكتب <span class='mono'>0011 0010 1001</span>؛ لأن 3⇒<span class='mono'>0011</span> و2⇒<span class='mono'>0010</span> و9⇒<span class='mono'>1001</span>. هذا <b>ليس</b> نفسه <span class='mono'>001100101001₂</span> — نفس نمط البتات إذا قرئ كعدد ثنائي يعطي <span class='mono'>809₁₀</span>؛ أما التمثيل الثنائي الكامل لـ <span class='mono'>329₁₀</span> فهو <span class='mono'>101001001₂</span>. السبب في استخدام <span class='en'>BCD</span> هو أن الإنسان يفكر عشرياً بينما الآلة تتعامل ثنائياً."),
                 ("example", {"title": "سلايد 3 — فكّ الترميز 0011 0010 1001", "en": "BCD → decimal", "steps": [
                     "قسّم السلسلة إلى مجموعات من أربع بتات من اليسار: <span class='mono'>0011 | 0010 | 1001</span>.",
                     "ترجم كل مجموعة: <span class='mono'>0011=3</span>، <span class='mono'>0010=2</span>، <span class='mono'>1001=9</span>.",
                     "اكتب الأرقام متجاورة: <span class='mono'>329₁₀</span>.",
                 ], "answer": "<span class='mono'>0011 0010 1001</span> في <span class='en'>BCD</span> = <span class='mono'>329₁₀</span>", "warn": "لا تحسب المجموعة كوزن <span class='mono'>8,4,2,1</span> للعدد كله؛ كل مجموعة رقم منفصل."}),
-                ("table", {"head": ["Digit", "BCD", "Digit", "BCD"], "rows": [
-                    ["0", "<span class='mono'>0000</span>", "5", "<span class='mono'>0101</span>"],
-                    ["1", "<span class='mono'>0001</span>", "6", "<span class='mono'>0110</span>"],
-                    ["2", "<span class='mono'>0010</span>", "7", "<span class='mono'>0111</span>"],
-                    ["3", "<span class='mono'>0011</span>", "8", "<span class='mono'>1000</span>"],
-                    ["4", "<span class='mono'>0100</span>", "9", "<span class='mono'>1001</span>"],
-                ], "cls": "compact", "widths": ["16%", "34%", "16%", "34%"]}),
+                ("cols", [
+                    [("table", {"head": ["Dec", "Bin", "Oct", "Hex", "BCD"], "rows": [
+                        ["0", "0000", "0", "0", "0000"], ["1", "0001", "1", "1", "0001"],
+                        ["2", "0010", "2", "2", "0010"], ["3", "0011", "3", "3", "0011"],
+                        ["4", "0100", "4", "4", "0100"], ["5", "0101", "5", "5", "0101"],
+                        ["6", "0110", "6", "6", "0110"], ["7", "0111", "7", "7", "0111"],
+                    ], "cls": "compact", "widths": ["14%", "26%", "16%", "16%", "28%"]})],
+                    [("table", {"head": ["Dec", "Bin", "Oct", "Hex", "BCD"], "rows": [
+                        ["8", "1000", "10", "8", "1000"], ["9", "1001", "11", "9", "1001"],
+                        ["10", "1010", "12", "A", "0001 0000"], ["11", "1011", "13", "B", "0001 0001"],
+                        ["12", "1100", "14", "C", "0001 0010"], ["13", "1101", "15", "D", "0001 0011"],
+                        ["14", "1110", "16", "E", "0001 0100"], ["15", "1111", "17", "F", "0001 0101"],
+                    ], "cls": "compact", "widths": ["14%", "26%", "16%", "16%", "28%"]})],
+                ], "1fr 1fr"),
                 ("svg", """<svg viewBox="0 0 660 168" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
-<text x="18" y="20" fill="#0B2545" font-size="10.5" font-weight="700" font-family="Inter">BCD-to-seven-segment: the code 0011 lights segments a b c d g = digit 3</text>
+<text x="18" y="20" fill="#0B2545" font-size="10.5" font-weight="700" font-family="Inter">Seven-segment display: pins A–G and GND are driven from BCD (all seven segments lit = digit 8)</text>
 <polygon points="52,42 118,42 130,50 130,124 118,132 52,132 40,124 40,50" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
 <g stroke="#19A93E" stroke-width="4" stroke-linecap="round" opacity="1">
 <line x1="52" y1="48" x2="112" y2="48"/><line x1="122" y1="56" x2="122" y2="82"/>
 <line x1="122" y1="92" x2="122" y2="118"/><line x1="52" y1="128" x2="112" y2="128"/>
 <line x1="52" y1="88" x2="112" y2="88"/>
 </g>
-<g stroke="#CBD5E1" stroke-width="4" stroke-linecap="round">
+<g stroke="#19A93E" stroke-width="4" stroke-linecap="round">
 <line x1="46" y1="56" x2="46" y2="82"/><line x1="46" y1="92" x2="46" y2="118"/>
 </g>
 <rect x="182" y="58" width="180" height="52" rx="6" fill="#EAF3FC" stroke="#1D4E89"/>
-<text x="272" y="78" fill="#0B2545" font-size="14" font-weight="700" text-anchor="middle">0 0 1 1</text>
+<text x="272" y="78" fill="#0B2545" font-size="14" font-weight="700" text-anchor="middle">1 0 0 0</text>
 <text x="272" y="98" fill="#475569" font-size="9" text-anchor="middle" font-family="Inter">BCD input</text>
 <line x1="364" y1="84" x2="404" y2="84" stroke="#19A93E" stroke-width="1.6"/>
 <rect x="406" y="58" width="164" height="52" rx="6" fill="#E8F8EE" stroke="#19A93E"/>
-<text x="488" y="78" fill="#14532D" font-size="13" font-weight="700" text-anchor="middle">a b c d g</text>
+<text x="488" y="78" fill="#14532D" font-size="12" font-weight="700" text-anchor="middle">a b c d e f g</text>
 <text x="488" y="98" fill="#138530" font-size="9" text-anchor="middle" font-family="Inter">segments ON</text>
 <text x="330" y="146" fill="#475569" font-size="9.5" text-anchor="middle" font-family="Inter">BCD is not efficient as a number system, but it makes decimal displays easy to drive.</text>
 </svg>""", "شاشة الأجزاء السبعة: لماذا يبقى <span class='en'>BCD</span> شائعاً في العرض"),
@@ -136,7 +143,7 @@ LECTURE = {
         },
         {
             "title_ar": "رمز غراي: تمثيل بديل بأربع بتات",
-            "title_en": "Gray Code — slides 5–6",
+            "title_en": "Gray Code — slide 6",
             "blocks": [
                 ("p", "<b>رمز غراي</b> <span class='en'>(Gray code)</span> <b>ليس نظام عدد</b>؛ إنه طريقة بديلة لتمثيل بيانات من أربع بتات، وميزته أن <b>بتاً واحداً فقط يتغير</b> عند الانتقال من قيمة إلى التالية. لهذا السبب يُستخدم لتقليل الأخطاء في الاتصال <span class='en'>(communication)</span>، ويمكن توسيعه إلى أعداد أكبر بكثير من أربع بتات."),
                 ("formula", "G₃ = B₃ &nbsp;·&nbsp; G₂ = B₃⊕B₂ &nbsp;·&nbsp; G₁ = B₂⊕B₁ &nbsp;·&nbsp; G₀ = B₁⊕B₀"),
@@ -207,7 +214,7 @@ LECTURE = {
         },
         {
             "title_ar": "خصائص رمز غراي وتحويلاته",
-            "title_en": "Gray Code Properties & Conversions — slides 5–6",
+            "title_en": "Gray Code Properties & Conversions — slide 6",
             "blocks": [
                 ("p", "الفائدة العملية من رمز غراي تظهر عند الانتقال بين قيمتين: في الثنائي العادي قد تتغير عدة بتات في اللحظة نفسها، فيُقرأ عدد خاطئ مؤقتاً. أما في غراي فيتغير بت واحد فقط، مما <b>يقلل الأخطاء في الاتصال</b> ويجعله مناسباً للمشفّرات الميكانيكية. يمكن <b>توسيعه</b> إلى أي عدد من البتات."),
                 ("table", {"head": ["الانتقال", "الثنائي", "عدد بتات التغيّر", "رمز غراي", "عدد بتات التغيّر"], "rows": [
@@ -554,7 +561,7 @@ LECTURE = {
         {"cat": "MCQ", "q": "رمز <span class='en'>ASCII</span> للحرف <span class='mono'>A</span> بالست عشري هو:",
          "options": ["<span class='mono'>41</span>", "<span class='mono'>65</span>", "<span class='mono'>101</span>", "<span class='mono'>1000001</span>"], "answer": 0,
          "sol": "الرمز الثنائي <span class='mono'>1000001</span> يُكمل بصفر بادئ فيصبح <span class='mono'>0100 0001</span>، أي <span class='mono'>41₁₆</span>. القيمة <span class='mono'>65</span> عشرية و<span class='mono'>101</span> ثمانية."},
-        {"cat": "MCQ", "q": "بت التكافؤ الفردي لرمز <span class='en'>ASCII</span> للحرف <span class='mono'>0</span> (<span class='mono'>0110000</span>) هو:",
+        {"cat": "MCQ", "q": "الكلمة ذات 8 بتات بتكافؤ فردي لرمز <span class='en'>ASCII</span> للحرف <span class='mono'>0</span> (<span class='mono'>0110000</span>) هي:",
          "options": ["<span class='mono'>00110000</span>", "<span class='mono'>10110000</span>", "<span class='mono'>01100000</span>", "<span class='mono'>11110000</span>"], "answer": 1,
          "sol": "الرمز يحتوي آحاداً اثنين، والتكافؤ الفردي يريد عدداً فردياً؛ نضيف <span class='mono'>P=1</span> على اليسار فنحصل <span class='mono'>10110000</span> بعدد آحاد ثلاثة."},
 
@@ -567,7 +574,7 @@ LECTURE = {
         {"cat": "TF", "q": "بت التكافؤ الزوجي يجعل مجموع الآحاد فردياً.", "answer": False,
          "sol": "خطأ. التكافؤ الزوجي يجعل مجموع الآحاد زوجياً، والتكافؤ الفردي يجعله فردياً. مثال: <span class='mono'>0110000</span> فيه آحادان، فيكون بت التكافؤ الزوجي <span class='mono'>0</span> والفردي <span class='mono'>1</span>."},
 
-        {"cat": "CALC", "q": "اكتب 476₁₀ بترميز <span class='en'>BCD</span>.", "answers": ["0100 0111 0110", "010001110110"], "ph": "4 groups × 4 bits",
+        {"cat": "CALC", "q": "اكتب 476₁₀ بترميز <span class='en'>BCD</span>.", "answers": ["0100 0111 0110", "010001110110"], "ph": "3 groups × 4 bits",
          "sol": "نفكّم العدد إلى 4 و7 و6، ثم نترجم كل رقم: <span class='mono'>4=0100</span>، <span class='mono'>7=0111</span>، <span class='mono'>6=0110</span>. الناتج <span class='mono'>0100 0111 0110</span>."},
         {"cat": "CALC", "q": "ما القيمة العشرية للرمز <span class='en'>BCD</span> <span class='mono'>1001 0011 0101</span>؟", "answers": ["935"], "ph": "decimal",
          "sol": "نقسّم إلى مجموعات: <span class='mono'>1001=9</span>، <span class='mono'>0011=3</span>، <span class='mono'>0101=5</span>. نكتب الأرقام متجاورة فنحصل <span class='mono'>935₁₀</span>."},
@@ -603,7 +610,7 @@ LECTURE = {
         {"cat": "TRAP", "q": "طالب كتب: «<span class='en'>BCD</span> للعدد 329 هو 101001001». ما الخطأ؟", "answers": ["101001001 هو الثنائي الكامل؛ BCD هو 0011 0010 1001"], "ph": "التصحيح",
          "sol": "الطالب كتب التمثيل الثنائي الكامل للعدد 329. في <span class='en'>BCD</span> يجب تمثيل كل رقم بأربع بتات: <span class='mono'>3=0011</span>، <span class='mono'>2=0010</span>، <span class='mono'>9=1001</span> ⇒ <span class='mono'>0011 0010 1001</span>."},
         {"cat": "TRAP", "q": "طالب قال: «رمز غراي للعدد 6 هو 0110». صحّح له.", "answers": ["0101"], "ph": "الرمز الصحيح",
-         "sol": "الصحيح <span class='mono'>0101</span>؛ لأن <span class='mono'>6₂=0110</span> في الثنائي، ورمز غراي يُحسب بـ <span class='mono'>G₂=0⊕1=1</span> و<span class='mono'>G₁=1⊕1=0</span> و<span class='mono'>G₀=1⊕0=1</span>. أما <span class='mono'>0110</span> فهو رمز غراي للعدد 4."},
+         "sol": "الصحيح <span class='mono'>0101</span>؛ لأن <span class='mono'>(6)₁₀ = 0110₂</span> في الثنائي، ورمز غراي يُحسب بـ <span class='mono'>G₂=0⊕1=1</span> و<span class='mono'>G₁=1⊕1=0</span> و<span class='mono'>G₀=1⊕0=1</span>. أما <span class='mono'>0110</span> فهو رمز غراي للعدد 4."},
     ],
     "final": {
         "blocks": [

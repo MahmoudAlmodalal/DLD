@@ -174,7 +174,7 @@ table.met-table tr.hl-green td { background: var(--green-soft); color: #14532D; 
 .quiz-solution { display: none; background: var(--green-soft); border: 1px solid var(--green-border); border-radius: 7px; padding: 7px 10px; font-size: 0.77rem; color: var(--navy); line-height: 1.65; }
 .show-solutions .quiz-solution, .quiz-card.reveal-one .quiz-solution { display: block; }
 @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .roadmap-grid, .exam-footer-grid, .lab-result-grid, .mcq-options { grid-template-columns: 1fr; } .cover-title-ar { font-size: 1.55rem; } .page-header { flex-wrap: wrap; justify-content: center; text-align: center; } }
-@media print { @page { size: A4 portrait; margin: 0; } body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
+@media print { body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
 .ltr, .topic-pill, .lec-pill, .page-pill, .sec-sub, .roadmap-card p, svg { direction: ltr; unicode-bidi: isolate; }
 .ov { display: inline-block; border-top: 1.6px solid currentColor; line-height: 1.04; padding-top: 1px; margin: 0 0.5px; }
 .action-btn.amber-btn { background: var(--amber); color: #fff; }
@@ -315,7 +315,7 @@ table.met-table tr.dc-row td { background: var(--amber-soft); font-weight: 800; 
 .box-tag.purple { background: var(--purple); }
 table.met-table th.sub-th { background: #1E3A5F; font-size: 0.72rem; }
 table.met-table tr.bad-row td { background: var(--red-soft); color: var(--red); font-weight: 800; }
-.tbl-ltr { direction: ltr; font-family: var(--font-mono); }
+.tbl-ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
 .kmap-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px; text-align: center; }
 .kmap-card-eq { margin-top: 4px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--navy); direction: ltr; }
 .student-only-note { font-size: 0.72rem; color: var(--text-muted); }
@@ -492,6 +492,26 @@ body:not(.show-solutions) .solutions-only { display:none; }
   a { text-decoration:none; color:inherit; }
 }
 
+
+/* === FINAL A4 PRINT OVERRIDES (single source of truth) === */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .global-toolbar, .toolbar, .no-print, .doc-nav, .q-toolbar, .lab-btn, .lab-tabs,
+  .mini-sol-btn, .mcq-opt input, .lab-card input, .lab-card select, .lab-card textarea,
+  .quiz-card textarea, .lab-card .lab-out { display:none !important; }
+  #docBody, .pages-wrapper { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  .a4-page, .chapter, .unified-section { display:block !important; width:auto !important; max-width:100% !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; break-inside:auto !important; page-break-inside:auto !important; break-after:auto !important; page-break-after:auto !important; }
+  .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
+  .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
+  .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
+  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .solutions-only { display:none !important; }
+  body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
+  .quiz-solution { display:none !important; }
+  body.mode-answers .quiz-solution, body.show-solutions .quiz-solution { display:block !important; }
+  a { text-decoration:none; color:inherit; }
+}
 </style>
 </head>
 <body>
@@ -615,7 +635,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
       </div>
 
       <div class="svg-frame">
-        <svg viewbox="0 0 540 128" class="circuit-svg" role="img" aria-label="Distributive Law Equivalent Circuits">
+        <svg viewBox="0 0 540 128" class="circuit-svg" role="img" aria-label="Distributive Law Equivalent Circuits">
   <!-- Left: A(B+C) -->
   <rect x="4" y="4" width="236" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"></rect>
   <text x="122" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2545">A(B + C) — بوابتان (أقل تكلفة)</text>
@@ -758,7 +778,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div><span class="mono">       = A · 1</span> <span class="rule-ref">Rule 2: 1+B = 1</span></div>
             <div><span class="mono">       = A</span> <span class="rule-ref">Rule 4: A·1 = A</span></div>
           </div>
-          <svg viewbox="0 0 250 74" class="mini-svg" role="img" aria-label="Rule 10 A + AB = A">
+          <svg viewBox="0 0 250 74" class="mini-svg" role="img" aria-label="Rule 10 A + AB = A">
   <text x="8" y="20" font-size="10" font-weight="800" fill="#0B2545">A</text>
   <text x="8" y="54" font-size="10" font-weight="800" fill="#0B2545">B</text>
   <line x1="20" y1="16" x2="108" y2="16" stroke="#0B2545" stroke-width="1.6"></line>
@@ -785,7 +805,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div><span class="mono">        = AA + AB + A<span class="ov">A</span> + <span class="ov">A</span>B</span> <span class="rule-ref">Rules 7 &amp; 8</span></div>
             <div><span class="mono">        = (A + <span class="ov">A</span>)(A + B) = 1·(A+B) = A + B</span> <span class="rule-ref">Rules 6 &amp; 4</span></div>
           </div>
-          <svg viewbox="0 0 250 74" class="mini-svg" role="img" aria-label="Rule 11 A + A'B = A + B">
+          <svg viewBox="0 0 250 74" class="mini-svg" role="img" aria-label="Rule 11 A + A'B = A + B">
   <text x="6" y="18" font-size="10" font-weight="800" fill="#0B2545">A</text>
   <text x="6" y="56" font-size="10" font-weight="800" fill="#0B2545">B</text>
   <line x1="18" y1="14" x2="112" y2="14" stroke="#0B2545" stroke-width="1.6"></line>
@@ -883,7 +903,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <span class="box-tag blue">DeMorgan's 1st Theorem — النظرية الأولى</span>
           <div class="formula-pill" style="font-size:1.02rem;"><span class="ov">A · B</span> = <span class="ov">A</span> + <span class="ov">B</span></div>
           <p class="small-txt">متمم حاصل الضرب يساوي مجموع المتممات (<strong>NAND ≡ Negative-OR</strong>).</p>
-          <svg viewbox="0 0 360 88" class="circuit-svg" role="img" aria-label="DeMorgan 1st Theorem: NAND equivalent to Negative-OR">
+          <svg viewBox="0 0 360 88" class="circuit-svg" role="img" aria-label="DeMorgan 1st Theorem: NAND equivalent to Negative-OR">
   <!-- NAND -->
   <rect x="4" y="4" width="152" height="80" rx="8" fill="#EAF3FC" stroke="#BAE6FD" stroke-width="1.2"></rect>
   <text x="16" y="34" font-size="11" font-weight="800" fill="#0B2545">A</text>
@@ -926,7 +946,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <span class="box-tag green">DeMorgan's 2nd Theorem — النظرية الثانية</span>
           <div class="formula-pill" style="font-size:1.02rem;"><span class="ov">A + B</span> = <span class="ov">A</span> · <span class="ov">B</span></div>
           <p class="small-txt">متمم المجموع يساوي حاصل ضرب المتممات (<strong>NOR ≡ Negative-AND</strong>).</p>
-          <svg viewbox="0 0 360 88" class="circuit-svg" role="img" aria-label="DeMorgan 2nd Theorem: NOR equivalent to Negative-AND">
+          <svg viewBox="0 0 360 88" class="circuit-svg" role="img" aria-label="DeMorgan 2nd Theorem: NOR equivalent to Negative-AND">
   <!-- NOR -->
   <rect x="4" y="4" width="152" height="80" rx="8" fill="#EAF3FC" stroke="#BAE6FD" stroke-width="1.2"></rect>
   <text x="16" y="34" font-size="11" font-weight="800" fill="#0B2545">A</text>
@@ -1049,12 +1069,12 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
     <div class="section-content">
       <div class="grid-3" style="align-items:center;">
-        <div><svg viewbox="0 0 320 130" class="circuit-svg" role="img" aria-label="Three Pathways: Logic Circuits, Boolean Expressions, Truth Tables">
+        <div><svg viewBox="0 0 320 130" class="circuit-svg" role="img" aria-label="Three Pathways: Logic Circuits, Boolean Expressions, Truth Tables">
   <defs>
-    <marker id="ch2_arrG" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+    <marker id="ch2_arrG" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#19A93E"></path>
     </marker>
-    <marker id="ch2_arrB" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+    <marker id="ch2_arrB" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"></path>
     </marker>
   </defs>
@@ -1075,7 +1095,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
 </svg></div>
         <div>
           <div class="formula-pill" style="margin-bottom:5px;">F₁ = x + <span class="ov">y</span>z</div>
-          <svg viewbox="0 0 280 96" class="circuit-svg" role="img" aria-label="F1 = x + y'z">
+          <svg viewBox="0 0 280 96" class="circuit-svg" role="img" aria-label="F1 = x + y'z">
   <text x="10" y="22" font-size="11" font-weight="800" fill="#0B2545">x</text>
   <text x="10" y="56" font-size="11" font-weight="800" fill="#0B2545">y</text>
   <text x="10" y="82" font-size="11" font-weight="800" fill="#0B2545">z</text>
@@ -1122,7 +1142,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <span class="sec-sub">Circuit → Expr</span>
       </div>
       <div class="section-content">
-        <svg viewbox="0 0 380 104" class="circuit-svg" role="img" aria-label="Slide 10: X = C(A+B)' + D">
+        <svg viewBox="0 0 380 104" class="circuit-svg" role="img" aria-label="Slide 10: X = C(A+B)' + D">
   <text x="8" y="22" font-size="11" font-weight="800" fill="#0B2545">A</text>
   <text x="8" y="42" font-size="11" font-weight="800" fill="#0B2545">B</text>
   <text x="8" y="68" font-size="11" font-weight="800" fill="#0B2545">C</text>
@@ -1167,7 +1187,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
       </div>
       <div class="section-content">
         <div class="formula-pill" style="margin-bottom:4px;">F = <span class="ov">x</span><span class="ov">y</span>z + <span class="ov">x</span>yz + x<span class="ov">y</span></div>
-        <svg viewbox="0 0 360 124" class="circuit-svg" role="img" aria-label="Slide 11: F = x'y'z + x'yz + xy'">
+        <svg viewBox="0 0 360 124" class="circuit-svg" role="img" aria-label="Slide 11: F = x'y'z + x'yz + xy'">
   <text x="8" y="20" font-size="10.5" font-weight="800" fill="#0B2545">x</text>
   <text x="8" y="54" font-size="10.5" font-weight="800" fill="#0B2545">y</text>
   <text x="8" y="96" font-size="10.5" font-weight="800" fill="#0B2545">z</text>
@@ -1434,7 +1454,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
       <div class="grid-2" style="align-items:center;">
         <div>
           <span class="box-tag amber">Slide 22: جدول حقيقة من دائرة — <span class="mono">F = <span class="ov">A</span>B ⊕ (A + C)</span></span>
-          <svg viewbox="0 0 340 96" class="circuit-svg" role="img" aria-label="Slide 22: F = A'B XOR (A+C)">
+          <svg viewBox="0 0 340 96" class="circuit-svg" role="img" aria-label="Slide 22: F = A'B XOR (A+C)">
   <text x="8" y="22" font-size="10.5" font-weight="800" fill="#0B2545">A</text>
   <text x="8" y="46" font-size="10.5" font-weight="800" fill="#0B2545">B</text>
   <text x="8" y="84" font-size="10.5" font-weight="800" fill="#0B2545">C</text>
@@ -1553,7 +1573,7 @@ Consensus   AB+A'C+BC = AB+A'C
   </div>
 
   <div class="cheat-card"><h3>⑦ البوابات السبع — Gate Truth Tables</h3>
-    <table><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr>
+    <table dir="ltr" class="tbl-ltr"><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr>
       <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
       <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
       <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
@@ -1564,7 +1584,7 @@ XNOR = AB + A'B' = (A ⊕ B)'  (equality)
   </div>
 
   <div class="cheat-card"><h3>⑧ Minterms &amp; Maxterms (3 variables)</h3>
-    <table><tr><th>Index</th><th>A B C</th><th>Minterm (SOP, 1)</th><th>Maxterm (POS, 0)</th></tr>
+    <table dir="ltr" class="tbl-ltr"><tr><th>Index</th><th>A B C</th><th>Minterm (SOP, 1)</th><th>Maxterm (POS, 0)</th></tr>
       <tr><td>0</td><td>000</td><td>A'B'C'</td><td>(A+B+C)</td></tr>
       <tr><td>1</td><td>001</td><td>A'B'C</td><td>(A+B+C')</td></tr>
       <tr><td>2</td><td>010</td><td>A'BC'</td><td>(A+B'+C)</td></tr>

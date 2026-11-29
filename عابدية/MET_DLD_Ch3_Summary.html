@@ -174,7 +174,7 @@ table.met-table tr.hl-green td { background: var(--green-soft); color: #14532D; 
 .quiz-solution { display: none; background: var(--green-soft); border: 1px solid var(--green-border); border-radius: 7px; padding: 7px 10px; font-size: 0.77rem; color: var(--navy); line-height: 1.65; }
 .show-solutions .quiz-solution, .quiz-card.reveal-one .quiz-solution { display: block; }
 @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .roadmap-grid, .exam-footer-grid, .lab-result-grid, .mcq-options { grid-template-columns: 1fr; } .cover-title-ar { font-size: 1.55rem; } .page-header { flex-wrap: wrap; justify-content: center; text-align: center; } }
-@media print { @page { size: A4 portrait; margin: 0; } body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
+@media print { body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
 .ltr, .topic-pill, .lec-pill, .page-pill, .sec-sub, .roadmap-card p, svg { direction: ltr; unicode-bidi: isolate; }
 .ov { display: inline-block; border-top: 1.6px solid currentColor; line-height: 1.04; padding-top: 1px; margin: 0 0.5px; }
 .action-btn.amber-btn { background: var(--amber); color: #fff; }
@@ -315,7 +315,7 @@ table.met-table tr.dc-row td { background: var(--amber-soft); font-weight: 800; 
 .box-tag.purple { background: var(--purple); }
 table.met-table th.sub-th { background: #1E3A5F; font-size: 0.72rem; }
 table.met-table tr.bad-row td { background: var(--red-soft); color: var(--red); font-weight: 800; }
-.tbl-ltr { direction: ltr; font-family: var(--font-mono); }
+.tbl-ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
 .kmap-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px; text-align: center; }
 .kmap-card-eq { margin-top: 4px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--navy); direction: ltr; }
 .student-only-note { font-size: 0.72rem; color: var(--text-muted); }
@@ -492,6 +492,26 @@ body:not(.show-solutions) .solutions-only { display:none; }
   a { text-decoration:none; color:inherit; }
 }
 
+
+/* === FINAL A4 PRINT OVERRIDES (single source of truth) === */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .global-toolbar, .toolbar, .no-print, .doc-nav, .q-toolbar, .lab-btn, .lab-tabs,
+  .mini-sol-btn, .mcq-opt input, .lab-card input, .lab-card select, .lab-card textarea,
+  .quiz-card textarea, .lab-card .lab-out { display:none !important; }
+  #docBody, .pages-wrapper { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  .a4-page, .chapter, .unified-section { display:block !important; width:auto !important; max-width:100% !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; break-inside:auto !important; page-break-inside:auto !important; break-after:auto !important; page-break-after:auto !important; }
+  .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
+  .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
+  .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
+  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .solutions-only { display:none !important; }
+  body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
+  .quiz-solution { display:none !important; }
+  body.mode-answers .quiz-solution, body.show-solutions .quiz-solution { display:block !important; }
+  a { text-decoration:none; color:inherit; }
+}
 </style>
 </head>
 <body>
@@ -701,7 +721,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         </div>
         <div class="section-content" style="text-align:center;">
           
-<svg viewbox="0 0 320 240" class="diagram-svg" role="img" aria-label="4-Variable K-Map Wrap-Around Adjacency">
+<svg viewBox="0 0 320 240" class="diagram-svg" role="img" aria-label="4-Variable K-Map Wrap-Around Adjacency">
   <defs>
     <marker id="ch3_arrB" markerwidth="6" markerheight="6" refx="5" refy="3" orient="auto">
       <path d="M0,0 L6,3 L0,6 Z" fill="#1D4ED8"></path>
@@ -802,7 +822,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
           <div style="text-align:center;">
             
-<svg viewbox="0 0 250 225" class="diagram-svg" role="img" aria-label="K-Map Example 1: F = A' + B' + C'">
+<svg viewBox="0 0 250 225" class="diagram-svg" role="img" aria-label="K-Map Example 1: F = A' + B' + C'">
   <rect x="64" y="38" width="110" height="160" fill="#FFF" stroke="#0B2545" stroke-width="2" rx="4"></rect>
   <line x1="119" y1="38" x2="119" y2="198" stroke="#64748B" stroke-width="1.2"></line>
   <line x1="64" y1="78" x2="174" y2="78" stroke="#64748B" stroke-width="1.2"></line>
@@ -885,7 +905,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <div class="section-content">
           <div class="eq-pill">AB'C + A'BC + A'B'C + A'B'C' + AB'C'</div>
           <div style="text-align:center; margin:6px 0;">
-<svg viewbox="0 0 240 215" class="diagram-svg" role="img" aria-label="K-Map Example 2: F = B' + A'C">
+<svg viewBox="0 0 240 215" class="diagram-svg" role="img" aria-label="K-Map Example 2: F = B' + A'C">
   <rect x="58" y="34" width="110" height="156" fill="#FFF" stroke="#0B2545" stroke-width="2" rx="4"></rect>
   <line x1="113" y1="34" x2="113" y2="190" stroke="#64748B" stroke-width="1.2"></line>
   <line x1="58" y1="73" x2="168" y2="73" stroke="#64748B" stroke-width="1.2"></line>
@@ -935,7 +955,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <div class="section-content">
           <div class="eq-pill" style="font-size:0.74rem;">B'C'D' + A'BC'D' + ABC'D' + A'B'CD + AB'CD + A'B'CD' + A'BCD' + ABCD' + AB'CD'</div>
           <div style="text-align:center; margin:4px 0;">
-<svg viewbox="0 0 280 215" class="diagram-svg" role="img" aria-label="K-Map Example 3: F = D' + B'C">
+<svg viewBox="0 0 280 215" class="diagram-svg" role="img" aria-label="K-Map Example 3: F = D' + B'C">
   <rect x="56" y="34" width="168" height="148" fill="#FFF" stroke="#0B2545" stroke-width="2" rx="4"></rect>
   <line x1="98" y1="34" x2="98" y2="182" stroke="#64748B" stroke-width="1.2"></line>
   <line x1="140" y1="34" x2="140" y2="182" stroke="#64748B" stroke-width="1.2"></line>
@@ -1000,7 +1020,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
           <div style="text-align:center;">
             
-<svg viewbox="0 0 265 215" class="diagram-svg" role="img" aria-label="K-Map Example 4 POS and SOP">
+<svg viewBox="0 0 265 215" class="diagram-svg" role="img" aria-label="K-Map Example 4 POS and SOP">
   <rect x="64" y="34" width="110" height="156" fill="#FFF" stroke="#0B2545" stroke-width="2" rx="4"></rect>
   <line x1="119" y1="34" x2="119" y2="190" stroke="#64748B" stroke-width="1.2"></line>
   <line x1="64" y1="73" x2="174" y2="73" stroke="#64748B" stroke-width="1.2"></line>
@@ -1102,7 +1122,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             </div>
           </div>
           <div style="text-align:center;">
-<svg viewbox="0 0 285 210" class="diagram-svg" role="img" aria-label="K-Map BCD 7,8,9 with Don't Cares">
+<svg viewBox="0 0 285 210" class="diagram-svg" role="img" aria-label="K-Map BCD 7,8,9 with Don't Cares">
   <rect x="54" y="32" width="168" height="148" fill="#FFF" stroke="#0B2545" stroke-width="2" rx="4"></rect>
   <line x1="96" y1="32" x2="96" y2="180" stroke="#64748B" stroke-width="1.2"></line>
   <line x1="138" y1="32" x2="138" y2="180" stroke="#64748B" stroke-width="1.2"></line>
@@ -1179,7 +1199,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
 
         <div class="grid-2" style="align-items:center;">
           <div style="text-align:center;">
-<svg viewbox="0 0 285 215" class="diagram-svg" role="img" aria-label="K-Map for 7-Segment a = D + B + CA + C'A'">
+<svg viewBox="0 0 285 215" class="diagram-svg" role="img" aria-label="K-Map for 7-Segment a = D + B + CA + C'A'">
   <rect x="52" y="32" width="168" height="148" fill="#FFF" stroke="#0B2545" stroke-width="2" rx="4"></rect>
   <line x1="94" y1="32" x2="94" y2="180" stroke="#64748B" stroke-width="1.2"></line>
   <line x1="136" y1="32" x2="136" y2="180" stroke="#64748B" stroke-width="1.2"></line>
@@ -1221,7 +1241,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
 </div>
           <div style="text-align:center;">
             
-<svg viewbox="0 0 310 140" class="diagram-svg" role="img" aria-label="IEEE/ANSI Logic Circuit for Segment a">
+<svg viewBox="0 0 310 140" class="diagram-svg" role="img" aria-label="IEEE/ANSI Logic Circuit for Segment a">
   <!-- Inputs -->
   <g font-size="11" font-weight="900" fill="#0B2545" font-family="JetBrains Mono,monospace">
     <text x="8" y="24">D</text>
@@ -1320,7 +1340,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="info-box green" style="background:#FAFFFC;">
             <span class="box-tag green">بناء جميع البوابات من NAND فقط</span>
             
-<svg viewbox="0 0 340 210" class="diagram-svg" role="img" aria-label="Universal NAND Gate Constructions">
+<svg viewBox="0 0 340 210" class="diagram-svg" role="img" aria-label="Universal NAND Gate Constructions">
   <!-- 1. Inverter -->
   <text x="4" y="25" font-size="10.5" font-weight="800" fill="#0B2545" font-family="Inter,sans-serif">1) NOT</text>
   <text x="54" y="25" font-size="10" font-weight="800" fill="#475569" font-family="JetBrains Mono,monospace">A</text>
@@ -1387,7 +1407,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="info-box sky" style="background:#FAFDFF;">
             <span class="box-tag blue">بناء جميع البوابات من NOR فقط</span>
             
-<svg viewbox="0 0 340 210" class="diagram-svg" role="img" aria-label="Universal NOR Gate Constructions">
+<svg viewBox="0 0 340 210" class="diagram-svg" role="img" aria-label="Universal NOR Gate Constructions">
   <!-- 1. Inverter -->
   <text x="4" y="25" font-size="10.5" font-weight="800" fill="#0B2545" font-family="Inter,sans-serif">1) NOT</text>
   <text x="54" y="25" font-size="10" font-weight="800" fill="#475569" font-family="JetBrains Mono,monospace">A</text>
@@ -1502,7 +1522,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
         </div>
         <div style="text-align:center; margin-bottom:8px;">
-<svg viewbox="0 0 320 74" class="diagram-svg" role="img" aria-label="IEEE/ANSI XOR and XNOR Gate Symbols">
+<svg viewBox="0 0 320 74" class="diagram-svg" role="img" aria-label="IEEE/ANSI XOR and XNOR Gate Symbols">
   <!-- XOR -->
   <text x="10" y="25" font-size="11" font-weight="800" fill="#0B2545" font-family="JetBrains Mono,monospace">A</text>
   <text x="10" y="51" font-size="11" font-weight="800" fill="#0B2545" font-family="JetBrains Mono,monospace">B</text>
@@ -1619,7 +1639,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
       </div>
       <div class="section-content" style="text-align:center; padding:8px;">
         
-<svg viewbox="0 0 660 198" class="diagram-svg" role="img" aria-label="Tablet-Bottling K-Maps for Segments a, b, c">
+<svg viewBox="0 0 660 198" class="diagram-svg" role="img" aria-label="Tablet-Bottling K-Maps for Segments a, b, c">
   <!-- MAP A -->
   <g transform="translate(8, 0)">
     <rect x="44" y="28" width="144" height="128" fill="#FFF" stroke="#0B2545" stroke-width="1.8" rx="3"></rect>
@@ -1711,7 +1731,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         </div>
         <div class="section-content" style="text-align:center; padding:8px;">
           
-<svg viewbox="0 0 360 132" class="diagram-svg" role="img" aria-label="Shared Logic Circuit for Segments b and c">
+<svg viewBox="0 0 360 132" class="diagram-svg" role="img" aria-label="Shared Logic Circuit for Segments b and c">
   <g font-size="10.5" font-weight="900" fill="#0B2545" font-family="JetBrains Mono,monospace">
     <text x="6" y="24">H₂</text>
     <text x="6" y="56">H₁</text>

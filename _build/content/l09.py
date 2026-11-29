@@ -71,34 +71,34 @@ LECTURE = {
             "title_ar": "مثال محلول كامل: الوصول إلى Y = A'B'C + D'",
             "title_en": "Full Worked Bubble-Pushing Example — slides 5–6",
             "blocks": [
-                ("p", "الدائرة الأصلية ثلاث بوابات <span class='mono'>NAND</span> على التوالي: المدخلات <span class='mono'>A, B</span> تدخل الأولى، ومخرجها مع <span class='mono'>C</span> يدخل الثانية، ومخرجها مع <span class='mono'>D</span> يدخل الثالثة. نريد قراءة <span class='mono'>Y</span> لا مكمله."),
-                ("example", {"title": "المثال الكامل — من ثلاث بوابات NAND إلى المعادلة", "en": "Step-by-step", "steps": [
-                    "البوابة الأولى: <span class='mono'>X = (AB)' = A' + B'</span> (دي مورغان).",
+                ("p", "الدائرة الأصلية بوابة <span class='mono'>NOR</span> ثم بوابتا <span class='mono'>NAND</span> على التوالي: المدخلات <span class='mono'>A, B</span> تدخل الأولى، ومخرجها مع <span class='mono'>C</span> يدخل الثانية، ومخرجها مع <span class='mono'>D</span> يدخل الثالثة. نريد قراءة <span class='mono'>Y</span> لا مكمله."),
+                ("example", {"title": "المثال الكامل — من NOR ثم NAND إلى المعادلة", "en": "Step-by-step", "steps": [
+                    "البوابة الأولى: <span class='mono'>X = (A+B)' = A'B'</span> (دي مورغان).",
                     "البوابة الثانية: <span class='mono'>Z = (X·C)' = X' + C'</span>، إذن <span class='mono'>Z' = X·C</span>.",
                     "البوابة الثالثة: <span class='mono'>Y = (Z·D)' = Z' + D'</span> — هذه هي خطوة (أ): بوابة <span class='en'>OR</span> بمدخلات معكوسة.",
                     "الفقاعة على مدخل <span class='mono'>Z'</span> تُلغي فقاعة مخرج البوابة الثانية، فتُقرأ <span class='mono'>Z' = X·C</span> مباشرة — خطوة (ب).",
-                    "الباب الثاني ليس له فقاعة مدخل، لذا نرسم البوابة الأولى دون فقاعة مخرج (رمز <span class='en'>invert-OR</span>): <span class='mono'>X = A' + B'</span> — خطوة (ج).",
-                    "التعويض: <span class='mono'>Y = (A' + B')·C + D' = A'B'C + D'</span>.",
-                ], "answer": "Y = A'B'C + D'", "warn": "لا تكتفِ بنسخ النتيجة من السلايد: أثبتها خطوة بخطوة عبر Z' = X·C ثم X = A' + B'."}),
+                    "الباب الثاني ليس له فقاعة مدخل، لذا نرسم البوابة الأولى دون فقاعة مخرج (رمز <span class='en'>invert-AND</span>): <span class='mono'>X = A'B'</span> — خطوة (ج).",
+                    "التعويض: <span class='mono'>Y = X·C + D' = A'B'C + D'</span>.",
+                ], "answer": "Y = A'B'C + D'", "warn": "لا تكتفِ بنسخ النتيجة من السلايد: أثبتها خطوة بخطوة عبر Z' = X·C ثم X = A'B'."}),
                 ("svg", """<svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
-<text x="18" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Original NAND cascade (top) → equivalent readable circuit (bottom)</text>
-<path d="M60,38 L90,38 A22,22 0 0 1 90,82 L60,82 Z" fill="#EAF3FC" stroke="#1D4E89"/><circle cx="114" cy="60" r="4" fill="#fff" stroke="#DC2626"/>
+<text x="18" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Original NOR-then-NAND cascade (top) → equivalent readable circuit (bottom)</text>
+<path d="M60,38 Q92,38 110,60 Q92,82 60,82 Q78,60 60,38 Z" fill="#EAF3FC" stroke="#1D4E89"/><circle cx="114" cy="60" r="4" fill="#fff" stroke="#DC2626"/>
 <line x1="28" y1="48" x2="60" y2="48"/><line x1="28" y1="72" x2="60" y2="72"/><line x1="118" y1="60" x2="160" y2="60"/>
 <path d="M160,38 L190,38 A22,22 0 0 1 190,82 L160,82 Z" fill="#EAF3FC" stroke="#1D4E89"/><circle cx="214" cy="60" r="4" fill="#fff" stroke="#DC2626"/>
 <line x1="130" y1="85" x2="160" y2="60"/><line x1="218" y1="60" x2="258" y2="60"/>
 <path d="M258,38 L288,38 A22,22 0 0 1 288,82 L258,82 Z" fill="#EAF3FC" stroke="#1D4E89"/><circle cx="312" cy="60" r="4" fill="#fff" stroke="#DC2626"/>
 <line x1="285" y1="85" x2="258" y2="60"/><line x1="316" y1="60" x2="360" y2="60"/>
 <text x="365" y="64" fill="#0B2545" font-size="11">Y</text>
-<text x="404" y="52" fill="#DC2626" font-size="9.5" font-weight="700" font-family="Inter">X=(AB)'   Z=(XC)'   Y=(ZD)'</text>
+<text x="404" y="52" fill="#DC2626" font-size="9.5" font-weight="700" font-family="Inter">X=(A+B)'   Z=(XC)'   Y=(ZD)'</text>
 <line x1="20" y1="100" x2="640" y2="100" stroke="#CBD5E1" stroke-dasharray="4 3"/>
-<path d="M70,120 Q100,120 128,148 Q100,176 70,176 Q86,148 70,120 Z" fill="#E8F8EE" stroke="#19A93E"/><circle cx="67" cy="134" r="3.6" fill="#fff" stroke="#DC2626"/><circle cx="67" cy="162" r="3.6" fill="#fff" stroke="#DC2626"/>
+<path d="M70,120 L96,120 A28,28 0 0 1 96,176 L70,176 Z" fill="#E8F8EE" stroke="#19A93E"/><circle cx="67" cy="134" r="3.6" fill="#fff" stroke="#DC2626"/><circle cx="67" cy="162" r="3.6" fill="#fff" stroke="#DC2626"/>
 <text x="36" y="137" fill="#0B2545" font-size="9">A</text><text x="36" y="165" fill="#0B2545" font-size="9">B</text><line x1="128" y1="148" x2="164" y2="148"/>
 <path d="M164,120 L194,120 A22,22 0 0 1 194,164 L164,164 Z" fill="#E8F8EE" stroke="#19A93E"/><circle cx="218" cy="142" r="3.6" fill="#fff" stroke="#DC2626"/>
 <line x1="128" y1="176" x2="164" y2="150"/><text x="128" y="184" fill="#0B2545" font-size="9">C</text><line x1="222" y1="142" x2="258" y2="142"/>
 <path d="M258,120 Q286,120 314,142 Q286,164 258,164 Q272,142 258,120 Z" fill="#E8F8EE" stroke="#19A93E"/>
 <circle cx="255" cy="130" r="3.6" fill="#fff" stroke="#DC2626"/><circle cx="255" cy="154" r="3.6" fill="#fff" stroke="#DC2626"/>
 <line x1="318" y1="142" x2="358" y2="142"/><text x="363" y="146" fill="#0B2545" font-size="10">Y</text>
-<text x="400" y="132" fill="#138530" font-size="12" font-weight="700">Y = (A'+B')C + D'</text>
+<text x="400" y="132" fill="#138530" font-size="12" font-weight="700">Y = X·C + D'</text>
 <text x="400" y="158" fill="#0B2545" font-size="12" font-weight="700">= A'B'C + D'</text>
 </svg>""", "الدائرة الأصلية والدائرة المكافئة بعد دفع الفقاعات"),
                 ("table", {"head": ["الخطوة", "التحويل", "التعبير المقروء"], "rows": [
@@ -110,7 +110,7 @@ LECTURE = {
                 ("example", {"title": "تحقق عددي من النتيجة", "en": "Substitution check", "steps": [
                     "خذ <span class='mono'>A=0, B=1, C=1, D=0</span>.",
                     "من المعادلة: <span class='mono'>A'B'C + D' = 1·0·1 + 1 = 0 + 1 = 1</span>.",
-                    "من الدائرة الأصلية: <span class='mono'>X=(0·1)'=1</span>، <span class='mono'>Z=(1·1)'=0</span>، <span class='mono'>Y=(0·0)'=1</span> ✓",
+                    "من الدائرة الأصلية: <span class='mono'>X=(0+1)'=0</span>، <span class='mono'>Z=(0·1)'=1</span>، <span class='mono'>Y=(1·0)'=1</span> ✓",
                     "خذ <span class='mono'>A=1, B=1, C=1, D=1</span>: المعادلة <span class='mono'>0·1+0=0</span>، والدائرة <span class='mono'>X=0, Z=1, Y=0</span> ✓",
                 ], "answer": "التحقق بالتعويض يطابق المعادلة في الحالتين"}),
                 ("drill", {"title": "تدريب سريع — مثال الدفع الكامل", "items": [
@@ -125,8 +125,8 @@ LECTURE = {
                 "إيقاف الدفع عند الخطوة (أ) واعتبار Y = Z' + D' إجابة نهائية.",
             ],
             "memory": [
-                "X=(AB)' · Z=(XC)' · Y=(ZD)'.",
-                "Z' = XC ثم X = A'+B' ⇒ Y=A'B'C+D'.",
+                "X=(A+B)' · Z=(XC)' · Y=(ZD)'.",
+                "Z' = XC ثم X = A'B' ⇒ Y=A'B'C+D'.",
                 "تحقق دائماً بتعويض حالة واحدة على الأقل.",
             ],
         },
@@ -187,9 +187,9 @@ LECTURE = {
             "blocks": [
                 ("p", "لتنفيذ دالة ببوابات <span class='mono'>NAND</span> يجب أن تكون الدالة بصيغة <b>مجموع النواتج</b> <span class='en'>(sum-of-products)</span>. نستبدل كل بوابة <span class='mono'>AND</span> ببوابة <span class='mono'>NAND</span>، ونستبدل بوابة <span class='mono'>OR</span> النهائية ببوابة <span class='mono'>NAND</span> برمز <span class='en'>OR-invert</span>، ثم يمكن إعادة رسم هذه البوابة النهائية برمز <span class='en'>AND-invert</span>."),
                 ("example", {"title": "المثال الكامل — من SOP إلى ثلاث دوائر", "en": "Full worked", "steps": [
-                    "الصيغة المعطاة <span class='mono'>F = AB + CD</span> هي <span class='en'>SOP</span> مباشرة."
+                    "الصيغة المعطاة <span class='mono'>F = AB + CD</span> هي <span class='en'>SOP</span> مباشرة.",
                     "الطريقة (أ): بوابتا <span class='mono'>AND</span> تنتجان <span class='mono'>AB</span> و<span class='mono'>CD</span>، ثم بوابة <span class='mono'>OR</span>: <span class='mono'>F = AB + CD</span>.",
-                    "الطريقة (ب): بوابتا <span class='mono'>NAND</span> تنتجان <span class='mono'>(AB)'</span> و<span class='mono'>(CD)'</span>، ثم بوابة <span class='en'>invert-OR</span>: <span class='mono'>F = (AB) + (CD) = AB + CD</span> لأن فقاعتي المدخل تُلغيان نفي كل حد.",
+                    "الطريقة (ب): بوابتا <span class='mono'>NAND</span> تنتجان <span class='mono'>(AB)'</span> و<span class='mono'>(CD)'</span>، ثم بوابة <span class='en'>invert-OR</span>: <span class='mono'>F = ((AB)')' + ((CD)')' = AB + CD</span> لأن فقاعتي المدخل تُلغيان نفي كل حد.",
                     "الطريقة (ج): نفس البوابتين الأولى والثانية، والبوابة النهائية <span class='en'>AND-invert</span>: <span class='mono'>F = ((AB)'·(CD)')' = (AB)'' + (CD)'' = AB + CD</span>.",
                     "التحقق عند <span class='mono'>A=B=1, C=0, D=1</span>: <span class='mono'>AB=1, CD=0 ⇒ F=1</span>؛ وفي (ج) <span class='mono'>(1)'=0</span> و<span class='mono'>(0)'=1</span>، والناتج <span class='mono'>(0·1)'=1</span> ✓",
                 ], "answer": "ثلاث دوائر مكافئة: AND-AND-OR · NAND+NAND+invert-OR · NAND-NAND-NAND", "warn": "الخطوة (ج) تعتمد على دي مورغان: ((AB)'(CD)')' = AB + CD — لا تحذف فقاعة المخرج النهائية."}),
@@ -236,7 +236,7 @@ LECTURE = {
             "title_ar": "الجامع نصف الكامل Half Adder",
             "title_en": "Half Adder — slides 10–13",
             "blocks": [
-                ("p", "الجمع من أكثر العمليات شيوعاً. نبدأ بجمع رقمين ثنائيين من بت واحد: الجامع نصف الكامل له مدخلان <span class='mono'>A, B</span> ومخرجان <span class='mono'>S</span> (المجموع) و<span class='mono'>Cout</span> (الحمل الخارج). إذا كان <span class='mono'>A=B=1</span> فإن المجموع 2 لا يتسع لببت واحد، فنكتب <span class='mono'>S=0</span> ونحمل 1 إلى الخانة التالية."),
+                ("p", "الجمع من أكثر العمليات شيوعاً. نبدأ بجمع رقمين ثنائيين من بت واحد: الجامع نصف الكامل له مدخلان <span class='mono'>A, B</span> ومخرجان <span class='mono'>S</span> (المجموع) و<span class='mono'>Cout</span> (الحمل الخارج). إذا كان <span class='mono'>A=B=1</span> فإن المجموع 2 لا يتسع لبتٍ واحد، فنكتب <span class='mono'>S=0</span> ونحمل 1 إلى الخانة التالية."),
                 ("formula", "S = A ⊕ B &nbsp;·&nbsp; Cout = A B"),
                 ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="18" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Half adder: block symbol (left) and XOR + AND implementation (right)</text>
@@ -307,7 +307,7 @@ LECTURE = {
                     "الجامع الأول: <span class='mono'>S₁ = A ⊕ B</span> و<span class='mono'>C₁ = AB</span>.",
                     "الجامع الثاني يجمع <span class='mono'>S₁</span> مع <span class='mono'>Cin</span>: <span class='mono'>S = S₁ ⊕ Cin = A ⊕ B ⊕ Cin</span>، و<span class='mono'>C₂ = S₁·Cin = Cin(A ⊕ B)</span>.",
                     "الحمل النهائي <span class='mono'>Cout = C₁ + C₂ = AB + Cin(A ⊕ B)</span>، وبالتوسيع <span class='mono'>= AB + A·Cin + B·Cin</span>.",
-                    "حالة تحقق <span class='mono'>Cin=1, A=1, B=0</span>: <span class='mono'>S=1⊕0⊕1=0</span>، <span class='mono'>Cout=0 + 1·1=1</span> — يطابق الصف الخامس من الجدول ✓",
+                    "حالة تحقق <span class='mono'>Cin=1, A=1, B=0</span>: <span class='mono'>S=1⊕0⊕1=0</span>، <span class='mono'>Cout=0 + 1·1=1</span> — يطابق الصف السابع من الجدول ✓",
                 ], "answer": "S = A ⊕ B ⊕ Cin وCout = AB + Cin(A ⊕ B)"}),
                 ("note", "sky", "<b>التعامل مع الجدول:</b> اجمع الثلاثة كأعداد عشرية ثم اكتب الناتج ثنائياً؛ فمثلاً <span class='mono'>Cin+A+B=2</span> يعطي <span class='mono'>Cout S = 10₂</span>، و<span class='mono'>=3</span> يعطي <span class='mono'>11₂</span>. عند <span class='mono'>Cin=0</span> يعود الجامع الكامل إلى الجامع نصف الكامل.", "<span class='en'>Reading the table</span>"),
                 ("drill", {"title": "تدريب سريع — الجامع الكامل", "items": [
@@ -344,9 +344,9 @@ LECTURE = {
 <line x1="196" y1="86" x2="230" y2="86"/><line x1="296" y1="86" x2="330" y2="86"/><line x1="396" y1="86" x2="430" y2="86"/>
 <text x="200" y="102" fill="#B45309" font-size="9">C₁</text><text x="300" y="102" fill="#B45309" font-size="9">C₂</text><text x="400" y="102" fill="#B45309" font-size="9">C₃</text>
 <g fill="#0B2545" font-size="9"><text x="270" y="40">A₁</text><text x="270" y="66">B₁</text><text x="370" y="40">A₂</text><text x="370" y="66">B₂</text><text x="470" y="40">A₃</text><text x="470" y="66">B₃</text></g>
-<g stroke="#19A93E" stroke-width="1.4"><line x1="496" y1="46" x2="550" y2="46"/><line x1="496" y1="66" x2="550" y2="66"/><line x1="496" y1="86" x2="550" y2="86"/></g>
-<text x="554" y="50" fill="#0B2545" font-size="10">S₃</text><text x="554" y="70" fill="#0B2545" font-size="10">S₂</text><text x="554" y="90" fill="#0B2545" font-size="10">S₁</text>
-<text x="490" y="120" fill="#B45309" font-size="10">Cout₄ ← S₀ من FA₀</text>
+<g stroke="#19A93E" stroke-width="1.4"><line x1="496" y1="46" x2="550" y2="46"/></g>
+<text x="554" y="50" fill="#0B2545" font-size="10">S₃</text>
+<text x="490" y="120" fill="#B45309" font-size="10">Cout4 from FA3</text>
 <text x="120" y="132" fill="#475569" font-size="9" font-family="Inter">Outputs are taken from all FAs; the last carry is the overflow bit.</text>
 </svg>""", "ربط أربعة جامعات كاملة لتكوين CPA"),
                 ("table", {"head": ["الخانة i", "Ai", "Bi", "Cinᵢ", "Si", "Coutᵢ"], "rows": [
@@ -384,10 +384,10 @@ LECTURE = {
             "blocks": [
                 ("p", "هذه الصفحة تدريب على نمطين يتكرران في الاختبار: التحقق من دائرة دفع الفقاعات بالتعويض، وتتبّع الحمل في جمع قصير لا يتسع له عدد البتات الأصلي."),
                 ("example", {"title": "تحقق عددي شامل من Y = A'B'C + D'", "en": "Case analysis", "steps": [
-                    "الدائرة الأصلية: <span class='mono'>X=(AB)', Z=(XC)', Y=(ZD)'</span>.",
-                    "الحالة <span class='mono'>A=0,B=1,C=1,D=0</span>: <span class='mono'>X=1, Z=0, Y=1</span>، والمعادلة <span class='mono'>1·0·1+1=1</span> ✓",
+                    "الدائرة الأصلية: <span class='mono'>X=(A+B)', Z=(XC)', Y=(ZD)'</span>.",
+                    "الحالة <span class='mono'>A=0,B=1,C=1,D=0</span>: <span class='mono'>X=0, Z=1, Y=1</span>، والمعادلة <span class='mono'>1·0·1+1=1</span> ✓",
                     "الحالة <span class='mono'>A=1,B=1,C=1,D=1</span>: <span class='mono'>X=0, Z=1, Y=0</span>، والمعادلة <span class='mono'>0·1+0=0</span> ✓",
-                    "الحالة <span class='mono'>A=1,B=0,C=1,D=0</span>: <span class='mono'>X=1, Z=0, Y=1</span>، والمعادلة <span class='mono'>0·0·1+1=1</span> ✓",
+                    "الحالة <span class='mono'>A=1,B=0,C=1,D=0</span>: <span class='mono'>X=0, Z=1, Y=1</span>، والمعادلة <span class='mono'>0·0·1+1=1</span> ✓",
                 ], "answer": "كل الحالات الثلاث تؤكد Y = A'B'C + D'"}),
                 ("example", {"title": "جمع 11₂ + 01₂ في جامعين", "en": "2-bit addition with overflow bit", "steps": [
                     "الخانة 0: <span class='mono'>1+1+0=2 ⇒ S₀=0, C₁=1</span>.",
@@ -487,7 +487,7 @@ LECTURE = {
          "sol": "الخطوة 1: بوابة NAND تعطي <span class='mono'>(xy)'</span>. الخطوة 2: قانون دي مورغان <span class='mono'>(xy)'=x'+y'</span>. الخطوة 3: الطرف الأيمن هو <span class='en'>OR</span> لكل مدخل معكوس، أي رمز <span class='en'>invert-OR</span>."},
         {"cat": "MCQ", "q": "النتيجة النهائية لدفع الفقاعات في مثال السلايد 6 هي:",
          "options": ["<span class='mono'>A'B + C'D</span>", "<span class='mono'>A'B'C + D'</span>", "<span class='mono'>AB'C + D'</span>", "<span class='mono'>A'B'C + D</span>"], "answer": 1,
-         "sol": "الخطوة 1: <span class='mono'>Y=(ZD)'=Z'+D'</span>. الخطوة 2: <span class='mono'>Z'=(XC)'=XC</span>. الخطوة 3: <span class='mono'>X=(AB)'=A'+B'</span>. الخطوة 4: <span class='mono'>Y=(A'+B')C+D'=A'B'C+D'</span>."},
+         "sol": "الخطوة 1: <span class='mono'>Y=(ZD)'=Z'+D'</span>. الخطوة 2: <span class='mono'>Z=(XC)'، إذن Z'=XC</span>. الخطوة 3: <span class='mono'>X=(A+B)'=A'B'</span>. الخطوة 4: <span class='mono'>Y=A'B'·C+D'=A'B'C+D'</span>."},
         {"cat": "MCQ", "q": "مخرجات الجامع نصف الكامل عند A=B=1 هي:",
          "options": ["<span class='mono'>S=1, Cout=0</span>", "<span class='mono'>S=0, Cout=1</span>", "<span class='mono'>S=1, Cout=1</span>", "<span class='mono'>S=0, Cout=0</span>"], "answer": 1,
          "sol": "الخطوة 1: <span class='mono'>S=A⊕B=1⊕1=0</span>. الخطوة 2: <span class='mono'>Cout=AB=1·1=1</span>. الخطوة 3: الناتج <span class='mono'>10₂=2₁₀</span>، أي مجموع صحيح للعدد 1+1."},
@@ -503,7 +503,7 @@ LECTURE = {
 
         {"cat": "CALC", "q": "احسب مخرج الدائرة الأصلية Y=(ZD)' عند A=0,B=1,C=1,D=0.",
          "answers": ["1"], "ph": "Y = ?",
-         "sol": "الخطوة 1: <span class='mono'>X=(AB)'=(0·1)'=1</span>. الخطوة 2: <span class='mono'>Z=(X·C)'=(1·1)'=0</span>. الخطوة 3: <span class='mono'>Y=(Z·D)'=(0·0)'=1</span>. الخطوة 4: التحقق من المعادلة <span class='mono'>A'B'C+D'=1·0·1+1=1</span> ✓"},
+         "sol": "الخطوة 1: <span class='mono'>X=(A+B)'=(0+1)'=0</span>. الخطوة 2: <span class='mono'>Z=(X·C)'=(0·1)'=1</span>. الخطوة 3: <span class='mono'>Y=(Z·D)'=(1·0)'=1</span>. الخطوة 4: التحقق من المعادلة <span class='mono'>A'B'C+D'=1·0·1+1=1</span> ✓"},
         {"cat": "CALC", "q": "أكمل صف الجامع الكامل: Cin=1, A=1, B=0 — اكتب Cout وS بالترتيب.",
          "answers": ["10", "1,0", "Cout=1,S=0", "Cout1S0"], "ph": "Cout,S",
          "sol": "الخطوة 1: <span class='mono'>S=1⊕0⊕1=0</span>. الخطوة 2: <span class='mono'>Cout=AB+Cin(A⊕B)=0+1·(1⊕0)=1</span>. الخطوة 3: الإجابة <span class='mono'>Cout S = 10₂</span>، أي مجموع 2."},
@@ -514,11 +514,11 @@ LECTURE = {
          "answers": ["((AB)')'", "((A B)')'", "((AB)')'=AB", "AB"], "ph": "expression",
          "sol": "الخطوة 1: بوابة NAND الأولى تعطي <span class='mono'>(AB)'</span>. الخطوة 2: نوصلها إلى بوابة NAND ثانية بمساواة مدخليها، فنحصل <span class='mono'>((AB)'·(AB)')'</span>. الخطوة 3: بما أن <span class='mono'>XX=X</span> فإن الناتج <span class='mono'>((AB)')'=AB</span>."},
 
-        {"cat": "ANALYSIS", "q": "للدائرة X=(AB)', Z=(XC)', Y=(ZD)' احسب X وZ وY عند A=1,B=1,C=1,D=0.",
+        {"cat": "ANALYSIS", "q": "للدائرة X=(A+B)', Z=(XC)', Y=(ZD)' احسب X وZ وY عند A=1,B=1,C=1,D=0.",
          "fields": [{"label": "X", "answers": ["0"], "ph": "..."},
                     {"label": "Z", "answers": ["1"], "ph": "..."},
                     {"label": "Y", "answers": ["1"], "ph": "..."}],
-         "sol": "الخطوة 1: <span class='mono'>X=(1·1)'=0</span>. الخطوة 2: <span class='mono'>Z=(0·1)'=1</span>. الخطوة 3: <span class='mono'>Y=(1·0)'=1</span>. الخطوة 4: التحقق بالمعادلة النهائية <span class='mono'>A'B'C+D'=0·1+1=1</span> ✓"},
+         "sol": "الخطوة 1: <span class='mono'>X=(1+1)'=0</span>. الخطوة 2: <span class='mono'>Z=(0·1)'=1</span>. الخطوة 3: <span class='mono'>Y=(1·0)'=1</span>. الخطوة 4: التحقق بالمعادلة النهائية <span class='mono'>A'B'C+D'=0·0·1+1=1</span> ✓"},
         {"cat": "ANALYSIS", "q": "جامع كامل: Cin=1, A=0, B=1. حدد S وCout ثم اكتب القيمة العشرية للمجموع.",
          "fields": [{"label": "S", "answers": ["0"], "ph": "..."},
                     {"label": "Cout", "answers": ["1"], "ph": "..."},
@@ -533,7 +533,7 @@ LECTURE = {
         {"cat": "DESIGN", "q": "صمّم F=AB+CD بثلاث طرق واكتب معادلة الطريقة الثالثة ببوابات NAND فقط.",
          "answers": ["((AB)'(CD)')'", "((AB)'(CD)')'=AB+CD", "AB+CD"], "ph": "3rd form",
          "sol": "الخطوة 1: الدالة <span class='en'>SOP</span> جاهزة <span class='mono'>AB+CD</span>. الخطوة 2: (أ) AND-AND-OR. الخطوة 3: (ب) بوابتا NAND ثم <span class='en'>invert-OR</span>. الخطوة 4: (ج) بوابتا NAND ثم NAND نهائي يعطي <span class='mono'>((AB)'(CD)')'=AB+CD</span>."},
-        {"cat": "DESIGN", "q": "صمّم جامعاً كاملًا من جامعين نصفين وبوابة OR — اكتب S وCout.",
+        {"cat": "DESIGN", "q": "صمّم جامعاً كاملاً من جامعين نصفين وبوابة OR — اكتب S وCout.",
          "answers": ["S=A⊕B⊕Cin;Cout=AB+Cin(A⊕B)", "S=A⊕B⊕Cin,Cout=AB+ACin+BCin", "S=A⊕B⊕Cin Cout=AB+ACin+BCin"], "ph": "S ; Cout",
          "sol": "الخطوة 1: الجامع الأول <span class='mono'>S₁=A⊕B, C₁=AB</span>. الخطوة 2: الثاني <span class='mono'>S=S₁⊕Cin=A⊕B⊕Cin</span> و<span class='mono'>C₂=S₁·Cin</span>. الخطوة 3: بوابة <span class='mono'>OR</span> تجمع <span class='mono'>C₁</span> و<span class='mono'>C₂</span> فتنتج <span class='mono'>Cout=AB+Cin(A⊕B)</span>."},
         {"cat": "DESIGN", "q": "صمّم جمع A1A0=11₂ وB1B0=01₂ بجامعين، واكتب الناتج ثلاثي البتات.",

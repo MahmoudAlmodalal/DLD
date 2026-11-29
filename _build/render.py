@@ -16,6 +16,31 @@ def esc(s):
     return html.escape(str(s), quote=False)
 
 
+# Subscripted / parenthesised numeric tokens are read backwards inside an RTL
+# paragraph unless they carry their own LTR isolate. Wrap them automatically in
+# text nodes (never inside an existing .mono/.formula span).
+_SUBS = "₀₁₂₃₄₅₆₇₈₉ₙ₋"
+_MATH_TOKEN = re.compile(r'\([0-9A-Fa-f.]+\)[' + _SUBS + r']+')
+
+
+def isolate_math(s):
+    parts = re.split(r'(<[^>]+>)', str(s))
+    out = []
+    in_mono = False
+    for part in parts:
+        if part.startswith('<'):
+            out.append(part)
+            if part.startswith('</span'):
+                in_mono = False
+            elif part.startswith('<span'):
+                in_mono = 'mono' in part or 'formula' in part
+        elif in_mono:
+            out.append(part)
+        else:
+            out.append(_MATH_TOKEN.sub(lambda m: "<span class='mono'>" + m.group(0) + "</span>", part))
+    return "".join(out)
+
+
 def css():
     s = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
     return s.replace("LOGO_URI", LOGO)
@@ -26,15 +51,15 @@ def render_blocks(blocks):
     for b in blocks:
         kind = b[0]
         if kind == "p":
-            out.append(f'<p class="lead">{b[1]}</p>')
+            out.append(f'<p class="lead">{isolate_math(b[1])}</p>')
         elif kind == "ul":
-            out.append('<ul class="clean">' + "".join(f"<li>{x}</li>" for x in b[1]) + "</ul>")
+            out.append('<ul class="clean">' + "".join(f"<li>{isolate_math(x)}</li>" for x in b[1]) + "</ul>")
         elif kind == "ol":
-            out.append('<ol class="clean">' + "".join(f"<li>{x}</li>" for x in b[1]) + "</ol>")
+            out.append('<ol class="clean">' + "".join(f"<li>{isolate_math(x)}</li>" for x in b[1]) + "</ol>")
         elif kind == "tick":
-            out.append('<ul class="clean tick">' + "".join(f"<li>{x}</li>" for x in b[1]) + "</ul>")
+            out.append('<ul class="clean tick">' + "".join(f"<li>{isolate_math(x)}</li>" for x in b[1]) + "</ul>")
         elif kind == "xlist":
-            out.append('<ul class="clean xlist">' + "".join(f"<li>{x}</li>" for x in b[1]) + "</ul>")
+            out.append('<ul class="clean xlist">' + "".join(f"<li>{isolate_math(x)}</li>" for x in b[1]) + "</ul>")
         elif kind == "formula":
             out.append(f'<div class="formula">{b[1]}</div>')
         elif kind == "table":
@@ -46,39 +71,39 @@ def render_blocks(blocks):
                 colg = "<colgroup>" + "".join(f'<col style="width:{w}">' for w in widths) + "</colgroup>"
             head = ""
             if d.get("head"):
-                head = "<thead><tr>" + "".join(f"<th>{h}</th>" for h in d["head"]) + "</tr></thead>"
+                head = "<thead><tr>" + "".join(f"<th>{isolate_math(h)}</th>" for h in d["head"]) + "</tr></thead>"
             body = "<tbody>" + "".join(
-                "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in d["rows"]
+                "<tr>" + "".join(f"<td>{isolate_math(c)}</td>" for c in row) + "</tr>" for row in d["rows"]
             ) + "</tbody>"
             out.append(f'<table class="{cls}">{colg}{head}{body}</table>')
         elif kind == "example":
             d = b[1]
             steps = "".join(
-                f'<div class="st"><span class="n">{i+1}</span><span>{s}</span></div>'
+                f'<div class="st"><span class="n">{i+1}</span><span>{isolate_math(s)}</span></div>'
                 for i, s in enumerate(d.get("steps", []))
             )
-            ans = f'<div class="answer-line">{d["answer"]}</div>' if d.get("answer") else ""
-            warn = f'<div class="warn-line">{d["warn"]}</div>' if d.get("warn") else ""
+            ans = f'<div class="answer-line">{isolate_math(d["answer"])}</div>' if d.get("answer") else ""
+            warn = f'<div class="warn-line">{isolate_math(d["warn"])}</div>' if d.get("warn") else ""
             out.append(
-                f'<div class="example"><div class="example-h"><span>{d["title"]}</span>'
+                f'<div class="example"><div class="example-h"><span>{isolate_math(d["title"])}</span>'
                 f'<span class="en">{d.get("en","")}</span></div>'
                 f'<div class="example-b"><div class="steps">{steps}</div>{warn}{ans}</div></div>'
             )
         elif kind == "drill":
             d = b[1]
             items = "".join(
-                f'<div class="drill-q"><span class="n">{i+1}</span><span>{q} '
+                f'<div class="drill-q"><span class="n">{i+1}</span><span>{isolate_math(q)} '
                 f'<span class="a">← {a}</span></span></div>'
                 for i, (q, a) in enumerate(d["items"]))
             out.append(
-                f'<div class="drill"><div class="drill-h"><span>{d["title"]}</span>'
+                f'<div class="drill"><div class="drill-h"><span>{isolate_math(d["title"])}</span>'
                 f'<span class="en">{d.get("en","Quick Drill — answers in green")}</span></div>'
                 f'<div class="drill-b">{items}</div></div>')
         elif kind == "note":
             variant, body = b[1], b[2]
             title = b[3] if len(b) > 3 else ""
-            h = f"<h4>{title}</h4>" if title else ""
-            out.append(f'<div class="info-box {variant}">{h}{body}</div>')
+            h = f"<h4>{isolate_math(title)}</h4>" if title else ""
+            out.append(f'<div class="info-box {variant}">{h}{isolate_math(body)}</div>')
         elif kind == "svg":
             svg, cap = b[1], (b[2] if len(b) > 2 else "")
             out.append(f'<div class="svg-wrap">{svg}</div>' + (f'<div class="svg-cap">{cap}</div>' if cap else ""))
@@ -101,11 +126,11 @@ def render_callouts(traps, memory):
     if traps:
         t = ('<div class="callout traps"><h4>⚠️ أخطاء شائعة في الاختبار '
              '<span class="tag">EXAM TRAPS</span></h4><ul>' +
-             "".join(f"<li>{x}</li>" for x in traps) + "</ul></div>")
+             "".join(f"<li>{isolate_math(x)}</li>" for x in traps) + "</ul></div>")
     if memory:
         m = ('<div class="callout memory"><h4>🧠 بطاقة حفظ سريعة '
              '<span class="tag">MEMORY CARD</span></h4><ul>' +
-             "".join(f"<li>{x}</li>" for x in memory) + "</ul></div>")
+             "".join(f"<li>{isolate_math(x)}</li>" for x in memory) + "</ul></div>")
     return f'<div class="callout-row">{t}{m}</div>'
 
 
@@ -192,12 +217,12 @@ def content_page(lec, p, page_no, total):
 def q_body(q, i):
     cat = q["cat"]
     head = (f'<div class="quiz-head"><div class="quiz-q"><span class="qnum">{i:02d}</span>'
-            f'<span>{q["q"]}</span></div><span class="quiz-cat">{cat}</span></div>')
-    sol = f'<div class="solution"><b>نموذج الإجابة:</b> {q["sol"]}</div>'
+            f'<span>{isolate_math(q["q"])}</span></div><span class="quiz-cat">{cat}</span></div>')
+    sol = f'<div class="solution"><b>نموذج الإجابة:</b> {isolate_math(q["sol"])}</div>'
     if cat == "MCQ":
         opts = "".join(
             f'<label class="opt" data-i="{j}"><input type="radio" name="q{i}" value="{j}">'
-            f'<span>{o}</span></label>' for j, o in enumerate(q["options"]))
+            f'<span>{isolate_math(o)}</span></label>' for j, o in enumerate(q["options"]))
         cls = "opts two" if all(len(str(o)) < 30 for o in q["options"]) else "opts"
         inner = f'<div class="{cls}">{opts}</div>'
     elif cat == "TF":
@@ -207,12 +232,12 @@ def q_body(q, i):
                  f'<textarea class="just" rows="1" placeholder="علّل إجابتك إلزامياً — Justify (required)"></textarea>')
     elif cat == "ANALYSIS" and q.get("fields"):
         fields = "".join(
-            f'<div class="field"><label>{f["label"]}</label>'
-            f'<input class="ans-input" data-q="{i}" data-f="{k}" placeholder="{f.get("ph","")}"></div>'
+            f'<div class="field"><label>{isolate_math(f["label"])}</label>'
+            f'<input class="ans-input" data-q="{i}" data-f="{k}" placeholder="{isolate_math(f.get("ph",""))}"></div>'
             for k, f in enumerate(q["fields"]))
         inner = f'<div class="ans-row">{fields}</div>'
     else:
-        inner = (f'<input class="ans-input" data-q="{i}" placeholder="{q.get("ph","إجابتك…")}">')
+        inner = (f'<input class="ans-input" data-q="{i}" placeholder="{isolate_math(q.get("ph","إجابتك…"))}">')
     fb = f'<div class="feedback" data-fb="{i}"></div>'
     btn = f'<button class="mini-btn no-print" data-reveal="{i}">الحل خطوة بخطوة</button>'
     return f'<div class="quiz-card" id="q{i}">{head}<div class="quiz-body">{inner}</div>{fb}<div style="display:flex;justify-content:flex-end">{btn}</div>{sol}</div>'
@@ -270,7 +295,7 @@ def key_pages(lec, start_no, total):
     for ci, chunk in enumerate(chunks):
         items = "".join(
             f'<div class="info-box green key-item"><h4>Q{ci*per+j+1:02d} — '
-            f'<span class="en">{q["cat"]}</span></h4><div class="key-sol">{q["sol"]}</div></div>'
+            f'<span class="en">{q["cat"]}</span></h4><div class="key-sol">{isolate_math(q["sol"])}</div></div>'
             for j, q in enumerate(chunk))
         body = f'''<div class="page-body">
   <div class="page-title-bar"><h2 class="page-title-ar">نموذج الإجابة التفصيلي <span>({ci*per+1}–{ci*per+len(chunk)})</span></h2>

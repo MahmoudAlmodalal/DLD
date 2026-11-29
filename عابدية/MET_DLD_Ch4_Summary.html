@@ -174,7 +174,7 @@ table.met-table tr.hl-green td { background: var(--green-soft); color: #14532D; 
 .quiz-solution { display: none; background: var(--green-soft); border: 1px solid var(--green-border); border-radius: 7px; padding: 7px 10px; font-size: 0.77rem; color: var(--navy); line-height: 1.65; }
 .show-solutions .quiz-solution, .quiz-card.reveal-one .quiz-solution { display: block; }
 @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .roadmap-grid, .exam-footer-grid, .lab-result-grid, .mcq-options { grid-template-columns: 1fr; } .cover-title-ar { font-size: 1.55rem; } .page-header { flex-wrap: wrap; justify-content: center; text-align: center; } }
-@media print { @page { size: A4 portrait; margin: 0; } body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
+@media print { body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
 .ltr, .topic-pill, .lec-pill, .page-pill, .sec-sub, .roadmap-card p, svg { direction: ltr; unicode-bidi: isolate; }
 .ov { display: inline-block; border-top: 1.6px solid currentColor; line-height: 1.04; padding-top: 1px; margin: 0 0.5px; }
 .action-btn.amber-btn { background: var(--amber); color: #fff; }
@@ -315,7 +315,7 @@ table.met-table tr.dc-row td { background: var(--amber-soft); font-weight: 800; 
 .box-tag.purple { background: var(--purple); }
 table.met-table th.sub-th { background: #1E3A5F; font-size: 0.72rem; }
 table.met-table tr.bad-row td { background: var(--red-soft); color: var(--red); font-weight: 800; }
-.tbl-ltr { direction: ltr; font-family: var(--font-mono); }
+.tbl-ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
 .kmap-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px; text-align: center; }
 .kmap-card-eq { margin-top: 4px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--navy); direction: ltr; }
 .student-only-note { font-size: 0.72rem; color: var(--text-muted); }
@@ -492,6 +492,26 @@ body:not(.show-solutions) .solutions-only { display:none; }
   a { text-decoration:none; color:inherit; }
 }
 
+
+/* === FINAL A4 PRINT OVERRIDES (single source of truth) === */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .global-toolbar, .toolbar, .no-print, .doc-nav, .q-toolbar, .lab-btn, .lab-tabs,
+  .mini-sol-btn, .mcq-opt input, .lab-card input, .lab-card select, .lab-card textarea,
+  .quiz-card textarea, .lab-card .lab-out { display:none !important; }
+  #docBody, .pages-wrapper { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  .a4-page, .chapter, .unified-section { display:block !important; width:auto !important; max-width:100% !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; break-inside:auto !important; page-break-inside:auto !important; break-after:auto !important; page-break-after:auto !important; }
+  .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
+  .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
+  .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
+  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .solutions-only { display:none !important; }
+  body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
+  .quiz-solution { display:none !important; }
+  body.mode-answers .quiz-solution, body.show-solutions .quiz-solution { display:block !important; }
+  a { text-decoration:none; color:inherit; }
+}
 </style>
 </head>
 <body>
@@ -556,7 +576,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <span class="sec-sub">Logic Diagram → Boolean Functions &amp; Truth Table</span>
       </div>
       <div class="section-content">
-        <div class="svg-wrap" style="margin-bottom:8px;"><svg viewbox="0 0 540 240" width="520" height="225" role="img" aria-label="Analysis Example F1 and F2">
+        <div class="svg-wrap" style="margin-bottom:8px;"><svg viewBox="0 0 540 240" width="520" height="225" role="img" aria-label="Analysis Example F1 and F2">
   <!-- Input labels -->
   <text x="14" y="26" font-family="JetBrains Mono,monospace" font-size="11" font-weight="800" fill="#0B2545">A,B,C</text>
   <!-- T2 = ABC (AND) -->
@@ -651,7 +671,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <span class="sec-sub">DeMorgan's Theorem &amp; Boolean Algebra Reduction</span>
       </div>
       <div class="section-content">
-        <div class="svg-wrap" style="margin-bottom:8px;"><svg viewbox="0 0 600 135" width="580" height="130" role="img" aria-label="Ex.1 Circuit Reduction to A+B+C+D">
+        <div class="svg-wrap" style="margin-bottom:8px;"><svg viewBox="0 0 600 135" width="580" height="130" role="img" aria-label="Ex.1 Circuit Reduction to A+B+C+D">
   <!-- Original Circuit -->
   <text x="12" y="24" font-family="JetBrains Mono,monospace" font-size="11" font-weight="800" fill="#0B2545">A</text>
   <text x="12" y="54" font-family="JetBrains Mono,monospace" font-size="11" font-weight="800" fill="#0B2545">B</text>
@@ -821,7 +841,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             </div>
           </div>
         </div>
-        <div class="svg-wrap"><svg viewbox="0 0 600 175" width="585" height="170" role="img" aria-label="BCD to Excess-3 Shared-Gate Logic Diagram">
+        <div class="svg-wrap"><svg viewBox="0 0 600 175" width="585" height="170" role="img" aria-label="BCD to Excess-3 Shared-Gate Logic Diagram">
   <!-- Inputs -->
   <text x="12" y="22" font-family="JetBrains Mono,monospace" font-size="11" font-weight="800" fill="#0B2545">D</text>
   <text x="12" y="48" font-family="JetBrains Mono,monospace" font-size="11" font-weight="800" fill="#0B2545">C</text>
@@ -1009,7 +1029,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <span class="sec-sub">74LS04N (NOT) + 74LS08N (AND) + 74LS32N (OR) + 74LS11N (3-in AND)</span>
       </div>
       <div class="section-content">
-        <div class="svg-wrap"><svg viewbox="0 0 600 155" width="585" height="150" role="img" aria-label="Tank Valve Control Logic Circuit">
+        <div class="svg-wrap"><svg viewBox="0 0 600 155" width="585" height="150" role="img" aria-label="Tank Valve Control Logic Circuit">
   <!-- Inputs -->
   <text x="12" y="26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="800" fill="#0B2545">F_inlet</text>
   <text x="12" y="60" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="800" fill="#0B2545">L_max</text>
@@ -1151,7 +1171,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="info-box red"><span class="box-tag red">M = 1 (وضع الطرح)</span><br><span class="mono">B ⊕ 1 = B'</span> و <span class="mono">C₀ = 1</span><br>الناتج: <span class="mono">A + B' + 1 = A − B</span></div>
           <div class="info-box amber"><span class="box-tag amber">كشف الفيض (Overflow V)</span><br><span class="mono">V = C₄ ⊕ C₃</span><br>يكشف حدوث فيض للأعداد الموقّعة (Signed).</div>
         </div>
-        <div class="svg-wrap"><svg viewbox="0 0 620 175" width="600" height="170" role="img" aria-label="4-bit Binary Adder-Subtractor with Overflow">
+        <div class="svg-wrap"><svg viewBox="0 0 620 175" width="600" height="170" role="img" aria-label="4-bit Binary Adder-Subtractor with Overflow">
   <!-- M control line -->
   <text x="588" y="20" font-family="JetBrains Mono,monospace" font-size="12" font-weight="800" fill="#DC2626">M</text>
   <line x1="108" y1="16" x2="582" y2="16" stroke="#DC2626" stroke-width="2"></line>
@@ -1280,7 +1300,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="eq-box green">(A = B) = x₃ · x₂ · x₁ · x₀</div>
             </div>
           </div>
-          <div class="svg-wrap"><svg viewbox="0 0 380 155" width="365" height="150" role="img" aria-label="4-bit Equality Comparator">
+          <div class="svg-wrap"><svg viewBox="0 0 380 155" width="365" height="150" role="img" aria-label="4-bit Equality Comparator">
   <!-- 4 XNOR gates -->
   <g font-family="JetBrains Mono,monospace" font-size="10" font-weight="800" fill="#0B2545">
     <text x="8" y="20">A₀</text><text x="8" y="34">B₀</text>
@@ -1411,7 +1431,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
             </tbody>
           </table>
-          <div class="svg-wrap"><svg viewbox="0 0 320 175" width="305" height="168" role="img" aria-label="3x8 Decoder from two 2x4 Decoders">
+          <div class="svg-wrap"><svg viewBox="0 0 320 175" width="305" height="168" role="img" aria-label="3x8 Decoder from two 2x4 Decoders">
   <text x="10" y="34" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="800" fill="#DC2626">A₂</text>
   <text x="10" y="110" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="800" fill="#0B2545">A₁</text>
   <text x="10" y="130" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="800" fill="#0B2545">A₀</text>
@@ -1471,7 +1491,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             • <strong>Lamp Test (<span class="mono">LT'=0, BI'/RBO'=1</span>):</strong> يُضيء جميع المقاطع الـ 7 لفحص سلامتها.<br>
             • <strong>Zero Suppression (<span class="mono">RBI', RBO'</span>):</strong> إخفاء الأصفار غير الضرورية (البادئة مثل <span class="mono">0039→39</span> أو اللاحقة بعد الفاصلة مثل <span class="mono">.5700→.57</span>).
           </div>
-          <div class="svg-wrap"><svg viewbox="0 0 330 175" width="315" height="168" role="img" aria-label="Full Adder implemented with 3x8 Decoder">
+          <div class="svg-wrap"><svg viewBox="0 0 330 175" width="315" height="168" role="img" aria-label="Full Adder implemented with 3x8 Decoder">
   <rect x="64" y="12" width="90" height="150" rx="6" fill="#EAF3FC" stroke="#0B2545" stroke-width="2"></rect>
   <text x="109" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#0B2545">3 × 8</text>
   <text x="109" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">Decoder</text>
@@ -1577,7 +1597,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="eq-box" style="font-size:0.73rem;">Y = D₀S₁'S₀' + D₁S₁'S₀ + D₂S₁S₀' + D₃S₁S₀</div>
             <div style="margin-top:4px;"><strong>سؤال Slide 31:</strong> إذا كان <span class="mono">S₁S₀ = 10</span> فالخط المختار هو <strong><span class="mono">D₂</span></strong>.</div>
           </div>
-          <div class="svg-wrap"><svg viewbox="0 0 340 170" width="325" height="164" role="img" aria-label="16x1 MUX from two 8x1 MUXes">
+          <div class="svg-wrap"><svg viewBox="0 0 340 170" width="325" height="164" role="img" aria-label="16x1 MUX from two 8x1 MUXes">
   <!-- Upper 8:1 MUX2 -->
   <rect x="92" y="10" width="96" height="66" rx="6" fill="#EAF3FC" stroke="#0B2545" stroke-width="1.8"></rect>
   <text x="140" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" fill="#0B2545">8:1 MUX 2</text>
@@ -1622,7 +1642,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               Y₀ = S₁'S₀'I  |  Y₁ = S₁'S₀I  |  Y₂ = S₁S₀'I  |  Y₃ = S₁S₀I
             </div>
           </div>
-          <div class="svg-wrap" style="margin-bottom:6px;"><svg viewbox="0 0 340 120" width="325" height="115" role="img" aria-label="MUX-DEMUX Time-Division Data Selection">
+          <div class="svg-wrap" style="margin-bottom:6px;"><svg viewBox="0 0 340 120" width="325" height="115" role="img" aria-label="MUX-DEMUX Time-Division Data Selection">
   <rect x="34" y="18" width="58" height="82" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"></rect>
   <text x="63" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#92400E">MUX</text>
   <text x="63" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#92400E">Δt₁,Δt₂,Δt₃</text>
@@ -1706,7 +1726,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               3) <strong>الجزء التتابعي (Slide 42 / Ch5):</strong> عداد Gray Code ثنائي البت (<span class="mono">D₀, D₁</span>).
             </div>
           </div>
-          <div class="svg-wrap"><svg viewbox="0 0 420 215" width="405" height="205" role="img" aria-label="Traffic Light Gray Code State Diagram">
+          <div class="svg-wrap"><svg viewBox="0 0 420 215" width="405" height="205" role="img" aria-label="Traffic Light Gray Code State Diagram">
   <defs><marker id="ch4_arrT" markerwidth="7" markerheight="7" refx="6" refy="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#0B2545"></polygon></marker></defs>
   <!-- State 1 (00) Top -->
   <circle cx="210" cy="48" r="34" fill="#E8F8EE" stroke="#19A93E" stroke-width="2.2"></circle>

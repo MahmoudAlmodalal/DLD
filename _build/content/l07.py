@@ -234,9 +234,7 @@ LECTURE = {
                     ], "answer": "<span class='mono'>g = b'</span>"})],
                 ], "1fr 1fr"),
                 ("note", "sky", "<b>من السلايد 11 — مثال ثلاثة متغيرات:</b> خريطة صفوفها <span class='mono'>c</span> وأعمدتها <span class='mono'>ab</span> بالترتيب الرمادي. الآحاد عند <span class='mono'>c=0,ab=11</span> و<span class='mono'>c=1,ab=01,11,10</span> ⇒ <span class='mono'>cout = ab + bc + ac</span>.", "Slide 11 — carry"),
-                ("html", km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])], corner="c\\ab", groups=[[0, 0, 1, 0], [0, 2, 2, 0]])),
-                ("note", "green", "<b>من السلايد 11 — المثال <span class='mono'>f = a</span>:</b> الآحاد في العمودين <span class='mono'>ab=11</span> و<span class='mono'>ab=10</span> في كلا صفّي <span class='mono'>c</span>؛ الدائرة الأفقية تُلغي <span class='mono'>b</span> و<span class='mono'>c</span> ويبقى <span class='mono'>a</span>.", "Slide 11 — f = a"),
-                ("html", km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "1"]), ("1", ["0", "0", "1", "1"])], corner="c\\ab", groups=[[0, 0, 1, 1], [0, 0, 1, 1]])),
+                ("note", "green", "<b>من السلايد 11 — المثال <span class='mono'>f = a</span>:</b> الآحاد في العمودين <span class='mono'>ab=11</span> و<span class='mono'>ab=10</span> في كلا صفّي <span class='mono'>c</span>؛ الدائرة تُلغي <span class='mono'>b</span> و<span class='mono'>c</span> ويبقى <span class='mono'>a</span>.", "Slide 11 — f = a"),
                 ("example", {"title": "مثال امتحاني — <span class='mono'>AB + A'B + AB'</span>", "en": "Full reduction", "steps": [
                     "نضع آحاداً في الخانات <span class='mono'>01</span> و<span class='mono'>11</span> و<span class='mono'>10</span>.",
                     "الدائرة الأولى تضم <span class='mono'>01</span> و<span class='mono'>11</span> ⇒ <span class='mono'>B</span>.",

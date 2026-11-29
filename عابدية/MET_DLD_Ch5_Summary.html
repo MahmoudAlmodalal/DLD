@@ -174,7 +174,7 @@ table.met-table tr.hl-green td { background: var(--green-soft); color: #14532D; 
 .quiz-solution { display: none; background: var(--green-soft); border: 1px solid var(--green-border); border-radius: 7px; padding: 7px 10px; font-size: 0.77rem; color: var(--navy); line-height: 1.65; }
 .show-solutions .quiz-solution, .quiz-card.reveal-one .quiz-solution { display: block; }
 @media (max-width: 768px) { .grid-2, .grid-3, .grid-4, .roadmap-grid, .exam-footer-grid, .lab-result-grid, .mcq-options { grid-template-columns: 1fr; } .cover-title-ar { font-size: 1.55rem; } .page-header { flex-wrap: wrap; justify-content: center; text-align: center; } }
-@media print { @page { size: A4 portrait; margin: 0; } body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
+@media print { body { background: #fff; } .toolbar, .no-print { display: none !important; } .pages-wrapper { max-width: 100%; margin: 0; padding: 0; gap: 0; } .a4-page { display: flex !important; width: 210mm; border-radius: 0; border: none; box-shadow: none; page-break-after: always; break-after: page; } .a4-page:last-child { page-break-after: auto; break-after: auto; } .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card, .qr-banner { break-inside: avoid; page-break-inside: avoid; } .quiz-input { border: 1px solid #94A3B8; background: #fff !important; } .mini-sol-btn { display: none !important; } .print-student .quiz-solution { display: none !important; } .print-answer-key .quiz-solution { display: block !important; } }
 .ltr, .topic-pill, .lec-pill, .page-pill, .sec-sub, .roadmap-card p, svg { direction: ltr; unicode-bidi: isolate; }
 .ov { display: inline-block; border-top: 1.6px solid currentColor; line-height: 1.04; padding-top: 1px; margin: 0 0.5px; }
 .action-btn.amber-btn { background: var(--amber); color: #fff; }
@@ -315,7 +315,7 @@ table.met-table tr.dc-row td { background: var(--amber-soft); font-weight: 800; 
 .box-tag.purple { background: var(--purple); }
 table.met-table th.sub-th { background: #1E3A5F; font-size: 0.72rem; }
 table.met-table tr.bad-row td { background: var(--red-soft); color: var(--red); font-weight: 800; }
-.tbl-ltr { direction: ltr; font-family: var(--font-mono); }
+.tbl-ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
 .kmap-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px; text-align: center; }
 .kmap-card-eq { margin-top: 4px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--navy); direction: ltr; }
 .student-only-note { font-size: 0.72rem; color: var(--text-muted); }
@@ -492,6 +492,26 @@ body:not(.show-solutions) .solutions-only { display:none; }
   a { text-decoration:none; color:inherit; }
 }
 
+
+/* === FINAL A4 PRINT OVERRIDES (single source of truth) === */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .global-toolbar, .toolbar, .no-print, .doc-nav, .q-toolbar, .lab-btn, .lab-tabs,
+  .mini-sol-btn, .mcq-opt input, .lab-card input, .lab-card select, .lab-card textarea,
+  .quiz-card textarea, .lab-card .lab-out { display:none !important; }
+  #docBody, .pages-wrapper { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  .a4-page, .chapter, .unified-section { display:block !important; width:auto !important; max-width:100% !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; break-inside:auto !important; page-break-inside:auto !important; break-after:auto !important; page-break-after:auto !important; }
+  .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
+  .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
+  .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
+  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .solutions-only { display:none !important; }
+  body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
+  .quiz-solution { display:none !important; }
+  body.mode-answers .quiz-solution, body.show-solutions .quiz-solution { display:block !important; }
+  a { text-decoration:none; color:inherit; }
+}
 </style>
 </head>
 <body>
@@ -568,7 +588,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 </tbody>
               </table>
               <div class="svg-wrap">
-                <svg viewbox="0 0 360 132" width="360" height="132" aria-label="Clock Response Latch vs Flip-Flop">
+                <svg viewBox="0 0 360 132" width="360" height="132" aria-label="Clock Response Latch vs Flip-Flop">
                   <!-- (a) Latch Positive Level -->
                   <text x="6" y="14" font-size="8.5" font-weight="800" fill="#1D4ED8" font-family="Inter,sans-serif">(a) Latch: Positive Level Response</text>
                   <polyline points="10,36 45,36 45,20 95,20 95,36 145,36 145,20 195,20 195,36 245,36 245,20 295,20 295,36 340,36" fill="none" stroke="#0B2545" stroke-width="1.6"></polyline>
@@ -611,7 +631,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="grid-2">
               <div>
                 <div class="svg-wrap" style="margin-bottom:6px;">
-                  <svg viewbox="0 0 330 112" width="330" height="112" aria-label="NOR and NAND SR Latches">
+                  <svg viewBox="0 0 330 112" width="330" height="112" aria-label="NOR and NAND SR Latches">
                     <!-- NOR Active-HIGH -->
                     <text x="80" y="12" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">NOR Active-HIGH S-R Latch</text>
                     <text x="12" y="34" font-size="9.5" font-weight="800" fill="#DC2626" font-family="JetBrains Mono,monospace">R</text>
@@ -781,7 +801,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
 
             <div class="grid-2" style="margin-top:8px;align-items:center;">
               <div class="svg-wrap">
-                <svg viewbox="0 0 360 105" width="360" height="105" aria-label="Master-Slave Negative Edge D Flip-Flop">
+                <svg viewBox="0 0 360 105" width="360" height="105" aria-label="Master-Slave Negative Edge D Flip-Flop">
                   <text x="180" y="13" font-size="9" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Master-Slave Negative Edge-Triggered D F/F (Slide 13)</text>
                   <!-- D input -->
                   <text x="12" y="38" font-size="9.5" font-weight="800" fill="#0B2545" font-family="JetBrains Mono,monospace">D</text>
@@ -852,7 +872,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 <span class="box-tag purple">4. T (Toggle) Flip-Flop (Slide 15)</span>
                 <p style="font-size:0.76rem;margin-bottom:5px;">يُبنى بطريقتين: <strong>(1) ربط مدخلي J و K معاً بـ T</strong>، أو <strong>(2) قلاب D مع بوابة XOR</strong> بحيث <span class="mono">D = T ⊕ Q</span>.</p>
                 <div class="svg-wrap" style="margin-bottom:6px;">
-                  <svg viewbox="0 0 320 82" width="320" height="82" aria-label="T Flip-Flop Construction from JK and D+XOR">
+                  <svg viewBox="0 0 320 82" width="320" height="82" aria-label="T Flip-Flop Construction from JK and D+XOR">
                     <!-- From JK -->
                     <text x="64" y="11" font-size="8" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">(1) From JK (J=K=T)</text>
                     <text x="10" y="47" font-size="9" font-weight="800" fill="#7C3AED" font-family="JetBrains Mono,monospace">T</text>
@@ -966,7 +986,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="section-content">
             <div class="grid-2" style="align-items:center;margin-bottom:8px;">
               <div class="svg-wrap">
-                <svg viewbox="0 0 370 170" width="370" height="170" aria-label="Main Mealy D Flip-Flop Circuit Slides 16-18">
+                <svg viewBox="0 0 370 170" width="370" height="170" aria-label="Main Mealy D Flip-Flop Circuit Slides 16-18">
                   <!-- Input x bus -->
                   <text x="10" y="32" font-size="10" font-weight="800" fill="#DC2626" font-family="JetBrains Mono,monospace">x</text>
                   <line x1="20" y1="29" x2="120" y2="29" stroke="#DC2626" stroke-width="1.5"></line>
@@ -1070,12 +1090,12 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div>
                 <div style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:4px;">3. مخطط الحالة (State Diagram — Slide 20)</div>
                 <div class="svg-wrap">
-                  <svg viewbox="0 0 320 200" width="320" height="200" aria-label="Mealy State Diagram Slide 20">
+                  <svg viewBox="0 0 320 200" width="320" height="200" aria-label="Mealy State Diagram Slide 20">
                     <defs>
-                      <marker id="ch5_arr" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                      <marker id="ch5_arr" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"></path>
                       </marker>
-                      <marker id="ch5_arrG" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                      <marker id="ch5_arrG" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#19A93E"></path>
                       </marker>
                     </defs>
@@ -1173,9 +1193,9 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 </tbody>
               </table>
               <div class="svg-wrap">
-                <svg viewbox="0 0 210 102" width="210" height="102" aria-label="Ex.1 State Diagram Slide 21">
+                <svg viewBox="0 0 210 102" width="210" height="102" aria-label="Ex.1 State Diagram Slide 21">
                   <defs>
-                    <marker id="ch5_a5" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                    <marker id="ch5_a5" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
                       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"></path>
                     </marker>
                   </defs>
@@ -1231,9 +1251,9 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 </table>
               </div>
               <div class="svg-wrap">
-                <svg viewbox="0 0 240 175" width="240" height="175" aria-label="Ex.2 JK State Diagram Slide 22">
+                <svg viewBox="0 0 240 175" width="240" height="175" aria-label="Ex.2 JK State Diagram Slide 22">
                   <defs>
-                    <marker id="ch5_a5b" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                    <marker id="ch5_a5b" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
                       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"></path>
                     </marker>
                   </defs>
@@ -1306,9 +1326,9 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 </table>
               </div>
               <div class="svg-wrap">
-                <svg viewbox="0 0 240 162" width="240" height="162" aria-label="Ex.3 T Flip-Flop Moore State Diagram Slide 23">
+                <svg viewBox="0 0 240 162" width="240" height="162" aria-label="Ex.3 T Flip-Flop Moore State Diagram Slide 23">
                   <defs>
-                    <marker id="ch5_a5c" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+                    <marker id="ch5_a5c" viewBox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
                       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"></path>
                     </marker>
                   </defs>
@@ -1417,7 +1437,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="grid-3">
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">D_A = Σ(3,5,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map D_A = Σ(3,5,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map D_A = Σ(3,5,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1431,7 +1451,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">D_B = Σ(1,5,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map D_B = Σ(1,5,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map D_B = Σ(1,5,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1445,7 +1465,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">y = Σ(6,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map y = Σ(6,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map y = Σ(6,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1486,7 +1506,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="grid-4">
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">J_A (m2=1, d=4..7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map J_A (m2=1, d=4..7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map J_A (m2=1, d=4..7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1500,7 +1520,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">K_A (m7=1, d=0..3)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map K_A (m7=1, d=0..3)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map K_A (m7=1, d=0..3)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1514,7 +1534,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">J_B (m1,5=1)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map J_B (m1,5=1)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map J_B (m1,5=1)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1528,7 +1548,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">K_B (m2,7=1)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map K_B (m2,7=1)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map K_B (m2,7=1)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Bx</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A</text>
@@ -1608,7 +1628,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="grid-3">
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">T_A2 = Σ(3,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A2 = Σ(3,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A2 = Σ(3,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A1A0</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A2</text>
@@ -1622,7 +1642,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">T_A1 = Σ(1,3,5,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A1 = Σ(1,3,5,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A1 = Σ(1,3,5,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A1A0</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A2</text>
@@ -1636,7 +1656,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">T_A0 = Σ(0..7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A0 = Σ(0..7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A0 = Σ(0..7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A1A0</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A2</text>
@@ -1676,7 +1696,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 </tbody>
               </table>
               <div class="svg-wrap">
-                <svg viewbox="0 0 320 132" width="320" height="132" aria-label="Ex.4 Final T Flip-Flop Logic Diagram">
+                <svg viewBox="0 0 320 132" width="320" height="132" aria-label="Ex.4 Final T Flip-Flop Logic Diagram">
                   <text x="160" y="13" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Ex.4 Final Circuit: TA1=1, TA2=A1, TA0=A2·A1</text>
                   <!-- F/F A1 (TA1=1) -->
                   <rect x="34" y="34" width="46" height="50" rx="5" fill="#E8F8EE" stroke="#138530" stroke-width="1.6"></rect>
@@ -1717,7 +1737,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="grid-3">
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">T_A2 = Σ(2,3,6,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A2 = Σ(2,3,6,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A2 = Σ(2,3,6,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A1A0</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A2</text>
@@ -1731,7 +1751,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">T_A1 = Σ(0..7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A1 = Σ(0..7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A1 = Σ(0..7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A1A0</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A2</text>
@@ -1745,7 +1765,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
     </div>
               <div class="kmap-card">
       <div style="font-size:0.74rem;font-weight:800;color:#0B2545;margin-bottom:2px;" class="ltr">T_A0 = Σ(6,7)</div>
-      <svg viewbox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A0 = Σ(6,7)">
+      <svg viewBox="0 0 186 86" width="186" height="86" aria-label="K-Map T_A0 = Σ(6,7)">
         <line x1="6" y1="4" x2="34" y2="24" stroke="#0B2545" stroke-width="1.2"></line>
         <text x="26" y="11" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A1A0</text>
         <text x="12" y="21" font-size="8.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">A2</text>
@@ -1798,7 +1818,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 <span class="box-tag blue">1. Parallel Data Storage (4-Bit Register)</span>
                 <p style="font-size:0.76rem;margin-bottom:6px;">4 قلابات D تشترك في نفس خط الساعة <span class="mono">CLK</span> ونفس خط التصفير النشط منخفضاً <span class="mono">CLR'</span>. عند الحافة الفعالة تُخزّن البتات <span class="mono">D0..D3</span> دفعة واحدة إلى <span class="mono">Q0..Q3</span>.</p>
                 <div class="svg-wrap">
-                  <svg viewbox="0 0 320 118" width="320" height="118" aria-label="4-Bit Parallel Register">
+                  <svg viewBox="0 0 320 118" width="320" height="118" aria-label="4-Bit Parallel Register">
                     <text x="160" y="12" font-size="8.2" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">4-Bit Parallel Register (Common CLK &amp; Active-LOW CLR')</text>
                     <!-- 4 D F/Fs horizontally -->
                     <g font-family="JetBrains Mono,monospace" font-size="8" font-weight="800">
@@ -1848,7 +1868,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 <span class="box-tag green">2. Frequency Division (÷2, ÷8, ÷2ⁿ)</span>
                 <p style="font-size:0.76rem;margin-bottom:6px;">بربط <span class="mono">J = K = HIGH (1)</span> ينعكس الخرج كل حافة ساعة فيقسم التردد على 2. وبربط خرج كل قلاب بساعة القلاب التالي نحصل على قسمة تردد <span class="mono">f_out = f_in / 2ⁿ</span>.</p>
                 <div class="svg-wrap">
-                  <svg viewbox="0 0 320 118" width="320" height="118" aria-label="Frequency Division by 8 Timing Diagram">
+                  <svg viewBox="0 0 320 118" width="320" height="118" aria-label="Frequency Division by 8 Timing Diagram">
                     <text x="160" y="11" font-size="8.2" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">Divide by 8 (n = 3 JK F/Fs in Toggle Mode)</text>
                     <!-- f_in (8 pulses) -->
                     <text x="6" y="30" font-size="8" font-weight="800" fill="#0B2545" font-family="JetBrains Mono,monospace">f_in</text>
@@ -1895,7 +1915,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             </div>
 
             <div class="svg-wrap">
-              <svg viewbox="0 0 740 165" width="740" height="165" aria-label="3-Bit Synchronous Binary Counter Schematic and Timing">
+              <svg viewBox="0 0 740 165" width="740" height="165" aria-label="3-Bit Synchronous Binary Counter Schematic and Timing">
                 <!-- Left: 3-Bit Counter Circuit -->
                 <text x="180" y="14" font-size="9.5" font-weight="800" fill="#0B2545" text-anchor="middle" font-family="Inter,sans-serif">3-Bit Synchronous Binary Counter (+ve Edge, Common Clock)</text>
                 <!-- HIGH bus -->
@@ -2003,7 +2023,7 @@ Ch1: 1's complement has TWO zeros (+0 and -0); 2's complement has ONE zero and r
 JK FF:     Q(t+1) = J·Q' + K'·Q
 T FF:      Q(t+1) = T ⊕ Q = T'Q + TQ'
 SR latch:  S=R=1 → FORBIDDEN (Q = Q' = 0)</span>
-    <table><tr><th>J</th><th>K</th><th>Q(t+1)</th></tr>
+    <table dir="ltr" class="tbl-ltr"><tr><th>J</th><th>K</th><th>Q(t+1)</th></tr>
       <tr><td>0</td><td>0</td><td>no change</td></tr>
       <tr><td>0</td><td>1</td><td>reset 0</td></tr>
       <tr><td>1</td><td>0</td><td>set 1</td></tr>
@@ -2011,7 +2031,7 @@ SR latch:  S=R=1 → FORBIDDEN (Q = Q' = 0)</span>
   </div>
 
   <div class="cheat-card"><h3>⑭ جداول الإثارة — Excitation Tables</h3>
-    <table><tr><th>Q→Q+</th><th>D</th><th>J K</th><th>T</th></tr>
+    <table dir="ltr" class="tbl-ltr"><tr><th>Q→Q+</th><th>D</th><th>J K</th><th>T</th></tr>
       <tr><td>0→0</td><td>0</td><td>0 X</td><td>0</td></tr>
       <tr><td>0→1</td><td>1</td><td>1 X</td><td>1</td></tr>
       <tr><td>1→0</td><td>0</td><td>X 1</td><td>1</td></tr>
@@ -2067,7 +2087,7 @@ SR latch:  S=R=1 → FORBIDDEN (Q = Q' = 0)</span>
         <h4>Characteristic equation</h4>
         <div class="lab-out" id="sfEq">Q(t+1) = D</div>
         <h4 style="margin-top:10px">Timing waveform</h4>
-        <svg id="sfWave" class="wave-svg" viewbox="0 0 520 150" role="img" aria-label="Clock and Q timing waveform"></svg>
+        <svg id="sfWave" class="wave-svg" viewBox="0 0 520 150" role="img" aria-label="Clock and Q timing waveform"></svg>
       </div>
     </div>
   </div>

@@ -18,7 +18,7 @@ LECTURE = {
     "pages": [
         {
             "title_ar": "لماذا المنطق الثنائي؟",
-            "title_en": "Binary Logic & Digital Systems — slides 1–3",
+            "title_en": "Binary Logic & Digital Systems — slides 4–5",
             "blocks": [
                 ("p", "تبدأ المحاضرة بسؤال بسيط: كيف نبني دوائر تعمل بالقيمتين 0 و1 فقط؟ الإجابة أن القيمتين يسهل تمثيلهما <b>كهربائياً</b> بجهد عالٍ ومنخفض، ويمكن للدائرة أن <b>تتحمل الضوضاء</b> <span class='en'>(noise)</span> لأنها لا تحتاج قياس قيمة دقيقة بل فقط تحديد «أعلى أم أدنى». كما أن إرسال البتات سهل، وبناء الدوائر الثنائية بسيط. بعد ذلك نتعلم جداول الصدق والرموز والموجات، ثم قوانين الجبر البولياني لتقليل الدوائر وتحويلها."),
                 ("cols", [
@@ -65,7 +65,7 @@ LECTURE = {
         },
         {
             "title_ar": "العاكس Inverter ودواله",
-            "title_en": "The Inverter — slides 4–5",
+            "title_en": "The Inverter — slide 6",
             "blocks": [
                 ("p", "<b>العاكس</b> <span class='en'>(inverter)</span> أبسط دائرة منطقية: إذا كان المدخل <span class='mono'>0</span> فالمخرج <span class='mono'>1</span>، وإذا كان المدخل <span class='mono'>1</span> فالمخرج <span class='mono'>0</span>. رمزه مثلث صغير مع دائرة صغيرة <span class='en'>(bubble)</span> عند المخرج، ودالته <span class='mono'>Y = A′</span>. <b>جدول الصدق</b> <span class='en'>(truth table)</span> يحدد المخرج <b>لكل</b> تركيبة ممكنة من المدخلات، وهو بذلك يصف الدائرة وصفاً كاملاً."),
                 ("svg", """<svg viewBox="0 0 660 152" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
@@ -117,7 +117,7 @@ LECTURE = {
         },
         {
             "title_ar": "بوابة AND",
-            "title_en": "The AND Gate — slides 6",
+            "title_en": "The AND Gate — slide 7",
             "blocks": [
                 ("p", "بوابة <b>AND</b> تعطي <span class='mono'>1</span> <b>فقط</b> عندما تكون كل مدخلاتها <span class='mono'>1</span>، وتعطي <span class='mono'>0</span> في باقي الحالات. دالتها <span class='mono'>Y = A·B</span> ورمزها يشبه حرف D. تعمل كعملية الضرب المنطقي: وجود صفر في أي مدخل يُسقط الناتج إلى <span class='mono'>0</span>."),
                 ("svg", """<svg viewBox="0 0 660 146" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
@@ -171,7 +171,7 @@ LECTURE = {
         },
         {
             "title_ar": "بوابة OR والبوابات ثلاثية المدخلات",
-            "title_en": "OR Gate & Three-Input Gates — slides 7–9",
+            "title_en": "OR Gate & Three-Input Gates — slides 8, 10",
             "blocks": [
                 ("p", "بوابة <b>OR</b> تعطي <span class='mono'>1</span> إذا كان <b>أي</b> من مدخلاتها <span class='mono'>1</span>، ولا تعطي <span class='mono'>0</span> إلا إذا كانت كل المدخلات <span class='mono'>0</span>. دالتها <span class='mono'>Y=A+B</span> وهي «الجمع المنطقي». أما البوابات <b>ثلاثية المدخلات</b> <span class='en'>(three-input gates)</span> فتقبل ثلاثة مدخلات؛ عدد تركيباتها <span class='mono'>2³=8</span>، وتُكتب دالتها <span class='mono'>A·B·C</span> أو <span class='mono'>A+B+C</span>."),
                 ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
@@ -224,9 +224,9 @@ LECTURE = {
         },
         {
             "title_ar": "الموجات الزمنية وجداول الصدق",
-            "title_en": "Waveforms & Truth Tables — slides 8",
+            "title_en": "Waveforms & Truth Tables — slide 9",
             "blocks": [
-                ("p", "الموجات الزمنية <span class='en'>(waveforms)</span> طريقة ثالثة لتمثيل وظيفة الدائرة بجانب الرمز وجدول الصدق. كل قيمة إما <b>عالية</b> <span class='en'>(logic 1)</span> أو <b>منخفضة</span> <span class='en'>(logic 0)</span>. من الموجات يمكننا <b>بناء جدول الصدق</b> مباشرة: نقرأ قيمة كل مدخل في كل فترة زمنية ثم نحسب المخرج."),
+                ("p", "الموجات الزمنية <span class='en'>(waveforms)</span> طريقة ثالثة لتمثيل وظيفة الدائرة بجانب الرمز وجدول الصدق. كل قيمة إما <b>عالية</b> <span class='en'>(logic 1)</span> أو <b>منخفضة</b> <span class='en'>(logic 0)</span>. من الموجات يمكننا <b>بناء جدول الصدق</b> مباشرة: نقرأ قيمة كل مدخل في كل فترة زمنية ثم نحسب المخرج."),
                 ("svg", """<svg viewBox="0 0 660 162" xmlns="http://www.w3.org/2000/svg" font-family="Inter,JetBrains Mono" direction="ltr">
 <text x="18" y="18" fill="#0B2545" font-size="10.5" font-weight="700">AND gate waveforms — read one column per time interval</text>
 <g stroke="#CBD5E1" stroke-width="1"><line x1="120" y1="34" x2="120" y2="140"/><line x1="220" y1="34" x2="220" y2="140"/><line x1="320" y1="34" x2="320" y2="140"/><line x1="420" y1="34" x2="420" y2="140"/><line x1="520" y1="34" x2="520" y2="140"/></g>
@@ -277,7 +277,7 @@ LECTURE = {
         },
         {
             "title_ar": "أولوية العمليات وعناصر الهوية",
-            "title_en": "Order of Precedence & Identity Elements — slides 11–12",
+            "title_en": "Order of Precedence & Identity Elements — slides 12–13",
             "blocks": [
                 ("p", "كيف نقرأ <span class='mono'>A·B+C</span>؟ هل هو <span class='mono'>(A·B)+C</span> أم <span class='mono'>A·(B+C)</span>؟ قاعدة الجبر البولياني أن <b>AND قبل OR</b>، لذلك المعنى هو <span class='mono'>(A·B)+C</span>، وللحصول على المعنى الآخر <b>لا بد من الأقواس</b>. أما الجبر البولياني نفسه فهو نظام جبري مغلق <span class='en'>(closed algebraic system)</span> على مجموعة <span class='mono'>K</span> من عنصرين أو أكثر مع العمليتين <span class='mono'>·</span> و<span class='mono'>+</span>، وهو أداة لتحديد الدوال وتقليلها."),
                 ("formula", "A·B + C = (A·B) + C &nbsp;≠&nbsp; A·(B+C) &nbsp;·&nbsp; AND before OR"),
@@ -323,7 +323,7 @@ LECTURE = {
         },
         {
             "title_ar": "التبادلية والتجميعية والتوزيعية والمكمّل",
-            "title_en": "Commutative, Associative & Distributive Laws — slides 13–14",
+            "title_en": "Commutative, Associative & Distributive Laws — slides 14–15",
             "blocks": [
                 ("p", "لهاتي العمليتين خصائص أساسية: <b>التبادلية</b> <span class='en'>(commutativity)</span> تعني أن ترتيب المعاملين لا يؤثر في النتيجة، و<b>التجميعية</b> <span class='en'>(associativity)</span> تعني أن تجميع ثلاثة معاملات لا يؤثر فيها، و<b>التوزيعية</b> <span class='en'>(distributivity)</span> تربط العمليتين ببعضهما. كما يوجد لكل عنصر <span class='mono'>a</span> <b>مكمّل وحيد</b> <span class='mono'>a′</span> يحقق <span class='mono'>a+a′=1</span> و<span class='mono'>a·a′=0</span>. وكثيراً ما <b>يُحذف رمز AND</b> بين معاملين متجاورين."),
                 ("table", {"head": ["الخاصية", "صيغة OR", "صيغة AND"], "rows": [
@@ -371,7 +371,7 @@ LECTURE = {
         },
         {
             "title_ar": "الثنائية والتجديد",
-            "title_en": "Duality & Involution — slides 15–16",
+            "title_en": "Duality & Involution — slides 16–17",
             "blocks": [
                 ("p", "مبدأ <b>الثنائية</b> <span class='en'>(duality)</span> ينص على أن أي تعبير صحيح في الجبر البولياني فإن <b>ثنائيته</b> صحيحة أيضاً. نحصل عليه بتبديل كل <span class='mono'>+</span> بـ <span class='mono'>·</span> والعكس، وتبديل <span class='mono'>0</span> بـ <span class='mono'>1</span> والعكس، <b>مع الإبقاء على مواضع الأقواس</b>. أما <b>التجديد</b> <span class='en'>(involution)</span> فينص على أن مكمل المكمل يعيد العنصر نفسه: <span class='mono'>a″=a</span>."),
                 ("example", {"title": "سلايد 15 — ثنائية قانون التوزيعية", "en": "forming the dual", "steps": [
@@ -389,7 +389,7 @@ LECTURE = {
 <text x="150" y="74" fill="#14532D" font-size="12" font-weight="700" text-anchor="middle">a(b+c)</text>
 <text x="150" y="92" fill="#138530" font-size="8" text-anchor="middle" font-family="Inter">dual</text>
 <circle cx="510" cy="78" r="36" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.5"/>
-<text x="510" y="74" fill="#5B21B6" font-size="12" font-weight="700" text-anchor="middle">a′+b′c′</text>
+<text x="510" y="74" fill="#5B21B6" font-size="12" font-weight="700" text-anchor="middle">a′(b′+c′)</text>
 <text x="510" y="92" fill="#6D28D9" font-size="8" text-anchor="middle" font-family="Inter">complement</text>
 <line x1="290" y1="66" x2="188" y2="66" stroke="#19A93E" stroke-width="1.6"/>
 <line x1="370" y1="66" x2="472" y2="66" stroke="#6D28D9" stroke-width="1.6"/>
@@ -425,7 +425,7 @@ LECTURE = {
         },
         {
             "title_ar": "الامتصاص ومبرهنة دي مورغان",
-            "title_en": "Absorption & DeMorgan — slides 17–18",
+            "title_en": "Absorption & DeMorgan — slides 18–19",
             "blocks": [
                 ("p", "قانون <b>الامتصاص</b> <span class='en'>(absorption)</span> ينص على <span class='mono'>a+ab=a</span> و<span class='mono'>a(a+b)=a</span>؛ أي أن الحد الأصغر «يمتص» الحد الأكبر. أما <b>مبرهنة دي مورغان</b> <span class='en'>(DeMorgan's theorem)</span> فهي من أهم أدوات التبسيط، وتنص على أن مكمّل الجمع يساوي ضرب المكمّلات، ومكمّل الضرب يساوي جمع المكمّلات."),
                 ("example", {"title": "سلايد 17 — برهان الامتصاص", "en": "a+ab=a", "steps": [
@@ -480,7 +480,7 @@ LECTURE = {
         },
         {
             "title_ar": "مثال محلول: تكملة تعبير معقّد",
-            "title_en": "DeMorgan Worked Example — slides 19–20",
+            "title_en": "DeMorgan Worked Example — slide 19",
             "blocks": [
                 ("p", "السلايد الأخير يطبّق <b>مبرهنة دي مورغان</b> على تعبير متعدد الأقواس: نطلّب مكمّل <span class='mono'>a(b+z(x+a′))</span> وتبسيطه. الفكرة أن نطبّق القانون <b>مستوى بمستوى</b> من الخارج إلى الداخل، ثم نستخدم <b>التجديد</b> <span class='mono'>a″=a</span> في النهاية. هذه هي أكثر مسائل الجبر البولياني تكراراً في الاختبار."),
                 ("formula", "(a(b+z(x+a′)))′ = a′ + (b + z(x+a′))′"),
@@ -543,13 +543,13 @@ LECTURE = {
          "sol": "دالة العاكس <span class='mono'>Y=A′</span>، فإذا كان <span class='mono'>A=1</span> فإن <span class='mono'>Y=0</span>؛ الدائرة الصغيرة في الرمز تعني عكس القيمة."},
         {"cat": "MCQ", "q": "مخرج بوابة <span class='en'>AND</span> يكون <span class='mono'>1</span> عندما:",
          "options": ["أي مدخل <span class='mono'>1</span>", "كل المدخلات <span class='mono'>1</span>", "كل المدخلات <span class='mono'>0</span>", "أحد المدخلات <span class='mono'>0</span>"], "answer": 1,
-         "sol": "دالة AND هي <span class='mono'>Y=A·B</span>، وهى ضرب منطقي؛ لا يعطي واحداً إلا إذا كانت كل مدخلاته واحداً، وأي صفر يُسقط الناتج."},
+         "sol": "دالة AND هي <span class='mono'>Y=A·B</span>، وهي ضرب منطقي؛ لا يعطي واحداً إلا إذا كانت كل مدخلاته واحداً، وأي صفر يُسقط الناتج."},
         {"cat": "MCQ", "q": "المعنى الصحيح للتعبير <span class='mono'>A·B+C</span> وفق ترتيب الأولوية هو:",
          "options": ["<span class='mono'>A·(B+C)</span>", "<span class='mono'>(A·B)+C</span>", "<span class='mono'>A+B·C</span>", "غير محدد"], "answer": 1,
-         "sol": "قاعدة الجبر البولياني أن عملية AND تُحسب قبل OR، لذلك التعبير يعني <span class='mono'>(A·B)+C</span>ولكتابة المعنى الآخر لا بد من أقواس صريحة."},
+         "sol": "قاعدة الجبر البولياني أن عملية AND تُحسب قبل OR، لذلك التعبير يعني <span class='mono'>(A·B)+C</span> ولكتابة المعنى الآخر لا بد من أقواس صريحة."},
         {"cat": "MCQ", "q": "ثنائية التعبير <span class='mono'>a+0=a</span> هي:",
          "options": ["<span class='mono'>a·1=a</span>", "<span class='mono'>a+1=a</span>", "<span class='mono'>a·0=0</span>", "<span class='mono'>a′+0=a′</span>"], "answer": 0,
-         "sol": "في الثنائية نبدّل <span class='mono'>+</span> بـ <span class='mono'>·</span> و<span class='mono'>0</span> بـ <span class='mono'>1</span> مع ثبات المتغيرات، فنحصل <span class='mono'>a·1=a</span>. أما <span class='mono'>a′+0=a′</span> فهو المكمّل لا الثنائي."},
+         "sol": "في الثنائية نبدّل <span class='mono'>+</span> بـ <span class='mono'>·</span> و<span class='mono'>0</span> بـ <span class='mono'>1</span> مع ثبات المتغيرات، فنحصل <span class='mono'>a·1=a</span>. أما <span class='mono'>a′·1=a′</span> فهو المكمّل لا الثنائي."},
 
         {"cat": "TF", "q": "جدول الصدق يحدد مخارج الدائرة لكل تركيبات المدخلات الممكنة.", "answer": True,
          "sol": "صح. هذا هو تعريف جدول الصدق <span class='en'>(truth table)</span>، ولذلك يُعد وصفاً كاملاً لوظيفة الدائرة؛ فمدخلان يعطيان <span class='mono'>4</span> صفوف وثلاثة مدخلات <span class='mono'>8</span>."},
@@ -569,7 +569,7 @@ LECTURE = {
         {"cat": "CALC", "q": "ما مكمّل <span class='mono'>(a+b)</span>؟", "answers": ["a'b'", "a′b′"], "ph": "a′b′",
          "sol": "بمبرهنة دي مورغان: مكمّل الجمع يساوي ضرب المكمّلات، أي <span class='mono'>(a+b)′ = a′b′</span>."},
 
-        {"cat": "ANALYSIS", "q": "ل بوابة <span class='en'>AND</span> ثلاثية المدخلات: كم تركيبة مدخلات؟ ومتى يكون المخرج <span class='mono'>1</span>؟",
+        {"cat": "ANALYSIS", "q": "لبوابة <span class='en'>AND</span> ثلاثية المدخلات: كم تركيبة مدخلات؟ ومتى يكون المخرج <span class='mono'>1</span>؟",
          "fields": [{"label": "Combinations", "answers": ["8"], "ph": "..."},
                     {"label": "Y = 1 when", "answers": ["111", "A=B=C=1"], "ph": "..."}],
          "sol": "بثلاثة مدخلات ثنائية يصبح عدد التركيبات <span class='mono'>2³=8</span>. وبوابة AND لا يعطي المخرج واحداً إلا إذا كانت كل المدخلات واحدة، أي التركيبة <span class='mono'>111</span>."},
@@ -579,12 +579,12 @@ LECTURE = {
          "sol": "نضرب المدخلات في كل فترة: <span class='mono'>0·0=0</span>، <span class='mono'>1·0=0</span>، <span class='mono'>1·1=1</span>، <span class='mono'>0·1=0</span>؛ فالناتج <span class='mono'>0,0,1,0</span>."},
         {"cat": "ANALYSIS", "q": "للتعبير <span class='mono'>a(b+c)</span>: اكتب ثنائيته ومكمّله.",
          "fields": [{"label": "Dual", "answers": ["a+bc"], "ph": "..."},
-                    {"label": "Complement", "answers": ["a′+b′c′", "a'+b'c'"], "ph": "..."}],
-         "sol": "الثنائية: نبدّل <span class='mono'>+</span> بـ <span class='mono'>·</span> والعكس فنحصل <span class='mono'>a+bc</span> دون تغيير المتغيرات. المكمّل: نكمّل كل متغير ونبدّل العمليتين فنحصل <span class='mono'>a′+(b′+c′)′ = a′+b′c′</span>."},
+                    {"label": "Complement", "answers": ["a′(b′+c′)", "a'(b'+c')"], "ph": "..."}],
+         "sol": "الثنائية: نبدّل <span class='mono'>+</span> بـ <span class='mono'>·</span> والعكس فنحصل <span class='mono'>a+bc</span> دون تغيير المتغيرات. المكمّل: نكمّل كل متغير ونبدّل العمليتين فنحصل <span class='mono'>(a+bc)′ = a′·(bc)′ = a′(b′+c′)</span>."},
 
         {"cat": "DESIGN", "q": "صمّم دائرة تحقق <span class='mono'>Y=(A+B)′</span> واكتب اسم البوابة المستخدمة.", "answers": ["NOR", "نور"], "ph": "اسم البوابة",
          "sol": "التعبير هو مكمّل جمع متغيرين، فبوابة <span class='en'>NOR</span> تنفّذه مباشرة: بوابة OR يليها عاكس <span class='en'>(inverter)</span>، أي <span class='en'>OR</span> ثم <span class='en'>inverter</span>، وتُسمى <span class='en'>NOR</span>."},
-        {"cat": "DESIGN", "q": "اكتب خطوات إثبات قانون الامتصاص <span class='mono'>a(a+b)=a</span>.", "answers": ["a"], "ph": "الناتج النهائي",
+        {"cat": "DESIGN", "q": "ما الناتج النهائي لقانون الامتصاص <span class='mono'>a(a+b)=a</span>؟ اكتبه.", "answers": ["a"], "ph": "الناتج النهائي",
          "sol": "بالثنائية من <span class='mono'>a+ab=a</span>، أو مباشرة: <span class='mono'>a(a+b)=aa+ab=a+ab=a</span> لأن <span class='mono'>aa=a</span> ثم بالامتصاص."},
         {"cat": "DESIGN", "q": "طبّق مبرهنة دي مورغان على <span class='mono'>(ab+c′)′</span> وبسّط الناتج.", "answers": ["(a'+b')c", "(a′+b′)c"], "ph": "التعبير المبسّط",
          "sol": "نكمّل المجموع: <span class='mono'>(ab)′·(c′)′</span>. ثم نكمّل المنتج: <span class='mono'>(ab)′=a′+b′</span>، وبالتجديد <span class='mono'>(c′)′=c</span>. الناتج <span class='mono'>(a′+b′)c</span>."},

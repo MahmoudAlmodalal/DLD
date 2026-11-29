@@ -2,44 +2,44 @@
 1,1,ما النظام الرقمي؟ ولماذا ثنائي؟,Digital Systems & Why Binary — slides 1–4,7,0,1,1,1,2,2
 1,2,الأنظمة الموضعية: العشري والثماني والثنائي,Positional Number Systems — slides 6–8,7,1,1,1,1,3,2
 1,3,قوى الاثنين والوحدات والتمارين الأساسية,"Powers of Two, Bit Groups & Slide Exercises — slides 9–11",8,3,1,0,1,2,2
-1,4,تحويل الأعداد الصحيحة: القسمة المتكررة,"Decimal Integer → Any Base (Repeated Division) — slides 13–14, 16, 18–19",7,2,0,1,1,3,2
-1,5,تحويل الكسور: الضرب المتكرر,"Decimal Fraction → Any Base (Repeated Multiplication) — slides 15, 17, 20–21",7,2,0,0,1,3,2
-1,6,الست عشري وجدول الرموز 0–15,Hexadecimal & the 16-Symbol Table — slides 22–25,7,1,1,0,1,3,2
-1,7,التجميع السريع: 16↔2 و8↔2,Fast Grouping: Hex ↔ Binary ↔ Octal — slides 26–28,7,2,0,1,1,3,2
+1,4,تحويل الأعداد الصحيحة: القسمة المتكررة,"Decimal Integer → Any Base (Repeated Division) — slides 14–15, 17, 19–20",7,2,0,1,1,3,2
+1,5,تحويل الكسور: الضرب المتكرر,"Decimal Fraction → Any Base (Repeated Multiplication) — slides 16, 18, 21–22",7,2,0,0,1,3,2
+1,6,الست عشري وجدول الرموز 0–15,Hexadecimal & the 16-Symbol Table — slides 24–27,8,2,1,0,1,3,2
+1,7,التجميع السريع: 16↔2 و8↔2,Fast Grouping: Hex ↔ Binary ↔ Octal — slides 28–29,7,2,0,1,1,3,2
 1,8,عدد البتات ومدى التمثيل,"Bit Width, Range & How Many Bits? — exam favourite",8,0,1,0,1,3,3
-1,9,الجمع الثنائي: الحمل Carry,Binary Addition — slides 29–31,8,2,1,0,1,3,3
-1,10,الطرح الثنائي: الاستلاف Borrow,Binary Subtraction — slides 32–33,8,2,1,0,1,3,3
-1,11,الضرب الثنائي: الإزاحة والجمع,Binary Multiplication — slides 34–36,8,2,2,0,1,3,3
+1,9,الجمع الثنائي: الحمل Carry,Binary Addition — slides 30–32,8,2,1,0,1,3,3
+1,10,الطرح الثنائي: الاستلاف Borrow,Binary Subtraction — slides 33–34,8,2,1,0,1,3,3
+1,11,الضرب الثنائي: الإزاحة والجمع,Binary Multiplication — slides 35–36,8,2,2,0,1,3,3
 1,12,أمثلة امتحانية مركّبة,Mixed Exam-Level Worked Examples,7,3,0,0,1,3,2
 1,13,خريطة التحويل السريعة وفخاخ متقدمة,Conversion Map & Advanced Edge Cases,7,2,2,0,1,3,3
 2,1,لماذا نحتاج تمثيل الأعداد السالبة؟,Overview — Value Ranges & Signed Numbers · slides 1–6,6,0,1,1,1,3,3
-2,2,القيمة المؤشّرة Signed Magnitude,Sign-Magnitude Representation — slide 7,6,1,1,0,1,3,2
-2,3,المكمل الأول One's Complement,Diminished Radix Complement — slides 8–9,8,0,2,0,1,3,3
-2,4,المكمل الثاني Two's Complement,Radix Complement — slides 10–11,7,1,0,1,1,3,3
-2,5,اختصارات المكمل الثاني والمدى,Shortcuts & Finite Range — slides 12–13,8,1,1,0,1,3,3
-2,6,جمع المكمل الأول — الحمل الدائري,1's Complement Addition (End-Around Carry) — slides 14–16,7,1,0,1,1,3,2
-2,7,طرح المكمل الأول والثاني,Subtraction via Complements — slides 17–19,7,3,1,0,1,3,3
-2,8,أمثلة امتحانية: 13−5 و5−12,Full Worked Examples — 5-bit Codes — slides 20–21,7,2,1,0,1,3,3
-2,9,جدول المقارنة والاختبار الشامل,Signed Numbers Table & Overflow — slide 22,6,1,1,0,1,3,3
+2,2,القيمة المؤشّرة Signed Magnitude,Sign-Magnitude Representation — slide 4,6,1,1,0,1,3,2
+2,3,المكمل الأول One's Complement,Diminished Radix Complement — slide 5,8,0,2,0,1,3,3
+2,4,المكمل الثاني Two's Complement,Radix Complement — slide 6,7,1,0,1,1,3,3
+2,5,اختصارات المكمل الثاني والمدى,Shortcuts & Finite Range — slides 7–8,9,1,1,0,1,3,3
+2,6,جمع المكمل الأول — الحمل الدائري,1's Complement Addition (End-Around Carry) — slide 9,7,1,0,1,1,3,2
+2,7,طرح المكمل الأول والثاني,Subtraction via Complements — slides 10–12,8,4,1,0,1,3,3
+2,8,أمثلة امتحانية: 13−5 و5−12,Full Worked Examples — 5-bit Codes — slides 13–14,7,2,1,0,1,3,3
+2,9,جدول المقارنة والاختبار الشامل,Signed Numbers Table — slide 16,6,1,1,0,1,3,3
 3,1,نظرة عامة: لماذا نحتاج رموزاً ثنائية؟,Overview & Binary Codes — slides 1–3,6,0,1,1,1,2,2
-3,2,الترميز العشري الثنائي BCD,Binary Coded Decimal — slides 3–4,7,2,1,1,1,3,3
-3,3,رمز غراي: تمثيل بديل بأربع بتات,Gray Code — slides 5–6,7,1,0,1,1,3,3
-3,4,خصائص رمز غراي وتحويلاته,Gray Code Properties & Conversions — slides 5–6,7,2,1,1,1,3,3
+3,2,الترميز العشري الثنائي BCD,Binary Coded Decimal — slides 4–5,7,2,0,1,1,3,3
+3,3,رمز غراي: تمثيل بديل بأربع بتات,Gray Code — slide 6,7,1,0,1,1,3,3
+3,4,خصائص رمز غراي وتحويلاته,Gray Code Properties & Conversions — slide 6,7,2,1,1,1,3,3
 3,5,رموز ASCII لتمثيل الحروف,ASCII Character Code — slides 7,7,1,1,1,1,3,3
 3,6,رموز التكافؤ: بت التكافؤ,Parity Codes — slides 8,7,1,1,1,1,3,3
 3,7,مثال تطبيقي: تكافؤ رموز ASCII,Parity Code Example — slides 9–10,7,2,1,1,1,3,3
 3,8,الخلية الثنائية والسجلات,Binary Storage & Registers — slides 11–12,7,1,1,1,1,3,2
 3,9,نقل المعلومات وبناء الحاسوب,Transfer of Information & Building a Computer — slides 13–15,7,1,1,1,1,3,3
-4,1,لماذا المنطق الثنائي؟,Binary Logic & Digital Systems — slides 1–3,7,1,1,1,1,2,2
-4,2,العاكس Inverter ودواله,The Inverter — slides 4–5,8,2,1,1,1,2,2
-4,3,بوابة AND,The AND Gate — slides 6,7,2,1,1,1,2,2
-4,4,بوابة OR والبوابات ثلاثية المدخلات,OR Gate & Three-Input Gates — slides 7–9,7,2,1,1,1,2,2
-4,5,الموجات الزمنية وجداول الصدق,Waveforms & Truth Tables — slides 8,8,2,1,1,1,2,2
-4,6,أولوية العمليات وعناصر الهوية,Order of Precedence & Identity Elements — slides 11–12,7,1,1,1,1,2,2
-4,7,التبادلية والتجميعية والتوزيعية والمكمّل,"Commutative, Associative & Distributive Laws — slides 13–14",7,2,1,1,1,2,2
-4,8,الثنائية والتجديد,Duality & Involution — slides 15–16,8,2,1,1,1,2,2
-4,9,الامتصاص ومبرهنة دي مورغان,Absorption & DeMorgan — slides 17–18,7,2,1,1,1,2,2
-4,10,مثال محلول: تكملة تعبير معقّد,DeMorgan Worked Example — slides 19–20,8,1,1,1,1,3,3
+4,1,لماذا المنطق الثنائي؟,Binary Logic & Digital Systems — slides 4–5,7,1,1,1,1,2,2
+4,2,العاكس Inverter ودواله,The Inverter — slide 6,8,2,1,1,1,2,2
+4,3,بوابة AND,The AND Gate — slide 7,7,2,1,1,1,2,2
+4,4,بوابة OR والبوابات ثلاثية المدخلات,"OR Gate & Three-Input Gates — slides 8, 10",7,2,1,1,1,2,2
+4,5,الموجات الزمنية وجداول الصدق,Waveforms & Truth Tables — slide 9,8,2,1,1,1,2,2
+4,6,أولوية العمليات وعناصر الهوية,Order of Precedence & Identity Elements — slides 12–13,7,1,1,1,1,2,2
+4,7,التبادلية والتجميعية والتوزيعية والمكمّل,"Commutative, Associative & Distributive Laws — slides 14–15",7,2,1,1,1,2,2
+4,8,الثنائية والتجديد,Duality & Involution — slides 16–17,8,2,1,1,1,2,2
+4,9,الامتصاص ومبرهنة دي مورغان,Absorption & DeMorgan — slides 18–19,7,2,1,1,1,2,2
+4,10,مثال محلول: تكملة تعبير معقّد,DeMorgan Worked Example — slide 19,8,1,1,1,1,3,3
 5,1,الدالة البوليانية وتمثيلاتها الثلاثة,Boolean Functions & Representation Conversion — slides 1–5,6,1,1,1,1,3,3
 5,2,من جدول الحقيقة إلى حاصل المجاميع,Truth Table to SOP Expression — slides 6–8,7,1,1,1,1,3,3
 5,3,تبسيط التعابير بقواعد الجبر البولياني,"Reducing Boolean Expressions — slides 6, 9–10",7,1,1,1,1,3,3
@@ -52,7 +52,7 @@
 5,10,مثال التكملة وتحويل SOP إلى POS,Complementation Example & Product of Sums — slide 25,7,2,1,1,1,3,3
 5,11,الصيغ القياسية والتحويل بين Σ وΠ,Canonical Forms & Σ↔Π Conversion — slides 26–28,7,1,1,1,1,3,3
 5,12,الدوائر ذات المستويين: SOP وPOS,Two-Level SOP & POS Circuits — slides 29–33,6,1,1,1,1,3,3
-5,13,مسائل جامعة شاملة — من الجدول إلى الدائرة,Comprehensive Worked Problems — slides 33 & Exam Level,7,2,1,1,1,3,3
+5,13,مسائل جامعة شاملة — من الجدول إلى الدائرة,"Comprehensive Worked Problems — slides 9, 28 & Exam Level",7,2,1,1,1,3,3
 6,1,كم دالة منطقية توجد لعدد مدخلات معلوم؟,Logic Functions of N Variables — slides 1–3,7,1,1,1,1,3,3
 6,2,بوابة NAND وخصائصها,The NAND Gate & Its Properties — slides 4–6,7,1,1,1,1,3,3
 6,3,شاملية بوابة NAND,"Universality of NAND — slides 6, 15",7,1,1,1,1,3,3
@@ -66,25 +66,26 @@
 7,1,ما خريطة كارنوف؟,Overview — Truth Table to K-map · slides 1–3,7,1,1,0,1,3,3
 7,2,قواعد التصغير بالدوائر,Rules for K-map Minimization · slides 4–6,8,1,0,0,1,3,3
 7,3,الترتيب الرمادي والتجاور الحلقي,Gray-code Ordering & Wraparound · slides 7–9,6,1,0,1,1,3,3
-7,4,من الدائرة إلى الحد,Circle Size → Literal Count · slides 10–12,8,1,2,0,1,3,3
-7,5,أمثلة إضافية على خريطة متغيرين,Extra Worked 2-variable Examples · slides 13–14,7,2,1,0,1,3,3
+7,4,من الدائرة إلى الحد,Circle Size → Literal Count · slide 12,8,1,2,0,1,3,3
+7,5,أمثلة إضافية على خريطة متغيرين,Extra Worked 2-variable Examples — slide 11,9,2,1,0,1,3,3
 7,6,الجامع أحادي البت — جدول الحقيقة,One-bit Adder — Truth Table & Raw SOP · slides 15–16,6,1,1,1,1,3,3
-7,7,خريطة الحمل Cout — ثلاث دوائر,K-map for Cout · slides 17–20,8,1,1,0,1,3,3
-7,8,الاشتقاق الجبري الكامل لـ Cout,Full Algebraic Derivation of Cout · slide 15 revisited,8,2,1,0,1,3,3
-7,9,خريطة المجموع S — لا تصغير ممكن,K-map for Sum — No Possible Reduction · slides 21–26,8,1,1,0,1,3,3
-7,10,التنفيذ الفيزيائي للجامع,Physical Implementation of the One-bit Adder · slides 27–29,7,2,1,1,1,3,3
-7,11,خلاصة المحاضرة السابعة,Lecture 07 Summary · slides 30–32,7,1,1,0,1,3,3
-8,1,خريطة أربعة متغيرات,Four-input K-maps — 16 Minterms · slides 1–3,7,1,1,0,1,3,3
-8,2,مثال التصميم — أقل من LT,Design Example — LT (A<B) · slides 4–5,8,1,1,0,1,3,3
-8,3,مثال التصميم — المساواة EQ,Design Example — Equality · slides 4–5,8,1,1,0,1,3,3
-8,4,مثال التصميم — أكبر من GT,Design Example — Greater Than · slides 4–5,8,1,1,0,1,3,3
-8,5,الخطوات العملية للتنفيذ,Physical Implementation — Table → Map → SOP → Gates · slides 6–7,8,1,1,0,1,3,3
-8,6,مثال تصغير رباعي المتغيرات,Four-variable Reduction Example · slides 8–9,7,1,1,0,1,3,3
-8,7,المبسّطات الأولية والجوهرية,Prime & Essential Prime Implicants · slides 10–13,7,1,1,0,1,3,3
-8,8,إجراء التغطية واختيار الحدود,Covering Procedure · slides 14–16,7,1,1,0,1,3,3
-8,9,الحالات غير المحددة X,Don't-care Conditions · slides 17–19,8,1,0,0,1,3,3
-8,10,تصغير f مع وبدون حالات X,Main Example — With and Without Don't Cares · slides 20–22,7,1,1,0,1,3,3
-8,11,تغطيات بديلة وخلاصة المحاضرة,Alternative Covers & Lecture Summary · slides 23–23,8,1,1,0,1,3,3
+7,7,خريطة الحمل Cout — ثلاث دوائر,K-map for Cout · slides 13–15,8,1,1,0,1,3,3
+7,8,الاشتقاق الجبري الكامل لـ Cout,Full Algebraic Derivation of Cout · slide 12,8,2,1,0,1,3,3
+7,9,خريطة المجموع S — لا تصغير ممكن,K-map for Sum — No Possible Reduction · slides 16–20,8,1,1,0,1,3,3
+7,10,التنفيذ الفيزيائي للجامع,Physical Implementation of the One-bit Adder · slides 20–21,7,2,1,1,1,3,3
+7,11,خلاصة المحاضرة السابعة,Lecture 07 Summary · slides 21–22,7,1,1,0,1,3,3
+8,1,خريطة أربعة متغيرات,Four-input K-maps — 16 Minterms · slides 2–3,7,1,1,0,1,3,3
+8,2,مثال التصميم — أقل من LT,Design Example — LT (A&lt;B) · slide 4,8,1,1,0,1,3,3
+8,3,مثال التصميم — المساواة EQ,Design Example — Equality · slide 4,8,1,1,0,1,3,3
+8,4,مثال التصميم — أكبر من GT,Design Example — Greater Than · slide 4,8,1,1,0,1,3,3
+8,5,الخطوات العملية للتنفيذ,Physical Implementation — Table → Map → SOP → Gates · slide 5,8,1,1,0,1,3,3
+8,6,مثال تصغير رباعي المتغيرات,"Four-variable Reduction Example · slides 7–9, 13",7,1,1,0,1,3,3
+8,7,المبسّطات الأولية والجوهرية,"Prime & Essential Prime Implicants · slides 7–9, 13",7,1,1,0,1,3,3
+8,8,إجراء التغطية واختيار الحدود,Covering Procedure · slides 13–14,7,1,1,0,1,3,3
+8,9,أمثلة السلايدات 10–12 و21 — تغطيات إضافية,"Extra Worked Maps — slides 10–12, 21",6,4,0,0,1,2,2
+8,10,الحالات غير المحددة X,Don't-care Conditions · slides 15–19,8,1,0,0,1,3,3
+8,11,تصغير f مع وبدون حالات X,"Main Example — With and Without Don't Cares · slides 17, 20",7,1,1,0,1,3,3
+8,12,تغطيات بديلة وخلاصة المحاضرة,"Alternative Covers & Lecture Summary · slides 19, 21–22",8,1,1,0,1,3,3
 9,1,البوابات الكونية وفكرة دفع الفقاعات,Overview — Universal Gates & Bubble Pushing · slides 1–4,7,0,1,1,1,3,3
 9,2,مثال محلول كامل: الوصول إلى Y = A'B'C + D',Full Worked Bubble-Pushing Example — slides 5–6,6,2,1,1,1,3,3
 9,3,الرمزان المكافآن لـ NAND وNOR,DeMorgan Equivalent Symbols — slides 7–8,7,1,1,1,1,3,3
@@ -101,30 +102,31 @@
 10,5,المفكّك: مخرجات one-hot,Decoders — N:2ᴺ One-Hot Outputs · slides 10,7,1,1,1,1,3,3
 10,6,بناء مفكّك 2:4 بأربع بوابات AND,Decoder Implementation with AND Gates — slides 11,7,1,1,1,1,3,3
 10,7,المفكّك مع OR لتنفيذ XNOR,Decoder + OR for XNOR — slides 12,7,1,1,1,1,3,3
-10,8,القاعدة العامة للدوال بصيغة <span class='en'>Canonical SOP</span>,Canonical SOP with Decoders — slides 13,6,1,1,1,1,3,3
-10,9,خريطة المحاضرة وخلاصة الاختبار,Lecture Map & Exam Summary — slides 14,6,1,1,1,1,3,3
+10,8,القاعدة العامة للدوال بصيغة <span class='en'>Canonical SOP</span>,Canonical SOP with Decoders — slides 13–14,7,2,1,1,1,3,3
+10,9,خريطة المحاضرة وخلاصة الاختبار,Lecture Map & Exam Summary — slide 15,6,1,1,1,1,3,3
 11,1,المنطق التركيبي مقابل المنطق التتابعي,Combinational vs Sequential Logic — slides 1–6,6,0,1,1,1,3,3
-11,2,متغيرات الحالة والدائرة ذات التغذية الراجعة,State Variables & Feedback Structure — slides 7–9,6,0,1,1,1,3,3
-11,3,التزامن وغير التزامن والساعة,Synchronous vs Asynchronous & the Clock — slides 10–12,6,1,1,1,1,3,3
-11,4,القلاّب والدوائر التتابعية المُساعة,Flip-Flops & Clocked Sequential Circuits — slides 13–16,7,0,1,1,1,3,3
-11,5,مزلاج <span class='en'>SR</span> ببوابات <span class='en'>NOR</span> المتقاطعة,SR Latch with Cross-Coupled NOR Gates — slides 17–18,7,1,1,1,1,3,3
-11,6,الحالة غير المعرّفة في مزلاج <span class='en'>NOR</span>,Undefined & Forbidden States of the NOR SR Latch — slides 19–21,6,1,1,1,1,3,3
+11,2,متغيرات الحالة والدائرة ذات التغذية الراجعة,State Variables & Feedback Structure — slides 3–6,6,0,1,1,1,3,3
+11,3,التزامن وغير التزامن والساعة,Synchronous vs Asynchronous & the Clock — slides 7–10,6,1,1,1,1,3,3
+11,4,القلاّب والدوائر التتابعية المُساعة,Flip-Flops & Clocked Sequential Circuits — slides 11–14,8,0,1,1,1,3,3
+11,5,مزلاج <span class='en'>SR</span> ببوابات <span class='en'>NOR</span> المتقاطعة,SR Latch with Cross-Coupled NOR Gates — slides 15–16,7,1,1,1,1,3,3
+11,6,الحالة غير المعرّفة في مزلاج <span class='en'>NOR</span>,Undefined & Forbidden States of the NOR SR Latch — slides 17–21,6,1,1,1,1,3,3
 11,7,مزلاج <span class='en'>SR</span> ببوابات <span class='en'>NAND</span> المتقاطعة,SR Latch with Cross-Coupled NAND Gates — slides 22–23,6,1,1,1,1,3,3
 11,8,بناء مزلاج <span class='en'>D</span> من مزلاج <span class='en'>SR</span>,D Latch Construction & Internal Nodes — slides 24–25,7,1,1,1,1,3,3
 11,9,شفافية مزلاج <span class='en'>D</span> والحساسية للمستوى,D Latch Transparency & Level Sensitivity — slides 26–27,6,1,1,1,1,3,3
 11,10,قلاّب <span class='en'>D</span> الرئيسي–التابع,Master–Slave D Flip-Flop Structure — slides 28–29,6,1,1,1,1,3,3
-11,11,سلوك الحافة الصاعدة في قلاّب <span class='en'>D</span>,Positive-Edge Behavior & Timing — slides 30–31,6,1,1,1,1,3,3
-11,12,السجل: بنك من قلاّبات <span class='en'>D</span> متشاركة الساعة,Register — A Bank of N D Flip-Flops — slides 32,6,1,1,1,1,3,3
-11,13,ملخص المحاضرة وأمثلة امتحانية إضافية,"Summary, Comparison & Extra Worked Examples — slides 33",6,1,1,1,1,3,3
+11,11,سلوك الحافة الصاعدة في قلاّب <span class='en'>D</span>,Positive-Edge Behavior & Timing — slide 30,6,1,1,1,1,3,3
+11,12,السجل: بنك من قلاّبات <span class='en'>D</span> متشاركة الساعة,Register — A Bank of N D Flip-Flops — slide 31,6,1,1,1,1,3,3
+11,13,ملخص المحاضرة وأمثلة امتحانية إضافية,"Summary, Comparison & Extra Worked Examples — slide 32",6,1,1,1,1,3,3
 12,1,ما آلة الحالات المنتهية؟,Finite State Machines — Definition & Parameters — slides 3–4,7,1,1,1,1,3,3
 12,2,مخطط آلة الحالات: منطق الحالة التالية ومنطق المخرج والسجل,"FSM Block Diagram — Next-State Logic, Output Logic & Register — slides 5",6,1,1,1,1,3,3
 12,3,جدول الحالات — الجدول المعطى في السلايد,The Given State Table — Present / Next / Output — slides 6,7,1,1,1,1,3,3
 12,4,تسمية الحالات <span class='mono'>s₀ … s₃</span> وتمثيلها الثنائي,Named States & Their Binary Encoding — slides 7,7,1,1,1,1,3,3
 12,5,مخطط الحالات وتسمية الأسهم <span class='mono'>x/y</span>,State Diagram with x/y Labels — slides 8–9,6,1,1,1,1,3,3
 12,6,آلة <span class='en'>Moore</span> مقابل آلة <span class='en'>Mealy</span>,Moore vs Mealy Machines — slides 10,6,1,1,1,1,3,3
-12,7,آلة الحالات في المعالج: المسار البياناتي ووحدة التحكم,Datapath + Control — Concept of the State Machine — slides 11–12,6,1,1,1,1,3,3
-12,8,خطوات تصميم آلة الحالات الأربع,Four-Step FSM Design Procedure — slides 13,7,1,0,1,1,3,3
-12,9,تتبّع زمني كامل وأمثلة امتحانية إضافية,Full Timing Trace & Extra Exam Examples — slides 3–13 recap,7,1,1,1,1,3,3
+12,7,مثال السلايد 12 — آلتا <span class='en'>Moore</span> و<span class='en'>Mealy</span>,Worked Example — S₀ / S₁ / S₂ — slide 12,4,1,0,0,1,2,2
+12,8,آلة الحالات في المعالج: المسار البياناتي ووحدة التحكم,Datapath + Control — Concept of the State Machine — slide 13,6,1,1,1,1,3,3
+12,9,خطوات تصميم آلة الحالات الأربع,Four-Step FSM Design Procedure — slide 14,7,1,0,1,1,3,3
+12,10,تتبّع زمني كامل وأمثلة امتحانية إضافية,Full Timing Trace & Extra Exam Examples — slides 3–13 recap,7,1,1,1,1,3,3
 13,1,ما المعمارية الدقيقة؟,Microarchitecture — The Hardware Realization — slides 3,6,1,1,1,1,3,3
 13,2,بنية واحدة ومعماريات دقيقة متعددة,"One Architecture, Many Microarchitectures — slides 4",6,1,1,1,1,3,3
 13,3,تصميم المعالج: مسار البيانات ووحدة التحكم,Microarchitecture Design Process — Datapath & Control — slides 5,6,1,1,1,1,3,3

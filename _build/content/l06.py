@@ -155,7 +155,7 @@ LECTURE = {
                 ], "cls": "compact", "widths": ["22%", "44%", "34%"]}),
                 ("example", {"title": "مثال محسوب — بوابة <span class='mono'>OR</span> من <span class='mono'>NAND</span>", "en": "Worked", "steps": [
                     "نكوّن <span class='mono'>A'=(AA)'</span> و<span class='mono'>B'=(BB)'</span>.",
-                    "ندخل هاذين المخرجين إلى بوابة <span class='mono'>NAND</span> ثالثة.",
+                    "ندخل هذين المخرجين إلى بوابة <span class='mono'>NAND</span> ثالثة.",
                     "الناتج <span class='mono'>Y=(A'B')'=A''+B''=A+B</span>.",
                     "التحقق عند <span class='mono'>A=1,B=0</span>: <span class='mono'>A'=0,B'=1</span> ⇒ <span class='mono'>(0·1)'=1 ✓</span>.",
                 ], "answer": "<span class='mono'>((AA)'(BB)')'=A+B</span>"}),
@@ -182,7 +182,7 @@ LECTURE = {
             "title_ar": "بوابة NOR وخصائصها",
             "title_en": "The NOR Gate & Its Properties — slides 7–8, 12",
             "blocks": [
-                ("p", "بوابة <span class='mono'>NOR</span> هي بوابة <span class='mono'>OR</span> يتبعها عاكس، أي <span class='mono'>Y=(A+B)'</span>. رمزها بوابة <span class='mono'>OR</span> مع دائرة فقاعة عند المخرج. ناتجها يكون 0 فقط عندما يكون كل المدخلات 1؟ لا — يكون 1 فقط عندما <b>كل المدخلات 0</b>."),
+                ("p", "بوابة <span class='mono'>NOR</span> هي بوابة <span class='mono'>OR</span> يتبعها عاكس، أي <span class='mono'>Y=(A+B)'</span>. رمزها بوابة <span class='mono'>OR</span> مع دائرة فقاعة عند المخرج. ناتجها يكون 0 عندما يكون أي مدخل 1، ولا يكون 1 إلا إذا كانت <b>كل المدخلات 0</b>."),
                 ("formula", "Y=(A+B)' &nbsp;·&nbsp; NOR(a,a)=a' &nbsp;·&nbsp; (NOR(a,b))'=a+b &nbsp;·&nbsp; NOR(a',b')=ab"),
                 ("table", {"head": ["<span class='mono'>A</span>", "<span class='mono'>B</span>", "<span class='mono'>A+B</span>", "<span class='mono'>Y=(A+B)'</span>"], "rows": [
                     ["0", "0", "0", "1"], ["0", "1", "1", "0"], ["1", "0", "1", "0"], ["1", "1", "1", "0"],
@@ -257,7 +257,7 @@ LECTURE = {
                 ], "cls": "compact", "widths": ["22%", "44%", "34%"]}),
                 ("example", {"title": "مثال محسوب — <span class='mono'>AND</span> من <span class='mono'>NOR</span>", "en": "Worked", "steps": [
                     "نكوّن <span class='mono'>A'=(A+A)'</span> و<span class='mono'>B'=(B+B)'</span>.",
-                    "ندخل هاذين المخرجين في بوابة <span class='mono'>NOR</span> أخرى.",
+                    "ندخل هذين المخرجين في بوابة <span class='mono'>NOR</span> أخرى.",
                     "الناتج <span class='mono'>Y=(A'+B')'=A''B''=AB</span>.",
                     "التحقق عند <span class='mono'>A=1,B=1</span>: <span class='mono'>A'=B'=0</span> ⇒ <span class='mono'>(0+0)'=1 ✓</span>.",
                 ], "answer": "<span class='mono'>((A+A)'+(B+B)')'=AB</span>"}),
@@ -311,7 +311,7 @@ LECTURE = {
                     "<span class='mono'>1⊙0=0</span> لأن <span class='mono'>XNOR</span> مكمّل <span class='mono'>XOR</span>.",
                 ], "answer": "<span class='mono'>1⊕1=0 · 1⊕0=1 · 1⊙1=1 · 1⊙0=0</span>"}),
                 ("note", "green", "<b>التفسير اللفظي:</b> <span class='mono'>XOR</span> يؤكد ناتجه عندما يكون <b>مدخل واحد بالضبط</b> مؤكداً <span class='en'>(asserted)</span>، ولهذا يسمى «أو حصرياً». <span class='mono'>XNOR</span> يعكس هذا الشرط.", "Meaning of XOR"),
-                ("note", "sky", "<b>مثال إضافي)</b> لثلاثة مدخلات، <span class='mono'>XOR</span> يعطي 1 إذا كان عدد الآحاد فردياً <span class='en'>(odd parity)</span>: <span class='mono'>1⊕0⊕1=0</span> لأن عدد الآحاد 2 زوجي.", "3-input XOR"),
+                ("note", "sky", "<b>مثال إضافي:</b> لثلاثة مدخلات، <span class='mono'>XOR</span> يعطي 1 إذا كان عدد الآحاد فردياً <span class='en'>(odd parity)</span>: <span class='mono'>1⊕0⊕1=0</span> لأن عدد الآحاد 2 زوجي.", "3-input XOR"),
                 ("drill", {"title": "تدريب سريع — XOR / XNOR", "en": "Quick Drill — answers in green", "items": [
                     ("<span class='mono'>1⊕1=?</span>", "<span class='mono'>0</span>"),
                     ("<span class='mono'>0⊕1=?</span>", "<span class='mono'>1</span>"),
@@ -333,7 +333,7 @@ LECTURE = {
             "title_ar": "دي مورغان وتكافؤ الرموز ذات الفقاعات",
             "title_en": "DeMorgan & Bubble-Style Gate Equivalence — slides 12–14, 17–18",
             "blocks": [
-                ("p", "قاعدة دي مورغان هي المفتاح لقراءة الرموز ذات الفقاعات: <b>انقل الفقاعة إلى اليسار، وبدّل شكل البوابة، وكمّل المتغيرات عند الفقاعات</b>. لهذا فإن بوابة <span class='mono'>NAND</span> ذات القراءة الفعّالة المرتفعة تعادل رماً آخر بفقاعات على المدخلات والمخرج عند قراءته منطقياً."),
+                ("p", "قاعدة دي مورغان هي المفتاح لقراءة الرموز ذات الفقاعات: <b>انقل الفقاعة إلى اليسار، وبدّل شكل البوابة، وكمّل المتغيرات عند الفقاعات</b>. لهذا فإن بوابة <span class='mono'>NAND</span> ذات القراءة الفعّالة المرتفعة تعادل رمزاً آخر بفقاعات على المدخلات والمخرج عند قراءته منطقياً."),
                 ("formula", "(a+b)' = a'b' &nbsp;·&nbsp; (ab)' = a'+b' &nbsp;·&nbsp; (a')'=a"),
                 ("svg", """<svg viewBox="0 0 660 152" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <defs><marker id="l06d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#19A93E"/></marker></defs>
@@ -476,7 +476,7 @@ LECTURE = {
                     "بالمنطق السالب تُقرأ البوابة كـ <span class='mono'>OR</span> للإشارات الفعّالة منخفضة.",
                 ], "answer": "<span class='mono'>A'+B'=(AB)'</span> — نفس الدالة بقراءتين"}),
                 ("note", "sky", "<b>اتفاق المساق:</b> نستخدم في الغالب <b>المنطق الموجب</b>، أي أن 1 تعني <span class='mono'>HIGH</span>. لكن فهم المنطق السالب ضروري لقراءة الرموز ذات الفقاعات في <span class='en'>datasheets</span> والدوائر العملية.", "Course convention"),
-                ("note", "red", "<b>فح قاتل:</b> قراءة الرمز ذي الفقاعات دون تطبيق دي مورغان. دائماً اكتب التعبرة أولاً ثم بسّطها، ولا تحكم من شكل البوابة وحده.", "Deadly trap"),
+                ("note", "red", "<b>فخ قاتل:</b> قراءة الرمز ذي الفقاعات دون تطبيق دي مورغان. دائماً اكتب التعبير أولاً ثم بسّطها، ولا تحكم من شكل البوابة وحده.", "Deadly trap"),
                 ("drill", {"title": "تدريب سريع — Logic Levels", "en": "Quick Drill — answers in green", "items": [
                     ("في المنطق الموجب 1 تعني؟", "<span class='mono'>HIGH</span>"),
                     ("في المنطق السالب 1 تعني؟", "<span class='mono'>LOW</span>"),
@@ -521,8 +521,8 @@ LECTURE = {
 </svg>""", "دائرة XOR بأربع بوابات NAND"),
                 ("example", {"title": "اشتقاق دائرة <span class='mono'>XOR</span> من <span class='mono'>NAND</span>", "en": "Worked design", "steps": [
                     "نبدأ بـ <span class='mono'>n1=(AB)'</span> (بوابة <span class='mono'>NAND</span> أولى).",
-                    "نكوّن <span class='mono'>n2=(A·n1)'=A'+AB'=A'+B'</span> (بالتوزيع والامتصاص).",
-                    "نكوّن <span class='mono'>n3=(B·n1)'=(B(A B)')'=B'+AB</span> — رياضياً <span class='mono'>n3=A'+B'</span>? لا؛ نعتمد الصيغة القياسية <span class='mono'>n3=(B·n1)'</span>.",
+                    "نكوّن <span class='mono'>n2=(A·n1)'=(A(AB)')'=A'+AB=A'+B</span> (دي مورغان ثم الامتصاص).",
+                    "نكوّن <span class='mono'>n3=(B·n1)'=(B(AB)')'=B'+AB=B'+A</span> (بالطريقة نفسها).",
                     "الناتج <span class='mono'>Y=(n2·n3)'=A'B+AB'=A⊕B</span> ✓.",
                 ], "answer": "<span class='mono'>((A(AB)')'·(B(AB)')')'=A⊕B</span>"}),
                 ("example", {"title": "مثال حسابي — عدد الدوال لـ <span class='mono'>N=3</span>", "en": "Extra worked", "steps": [
@@ -586,7 +586,7 @@ LECTURE = {
          "answers": ["65536", "65,536"], "ph": "عدد",
          "sol": "الخطوة 1: عدد الصفوف <span class='mono'>2⁴=16</span>. الخطوة 2: عدد الدوال <span class='mono'>2^16=65536</span>."},
         {"cat": "CALC", "q": "احسب <span class='mono'>(1⊕0⊕1)</span> ثم <span class='mono'>(1⊙0)</span> واكتب الناتجين مفصولين بفاصلة.",
-         "answers": ["0,0", "00"], "ph": "0,0",
+         "answers": ["0,0"], "ph": "0,0",
          "sol": "لأن عدد الآحاد في <span class='mono'>1⊕0⊕1</span> زوجي (2) فالناتج 0. و<span class='mono'>XNOR</span> مكمّل <span class='mono'>XOR</span>، و<span class='mono'>1⊕0=1</span> ⇒ <span class='mono'>1⊙0=0</span>."},
 
         {"cat": "ANALYSIS", "q": "لدالة ذات مدخلين عمود الناتج <span class='mono'>0110</span> للصفوف <span class='mono'>00,01,10,11</span>. حدّد البوابة والتعبير.",

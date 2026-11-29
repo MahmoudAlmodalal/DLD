@@ -359,6 +359,11 @@ LECTURE = {
                     "في <span class='en'>Mealy</span>: تُكتب الحلقة كـ <span class='mono'>1/0</span>، والانتقال كـ <span class='mono'>0/0</span>، ومن <span class='mono'>S₁</span> إلى <span class='mono'>S₀</span> كـ <span class='mono'>1/1</span>.",
                     "النتيجة: نفس السلوك، لكن مخرج <span class='en'>Mealy</span> يتغيّر فوراً مع المدخل بينما مخرج <span class='en'>Moore</span> يتغيّر بعد الحافة.",
                 ], "answer": "Moore: جدولان · Mealy: جدول واحد بصيغة <span class='mono'>x/y</span>"}),
+                ("drill", {"title": "تدريب سريع — مثال S₀/S₁/S₂", "items": [
+                    ("مخرجات Moore", "<span class='mono'>S₀=0 · S₁=0 · S₂=1</span>"),
+                    ("من S₀ مع x=0", "S₁ ومخرج 0"),
+                    ("من S₁ مع x=1", "S₀ ومخرج 1 في Mealy"),
+                    ("بعد reset نبدأ من؟", "<span class='mono'>S₀</span>")]}),
             ],
             "traps": [
                 "نسبة مخرج <span class='en'>Mealy</span> إلى الحالة التالية بدل الحالة الحالية والمدخل.",
@@ -587,7 +592,7 @@ LECTURE = {
 
         {"cat": "DESIGN", "q": "اكتب معادلات الحالة التالية ومعادلة المخرج للآلة المعطاة باستخدام <span class='mono'>Q₁Q₀</span> و<span class='mono'>x</span>.",
          "answers": ["Q1+=x+Q0,Q0+=Q1x,y=Q1Q0x", "Q1+=x+Q0, Q0+=Q1x, y=Q1Q0x", "Q1+=x+Q0 ; Q0+=Q1x ; y=Q1Q0x"], "ph": "ثلاث معادلات",
-         "sol": "نرسم خريطة كارنو لكل من <span class='mono'>Q₁⁺</span> و<span class='mono'>Q₀⁺</span> و<span class='mono'>y</span> من الجدول. الناتج: <span class='mono'>Q₁⁺=x+Q₁Q₀'</span> (لأن <span class='mono'>x=1</span> أو <span class='mono'>Q₀=1</span> — الحالتان <span class='mono'>01</span> و<span class='mono'>11</span> — تجعل البت 1؛ أما <span class='mono'>10</span> مع <span class='mono'>x=0</span> فتعطي <span class='mono'>00</span>)، و<span class='mono'>Q₀⁺=Q₁x</span> (فقط عند الحالتين <span class='mono'>10,11</span> مع <span class='mono'>x=1</span>)، و<span class='mono'>y=Q₁Q₀x</span> (فقط عند <span class='mono'>11</span> مع <span class='mono'>x=1</span>)."},
+         "sol": "نرسم خريطة كارنو لكل من <span class='mono'>Q₁⁺</span> و<span class='mono'>Q₀⁺</span> و<span class='mono'>y</span> من الجدول. الناتج: <span class='mono'>Q₁⁺=x+Q₀</span> (لأن <span class='mono'>x=1</span> أو <span class='mono'>Q₀=1</span> — الحالتان <span class='mono'>01</span> و<span class='mono'>11</span> — تجعل البت 1؛ أما <span class='mono'>10</span> مع <span class='mono'>x=0</span> فتعطي <span class='mono'>00</span>)، و<span class='mono'>Q₀⁺=Q₁x</span> (فقط عند الحالتين <span class='mono'>10,11</span> مع <span class='mono'>x=1</span>)، و<span class='mono'>y=Q₁Q₀x</span> (فقط عند <span class='mono'>11</span> مع <span class='mono'>x=1</span>)."},
         {"cat": "DESIGN", "q": "اكتب خطوات تصميم آلة حالة من مواصفة مكتوبة بترتيبها الصحيح.",
          "answers": ["تحديد المدخلات والمخرجات،رسم مخطط الحالات،كتابة الجداول،كتابة المعادلات،رسم الدائرة", "inputs/outputs,diagram,tables,equations,circuit"], "ph": "أربع خطوات",
          "sol": "الترتيب: (1) تحديد المدخلات والمخرجات؛ (2) رسم مخطط انتقال الحالات؛ (3) كتابة جدول الانتقال وجدول المخرج لـ <span class='en'>Moore</span> أو الجدول المشترك لـ <span class='en'>Mealy</span>؛ (4) كتابة المعادلات <span class='en'>Boolean</span> للحالة التالية والمخرج ثم رسم الدائرة. أي قفز للخطوة 4 قبل الجدول يسبب أخطاء."},

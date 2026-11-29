@@ -257,7 +257,7 @@ LECTURE = {
             "title_en": "Decoder Implementation with AND Gates — slides 11",
             "blocks": [
                 ("p", "يُبنى المفكّك <span class='mono'>N:2ᴺ</span> من <span class='mono'>2ᴺ</span> بوابة <span class='mono'>AND</span>، كل بوابة ذات <span class='mono'>N</span> مداخل، وتستقبل كل واحدة تركيبة مختلفة من الصور الصحيحة أو المعكوسة للمتغيرات. لذلك يمثل كل مخرج <b>حدّاً صغيراً</b> <span class='en'>(minterm)</span> واحداً."),
-                ("svg", """<svg viewBox="0 0 683 165" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 699 165" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="16" y="16" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">2:4 decoder from four 2-input AND gates (true and complemented literals)</text>
 <line x1="60" y1="38" x2="60" y2="150" stroke="#1D4E89" stroke-width="1.4"/><line x1="120" y1="38" x2="120" y2="150" stroke="#19A93E" stroke-width="1.4"/>
 <line x1="180" y1="38" x2="180" y2="150" stroke="#1D4E89" stroke-width="1.4"/><line x1="240" y1="38" x2="240" y2="150" stroke="#19A93E" stroke-width="1.4"/>
@@ -266,13 +266,13 @@ LECTURE = {
 <path d="M330,42 L356,42 A15,15 0 0 1 356,72 L330,72 Z"/><path d="M330,82 L356,82 A15,15 0 0 1 356,112 L330,112 Z"/>
 <path d="M330,122 L356,122 A15,15 0 0 1 356,152 L330,152 Z"/><path d="M440,42 L466,42 A15,15 0 0 1 466,72 L440,72 Z"/>
 </g>
-<g stroke="#475569" stroke-width="1.1"><line x1="120" y1="50" x2="330" y2="50"/><line x1="240" y1="64" x2="330" y2="64"/>
-<line x1="120" y1="90" x2="330" y2="90"/><line x1="180" y1="104" x2="330" y2="104"/>
-<line x1="60" y1="130" x2="330" y2="130"/><line x1="180" y1="144" x2="330" y2="144"/>
-<line x1="60" y1="50" x2="440" y2="50"/><line x1="180" y1="64" x2="440" y2="64"/></g>
+<g stroke="#475569" stroke-width="1.1"><line x1="60" y1="50" x2="330" y2="50"/><line x1="180" y1="64" x2="330" y2="64"/>
+<line x1="60" y1="90" x2="330" y2="90"/><line x1="240" y1="104" x2="330" y2="104"/>
+<line x1="120" y1="130" x2="330" y2="130"/><line x1="180" y1="144" x2="330" y2="144"/>
+<line x1="120" y1="50" x2="440" y2="50"/><line x1="240" y1="64" x2="440" y2="64"/></g>
 <g fill="#0B2545" font-size="10"><text x="372" y="61">Y3</text><text x="372" y="101">Y2</text><text x="372" y="141">Y1</text><text x="482" y="61">Y0</text></g>
 <text x="500" y="62" fill="#138530" font-size="10">A1 A0</text><text x="500" y="102" fill="#138530" font-size="10">A1 A0'</text><text x="500" y="142" fill="#138530" font-size="10">A1' A0</text>
-<text x="500" y="82" fill="#B45309" font-size="9">… and Y0 = A1' A0' (bottom gate)</text>
+<text x="500" y="82" fill="#B45309" font-size="9">… and Y0 = A1' A0' (top-right gate)</text>
 </svg>""", "مفكّك 2:4 من أربع بوابات AND ومكاملات المدخلات"),
                 ("table", {"head": ["المخرج", "الحد الصغير", "القيمة المطلوبة"], "rows": [
                     ["Y0", "A1' A0'", "A1=0 وA0=0"], ["Y1", "A1' A0", "A1=0 وA0=1"],
@@ -351,19 +351,25 @@ LECTURE = {
         },
         {
             "title_ar": "القاعدة العامة للدوال بصيغة <span class='en'>Canonical SOP</span>",
-            "title_en": "Canonical SOP with Decoders — slides 13",
+            "title_en": "Canonical SOP with Decoders — slides 13–14",
             "blocks": [
                 ("p", "أسهل طريقة لاستخدام المفكّك هي كتابة الدالة كجدول حقيقة أو بصيغة <b>مجموع النواتج القانوني</b> <span class='en'>(canonical sum-of-products)</span>. دالة بـ <span class='mono'>N</span> مداخل و<span class='mono'>M</span> صفوف ذات القيمة 1 تُنفَّذ بمفكّك <span class='mono'>N:2ᴺ</span> وبوابة <span class='mono'>OR</span> ذات <span class='mono'>M</span> مداخل.",),
                 ("table", {"head": ["N", "المخرجات 2ᴺ", "بوابات AND", "أقصى مداخل OR"], "rows": [
                     ["2", "4", "4", "4"], ["3", "8", "8", "8"], ["4", "16", "16", "16"],
                 ], "cls": "compact", "widths": ["16%", "28%", "28%", "28%"]}),
-                ("example", {"title": "تنفيذ Y=Σm(1,2,5,7) بمفكّك 3:8", "en": "Worked design", "steps": [
+                ("example", {"title": "مثال إضافي — تنفيذ Y=Σm(1,2,5,7) بمفكّك 3:8", "en": "Worked design", "steps": [
                     "المتغيرات <span class='mono'>A,B,C</span> مع <span class='mono'>A</span> الأكثر أهمية، وعدد المخرجات <span class='mono'>2³=8</span>.",
                     "الصفوف ذات القيمة 1 هي <span class='mono'>1, 2, 5, 7</span>، إذن نحتاج بوابة <span class='mono'>OR</span> بـ 4 مداخل.",
                     "الحدود: <span class='mono'>m1=A'B'C</span>، <span class='mono'>m2=A'BC'</span>، <span class='mono'>m5=AB'C</span>، <span class='mono'>m7=ABC</span>.",
                     "الناتج <span class='mono'>Y=m1+m2+m5+m7=A'B'C+A'BC'+AB'C+ABC</span>.",
                     "التحقق عند <span class='mono'>ABC=101</span> (الصف 5): <span class='mono'>AB'C=1·1·1=1</span> وكل حد آخر صفر ⇒ <span class='mono'>Y=1</span> ✓",
                 ], "answer": "مفكّك 3:8 + OR بأربعة مداخل: m1, m2, m5, m7"}),
+                ("example", {"title": "مثال السلايد 14 — جامع كامل بمفكّك 3:8", "en": "Full adder from a decoder", "steps": [
+                    "نوصل المدخلات بالمفكّك: <span class='mono'>x→S₂ · y→S₁ · z→S₀</span> (حيث <span class='mono'>S₂</span> هو البت الأكثر أهمية).",
+                    "المجموع <span class='mono'>S = Σm(1,2,4,7)</span> ⇒ نجمع المخارج <span class='mono'>1,2,4,7</span> ببوابة <span class='mono'>OR</span>.",
+                    "الحمل <span class='mono'>C = Σm(3,5,6,7)</span> ⇒ نجمع المخارج <span class='mono'>3,5,6,7</span> ببوابة <span class='mono'>OR</span> ثانية.",
+                    "التحقق عند <span class='mono'>xyz=111</span>: المخرج <span class='mono'>7</span> يغذّي <span class='mono'>S</span> و<span class='mono'>C</span> معاً ⇒ <span class='mono'>S=1, C=1</span> ✓",
+                ], "answer": "<span class='mono'>S=Σm(1,2,4,7) · C=Σm(3,5,6,7)</span>"}),
                 ("svg", """<svg viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="16" y="16" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">3:8 decoder with a 4-input OR on minterms 1, 2, 5, 7</text>
 <rect x="150" y="26" width="130" height="132" rx="4" fill="#EAF3FC" stroke="#1D4E89" stroke-width="1.5"/>
@@ -395,7 +401,7 @@ LECTURE = {
         },
         {
             "title_ar": "خريطة المحاضرة وخلاصة الاختبار",
-            "title_en": "Lecture Map & Exam Summary — slides 14",
+            "title_en": "Lecture Map & Exam Summary — slide 15",
             "blocks": [
                 ("p", "تلخّص هذه الصفحة المحاضرة كلها: مُختار يختار مدخلاً واحداً بخط اختيار، ومفكّك يفعّل مخرجاً واحداً، وكلاهما ينفّذ الدوال انطلاقاً من جدول الحقيقة. المقارنة المباشرة بين الطريقتين هي أفضل مراجعة قبل الاختبار."),
                 ("table", {"head": ["العنصر", "المعادلة / القاعدة", "الاستخدام"], "rows": [
@@ -458,7 +464,7 @@ LECTURE = {
 
         {"cat": "TF", "q": "يمكن لمُختار 2ᴺ:1 تنفيذ أي دالة منطقية ذات N مداخل.", "answer": True,
          "sol": "صح. الخطوة 1: الدالة ذات <span class='mono'>N</span> مداخل لها <span class='mono'>2ᴺ</span> صفوف في جدول الحقيقة. الخطوة 2: نصل متغيرات الدالة بخطوط الاختيار. الخطوة 3: نضع قيمة كل صف في مدخل البيانات الموافق <span class='mono'>Dᵢ</span>، فتنفَّذ الدالة."},
-        {"cat": "TF", "q": "في المفكّك أحدي السخونة قد يكون مخرجان عاليين في الحالة نفسها.", "answer": False,
+        {"cat": "TF", "q": "في المفكّك أحادي السخونة قد يكون مخرجان عاليين في الحالة نفسها.", "answer": False,
          "sol": "خطأ. الخطوة 1: كل تركيبة مدخلات تمثل رقماً ثنائياً واحداً. الخطوة 2: هذا الرقم يحدد مخرجاً واحداً فقط. الخطوة 3: لذلك يسمى <span class='en'>one-hot</span> — مخرج واحد عالٍ والباقي صفرية."},
         {"cat": "TF", "q": "يُبنى مفكّك 2:4 من أربع بوابات AND ثنائية المداخل.", "answer": True,
          "sol": "صح. الخطوة 1: عدد البوابات <span class='mono'>2ᴺ=2²=4</span>. الخطوة 2: كل بوابة ذات <span class='mono'>N=2</span> مداخل. الخطوة 3: كل بوابة تستقبل تركيبة مختلفة من المتغيرات الصحيحة أو المعكوسة فتمثل حدّاً صغيراً."},
