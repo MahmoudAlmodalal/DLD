@@ -174,8 +174,8 @@ LECTURE = {
             ],
             "memory": [
                 "<span class='mono'>NAND(a,a)=a'</span> ⇒ <span class='mono'>NOT</span>.",
-                "<span class='mono'>((AB)')'=AB</span> ⇒ AND.",
-                "<span class='mono'>(A'B')'=A+B</span> ⇒ OR.",
+                "<span class='mono'>((AB)')'=AB</span> ⇒ <span class='mono'>AND</span>.",
+                "<span class='mono'>(A'B')'=A+B</span> ⇒ <span class='mono'>OR</span>.",
             ],
         },
         {
@@ -266,7 +266,7 @@ LECTURE = {
                 ("drill", {"title": "تدريب سريع — NOR Universality", "en": "Quick Drill — answers in green", "items": [
                     ("<span class='mono'>NOT</span> من <span class='mono'>NOR</span>؟", "مدخلان مربوطان معاً"),
                     ("<span class='mono'>OR</span> من <span class='mono'>NOR</span>؟", "بوابتان، الثانية تعكس الأولى"),
-                    ("<span class='mono'>AND</span> من <span class='mono'>NOR</span>؟", "مدخلات مكمّلة ثم NOR"),
+                    ("<span class='mono'>AND</span> من <span class='mono'>NOR</span>؟", "مدخلات مكمّلة ثم <span class='mono'>NOR</span>"),
                     ("هل <span class='mono'>NOR</span> شامل؟", "نعم")]}),
             ],
             "traps": [
@@ -284,7 +284,7 @@ LECTURE = {
             "title_ar": "بوابتا XOR وXNOR",
             "title_en": "The XOR & XNOR Gates — slides 10–11",
             "blocks": [
-                ("p", "بوابة <b>XOR</b> أو <b>أو حصري</b> <span class='en'>(exclusive-OR)</span> ترفع ناتجها إلى 1 عندما <b>أحد المدخلات فقط</b> يساوي 1، ورمزها <span class='mono'>⊕</span>. بوابة <b>XNOR</b> هي مكمّلها، ورمزها <span class='mono'>⊙</span>، فناتجها 1 عندما يكون المدخلان متساويين."),
+                ("p", "بوابة <b><span class='mono'>XOR</span></b> أو <b>أو حصري</b> <span class='en'>(exclusive-OR)</span> ترفع ناتجها إلى 1 عندما <b>أحد المدخلات فقط</b> يساوي 1، ورمزها <span class='mono'>⊕</span>. بوابة <b><span class='mono'>XNOR</span></b> هي مكمّلها، ورمزها <span class='mono'>⊙</span>، فناتجها 1 عندما يكون المدخلان متساويين."),
                 ("formula", "A⊕B = A'B + AB' &nbsp;·&nbsp; A⊙B = AB + A'B' = (A⊕B)'"),
                 ("table", {"head": ["<span class='mono'>A</span>", "<span class='mono'>B</span>", "<span class='mono'>A⊕B</span>", "<span class='mono'>A⊙B</span>"], "rows": [
                     ["0", "0", "0", "1"], ["0", "1", "1", "0"], ["1", "0", "1", "0"], ["1", "1", "0", "1"],
