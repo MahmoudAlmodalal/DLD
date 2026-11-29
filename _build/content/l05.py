@@ -386,7 +386,8 @@ LECTURE = {
                 ("formula", "F(x,y,z) = Σ(indices of rows where F=1)"),
                 ("table", {"head": ["x", "y", "z", "<span class='mono'>f₁</span>", "المينترم"], "rows": [
                     ["0", "0", "0", "0", "—"], ["0", "0", "1", "1", "<span class='mono'>m1</span>"],
-                    ["0", "1", "1", "0", "—"], ["1", "0", "0", "1", "<span class='mono'>m4</span>"],
+                    ["0", "1", "0", "0", "—"], ["0", "1", "1", "0", "—"],
+                    ["1", "0", "0", "1", "<span class='mono'>m4</span>"], ["1", "0", "1", "0", "—"],
                     ["1", "1", "0", "0", "—"], ["1", "1", "1", "1", "<span class='mono'>m7</span>"],
                 ], "cls": "compact", "widths": ["10%", "10%", "10%", "20%", "50%"]}),
                 ("example", {"title": "مثال السلايد 21 — الدالة <span class='mono'>f₁</span>", "en": "Worked", "steps": [
