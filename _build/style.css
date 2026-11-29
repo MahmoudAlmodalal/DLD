@@ -240,6 +240,12 @@ td.grp{background:#DBEAFE!important;font-weight:800}
   background:linear-gradient(90deg,#EAF3FC,#E8F8EE);border:.5mm solid var(--green);border-radius:2mm;padding:1.8mm 3mm}
 .qr-banner b{font-size:8.6pt;color:var(--navy)}
 .qr-banner p{font-size:7.2pt;color:#334155;font-weight:700}
+.quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:3mm;flex:0 0 auto;
+  background:linear-gradient(90deg,#E8F8EE,#EAF3FC);border:.5mm solid var(--navy);border-radius:2mm;padding:1.8mm 3mm}
+.quiz-cta b{font-size:8.6pt;color:var(--navy)}
+.quiz-cta p{font-size:7.2pt;color:#334155;font-weight:700}
+.quiz-cta-btn{flex:0 0 auto;background:var(--navy);color:#fff;border-radius:1.6mm;
+  padding:1.4mm 3mm;font-size:8pt;font-weight:900;text-decoration:none}
 .qr-box{background:#fff;border:.4mm solid var(--navy);border-radius:1.6mm;padding:1mm;
   display:flex;flex-direction:column;align-items:center;gap:.6mm;flex:0 0 auto}
 .qr-box img{width:15mm;height:15mm;display:block}

@@ -11,6 +11,27 @@ from fonts import FONT_CSS
 
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
+QUIZ_BASE = "https://mahmoudalmodalal.github.io/umm-al-qura-quizzes/"
+QUIZ_SLUGS = {
+    1: "01-number-systems",
+    2: "02-signed-numbers",
+    3: "03-number-codes-registers",
+    4: "04-boolean-algebra-1",
+    5: "05-boolean-algebra-2",
+    6: "06-nand-nor-xor",
+    7: "07-karnaugh-maps",
+    8: "08-karnaugh-dont-cares",
+    9: "09-bubble-pushing-adders",
+    10: "10-multiplexers-decoders",
+    11: "11-latches-flipflops",
+    12: "12-finite-state-machines",
+    13: "13-microarchitecture",
+}
+
+
+def quiz_url(n):
+    return QUIZ_BASE + QUIZ_SLUGS[n] + "/index.html"
+
 
 def esc(s):
     return html.escape(str(s), quote=False)
@@ -346,6 +367,9 @@ def render(lec):
   <div class="page-title-bar"><h2 class="page-title-ar">بطاقة الحفظ النهائية <span>— ليلة الاختبار</span></h2>
   <div class="page-title-en">Final Memory Sheet · One Page Before the Exam</div></div>
   {render_blocks(mem['blocks'])}
+  <div class="quiz-cta no-print"><div><b>اختبر نفسك — اختبار المحاضرة {lec['num']:02d}</b>
+  <p>تدرب على أسئلة المحاضرة مباشرة عبر الاختبار التفاعلي على موقع المساق.</p></div>
+  <a class="quiz-cta-btn" href="{quiz_url(lec['num'])}" target="_blank" rel="noopener">افتح الاختبار ↗</a></div>
   <div class="qr-banner" style="margin-top:auto"><div><b>راجع ملفات المساق كاملة</b>
   <p>افتح بوابة الملخصات على جهازك، وابدأ من المحاضرة التي تحصل فيها على أقل درجة.</p></div>
   <div class="qr-box"><img src="{QR}" alt="QR"><span>MET JUMUM</span></div></div>
