@@ -291,7 +291,7 @@ LECTURE = {
             "title_en": "Fast Grouping: Hex ↔ Binary ↔ Octal — slides 26–28",
             "blocks": [
                 ("p", "بما أن <span class='mono'>2³ = 8</span> و<span class='mono'>2⁴ = 16</span>، فإن كل خانة ثمانية = 3 بتات، وكل خانة ست عشرية = 4 بتات. التحويل يتم بكتابة كل رمز إلى مجموعته الثنائية ثم إعادة التجميع — دون أي حساب أوزان."),
-                ("svg", """<svg viewBox="0 0 660 176" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 186" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="20" y="22" fill="#0B2545" font-size="11" font-weight="700" font-family="Inter">Hex → Binary (4 bits per digit)</text>
 <g font-size="13" font-weight="700" text-anchor="middle">
 <text x="120" y="48" fill="#138530">3</text><text x="200" y="48" fill="#138530">A</text><text x="280" y="48" fill="#138530">9</text><text x="360" y="48" fill="#138530">F</text>

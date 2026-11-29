@@ -89,7 +89,7 @@ LECTURE = {
                     "الصف <span class='mono'>111</span> ⇒ <span class='mono'>x=1,y=1,z=1</span> ⇒ الحد <span class='mono'>xyz</span>.",
                     "نجمع الحدود: <span class='mono'>G=xyz+xyz'+x'yz</span>.",
                 ], "answer": "<span class='mono'>G=xyz+xyz'+x'yz</span> — ثلاثة حدود بعدد الآحاد في عمود <span class='mono'>G</span>"}),
-                ("svg", """<svg viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 214" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <defs><marker id="l05b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#19A93E"/></marker></defs>
 <text x="16" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Three product terms feed one OR gate (level 1 AND → level 2 OR)</text>
 <g fill="#EAF3FC" stroke="#1D4E89" stroke-width="1.2">
@@ -141,7 +141,7 @@ LECTURE = {
                     "بما أن <span class='mono'>z+z'=1</span> و<span class='mono'>x+x'=1</span> ⇒ <span class='mono'>xy·1+yz·1</span>.",
                     "بما أن <span class='mono'>a·1=a</span> ⇒ <span class='mono'>G=xy+yz</span>.",
                 ], "answer": "<span class='mono'>xyz+xyz'+x'yz = xy+yz</span>", "warn": "لا تحذف <span class='mono'>xyz</span> من البداية؛ نحتاجه نسختين ليُجمَع مع كل من الحدّين الآخرين."}),
-                ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 730 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="14" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Same truth table, fewer gates: 3 AND + 1 OR becomes 2 AND + 1 OR</text>
 <text x="18" y="42" fill="#B45309" font-size="10" font-weight="700">BEFORE: xyz + xyz' + x'yz</text>
 <g fill="#FEF2F2" stroke="#DC2626"><rect x="22" y="54" width="54" height="22" rx="4"/><rect x="22" y="82" width="54" height="22" rx="4"/><rect x="22" y="110" width="54" height="22" rx="4"/><rect x="120" y="80" width="48" height="24" rx="4"/></g>
@@ -177,7 +177,7 @@ LECTURE = {
             "title_ar": "مثال امتحاني: تبسيط الدالة <span class='mono'>F₂</span>",
             "title_en": "Worked Example — Equivalent Functions — slides 11–13",
             "blocks": [
-                ("p", "المثال التالي من السلايدات يوضح الفكرة كاملة: نبدأ بدائرة بثلاثة حدود، ثم نطبّق قواعد الجبر فنحصل على دالة متكافئة بدائرتين فقط. نتحقق دائماً بأنجدول الحقيقة لم يتغير."),
+                ("p", "المثال التالي من السلايدات يوضح الفكرة كاملة: نبدأ بدائرة بثلاثة حدود، ثم نطبّق قواعد الجبر فنحصل على دالة متكافئة بدائرتين فقط. نتحقق دائماً بأن جدول الحقيقة لم يتغير."),
                 ("example", {"title": "مثال السلايدات 11–12 — تبسيط <span class='mono'>F₂</span>", "en": "Full worked", "steps": [
                     "المعطى: <span class='mono'>F₂=x'y'z+x'yz+xy'</span> (ثلاثة حدود).",
                     "نجمع أول حدّين بعامل مشترك <span class='mono'>x'z</span>: <span class='mono'>x'z(y'+y)+xy'</span>.",
@@ -462,9 +462,9 @@ LECTURE = {
 <text x="330" y="138" fill="#B45309" font-size="9.5" text-anchor="middle" font-family="Inter">Same output column: the complemented circuit marks the zeros of F</text>
 </svg>""", "دفق الفقاعة عبر بوابة OR"),
                 ("table", {"head": ["<span class='mono'>xyz</span>", "<span class='mono'>G=Σ(3,6,7)</span>", "<span class='mono'>G'</span>"], "rows": [
-                    ["<span class='mono'>000</span>", "0", "1"], ["<span class='mono'>001</span>", "0", "1"],
+                    ["<span class='mono'>000</span>", "0", "1"], ["<span class='mono'>001</span>", "0", "1"], ["<span class='mono'>010</span>", "0", "1"],
                     ["<span class='mono'>011</span>", "1", "0"], ["<span class='mono'>100</span>", "0", "1"],
-                    ["<span class='mono'>101</span>", "0", "1"], ["<span class='mono'>111</span>", "1", "0"],
+                    ["<span class='mono'>101</span>", "0", "1"], ["<span class='mono'>110</span>", "1", "0"], ["<span class='mono'>111</span>", "1", "0"],
                 ], "cls": "compact", "widths": ["34%", "33%", "33%"]}),
                 ("note", "green", "<b>نتيجة سريعة:</b> إذا كان <span class='mono'>G=Σ(3,6,7)</span> فإن <span class='mono'>G'=Σ(0,1,2,4,5)</span>. أي أن مكمل الدالة يأخذ <b>الأرقام الغائبة</b> من قائمتها.", "Complement by indices"),
                 ("drill", {"title": "تدريب سريع — Complements", "en": "Quick Drill — answers in green", "items": [
@@ -493,8 +493,8 @@ LECTURE = {
                     "نكتب <span class='mono'>F'=(x'z+yz)'</span>.",
                     "دي مورغان على الجمع: <span class='mono'>F'=(x'z)'(yz)'</span>.",
                     "دي مورغان على كل حاصل: <span class='mono'>F'=(x''+z')(y'+z')</span>.",
-                    "نلغي النفي المزدوج: <span class='mono'>F'=(x+z')(y'+z)</span> — حاصل مجاميع.",
-                ], "answer": "<span class='mono'>(x'z+yz)'=(x+z')(y'+z)</span>"}),
+                    "نلغي النفي المزدوج: <span class='mono'>F'=(x+z')(y'+z')</span> — حاصل مجاميع.",
+                ], "answer": "<span class='mono'>(x'z+yz)'=(x+z')(y'+z')</span>"}),
                 ("svg", """<svg viewBox="0 0 660 152" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <defs><marker id="l05g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#19A93E"/></marker></defs>
 <text x="14" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Complementing an SOP gives a POS: AND terms → OR sums → AND of sums</text>
@@ -504,9 +504,9 @@ LECTURE = {
 <text x="240" y="84" fill="#B45309" font-size="24" font-family="Inter">'</text>
 <line x1="220" y1="74" x2="262" y2="74" stroke="#19A93E" stroke-width="1.5" marker-end="url(#l05g)"/>
 <g fill="#E8F8EE" stroke="#19A93E"><rect x="282" y="40" width="90" height="24" rx="4"/><rect x="282" y="84" width="90" height="24" rx="4"/><rect x="424" y="60" width="56" height="28" rx="4"/></g>
-<g font-size="9" fill="#14532D" text-anchor="middle"><text x="327" y="56">x+z'</text><text x="327" y="100">y'+z</text><text x="452" y="78">AND</text></g>
+<g font-size="9" fill="#14532D" text-anchor="middle"><text x="327" y="56">x+z'</text><text x="327" y="100">y'+z'</text><text x="452" y="78">AND</text></g>
 <g stroke="#19A93E"><line x1="372" y1="52" x2="424" y2="70"/><line x1="372" y1="96" x2="424" y2="80"/></g>
-<text x="506" y="76" fill="#14532D" font-size="11" font-weight="700">F' = (x+z')(y'+z)</text>
+<text x="506" y="76" fill="#14532D" font-size="11" font-weight="700">F' = (x+z')(y'+z')</text>
 <text x="330" y="140" fill="#475569" font-size="9.5" text-anchor="middle" font-family="Inter">POS: OR gates first (sum terms), then one AND gate</text>
 </svg>""", "من SOP إلى POS بأخذ المكمل"),
                 ("example", {"title": "مثال إضافي — مكمل صيغة POS", "en": "POS → SOP", "steps": [
@@ -514,14 +514,14 @@ LECTURE = {
                     "دي مورغان على الحاصل: <span class='mono'>H'=(a+b')'+(a'+c)'</span>.",
                     "على كل مجموعة: <span class='mono'>H'=a'b+ac'</span> — صيغة حاصل المجاميع.",
                     "التحقق: مكمل المكمل يعيد <span class='mono'>H</span> ✓.",
-                ], "answer": "<span class='mono'>(a+b')(a'+c)' = a'b+ac'</span>"}),
+                ], "answer": "<span class='mono'>[(a+b')(a'+c)]' = a'b+ac'</span>"}),
                 ("table", {"head": ["الصيغة", "شكلها", "بوابة المستوى 1", "بوابة المستوى 2"], "rows": [
                     ["<span class='en'>SOP</span>", "جمع حواصل", "<span class='mono'>AND</span>", "<span class='mono'>OR</span>"],
                     ["<span class='en'>POS</span>", "حاصل مجاميع", "<span class='mono'>OR</span>", "<span class='mono'>AND</span>"],
                 ], "cls": "compact", "widths": ["20%", "30%", "25%", "25%"]}),
                 ("note", "sky", "<b>قاعدة الحفظ:</b> أخذ مكمل <span class='en'>SOP</span> يعطي <span class='en'>POS</span>، ومكمل <span class='en'>POS</span> يعطي <span class='en'>SOP</span> — لأن دي مورغان تبدّل <span class='mono'>AND</span> و<span class='mono'>OR</span> وتكمّل كل رمز.", "SOP ↔ POS by complement"),
                 ("drill", {"title": "تدريب سريع — POS", "en": "Quick Drill — answers in green", "items": [
-                    ("<span class='mono'>(x'z+yz)'</span>؟", "<span class='mono'>(x+z')(y'+z)</span>"),
+                    ("<span class='mono'>(x'z+yz)'</span>؟", "<span class='mono'>(x+z')(y'+z')</span>"),
                     ("<span class='mono'>(a+b')'</span>؟", "<span class='mono'>a'b</span>"),
                     ("<span class='mono'>POS</span> تعني؟", "حاصل مجاميع"),
                     ("مكمل <span class='mono'>POS</span> يعطي؟", "<span class='en'>SOP</span>")]}),
@@ -532,8 +532,8 @@ LECTURE = {
                 "ظن أن مكمل <span class='en'>SOP</span> يبقى <span class='en'>SOP</span>.",
             ],
             "memory": [
-                "<span class='mono'>(x'z+yz)'=(x+z')(y'+z)</span>.",
-                "<span class='mono'>(a+b')(a'+c)'=a'b+ac'</span>.",
+                "<span class='mono'>(x'z+yz)'=(x+z')(y'+z')</span>.",
+                "<span class='mono'>[(a+b')(a'+c)]'=a'b+ac'</span>.",
                 "مكمل SOP = POS والعكس.",
             ],
         },
@@ -552,7 +552,7 @@ LECTURE = {
                 ("example", {"title": "مثال السلايد 28 —<span class='mono'>F=xy+x'z</span>", "en": "Both canonical forms", "steps": [
                     "نملأ الجدول: <span class='mono'>F=1</span> عند الصفوف <span class='mono'>1,3,6,7</span> ⇒ <span class='mono'>F=Σ(1,3,6,7)</span>.",
                     "الصفوف ذات الناتج 0 هي <span class='mono'>0,2,4,5</span> ⇒ نكتب ماكسترماتها.",
-                    "نضربها: <span class='mono'>F=M0M1? لا — F=M0M2M4M5</span>.",
+                    "نضربها: <span class='mono'>F=M0M2M4M5</span>.",
                     "التفصيل: <span class='mono'>(x+y+z)(x+y'+z)(x'+y+z)(x'+y+z')</span>.",
                     "قاعدة التحويل: نبدّل <span class='mono'>Σ</span> بـ <span class='mono'>Π</span> ونكتب <b>الأرقام الغائبة</b>.",
                 ], "answer": "<span class='mono'>F=Σ(1,3,6,7)=Π(0,2,4,5)</span>"}),
@@ -600,7 +600,7 @@ LECTURE = {
 <g font-size="9" fill="#14532D" text-anchor="middle"><text x="56" y="60">AND</text><text x="56" y="104">AND</text><text x="171" y="81">OR</text></g>
 <g stroke="#19A93E"><line x1="86" y1="56" x2="146" y2="74"/><line x1="86" y1="100" x2="146" y2="80"/></g>
 <line x1="196" y1="77" x2="250" y2="77" stroke="#19A93E" stroke-width="1.4" marker-end="url(#l05i)"/>
-<text x="256" y="81" fill="#14532D" font-size="10">F₁ = y' + x'z + xy</text>
+<text x="256" y="81" fill="#14532D" font-size="10">F₁ = y' + x'y'z + xy</text>
 <g fill="#EAF3FC" stroke="#1D4E89"><rect x="380" y="44" width="60" height="24" rx="4"/><rect x="380" y="88" width="60" height="24" rx="4"/><rect x="500" y="64" width="52" height="26" rx="4"/></g>
 <g font-size="9" fill="#0B2545" text-anchor="middle"><text x="410" y="60">OR</text><text x="410" y="104">OR</text><text x="526" y="81">AND</text></g>
 <g stroke="#1D4E89"><line x1="440" y1="56" x2="500" y2="74"/><line x1="440" y1="100" x2="500" y2="80"/></g>
@@ -640,7 +640,7 @@ LECTURE = {
         },
         {
             "title_ar": "مسائل جامعة شاملة — من الجدول إلى الدائرة",
-            "title_en": "Comprehensive Worked Problems — slides 33 & Exam Level",
+            "title_en": "Comprehensive Worked Problems — slides 9, 28 & Exam Level",
             "blocks": [
                 ("p", "هذه الصفحة تجمع سلسلة العمل كاملة في مسألة واحدة: من جدول الحقيقة إلى <span class='en'>SOP</span>، ثم إلى الصيغة القياسية، ثم التبسيط، ثم <span class='en'>POS</span>، ثم الدائرة. تمرّن عليها كاملة قبل الاختبار."),
                 ("example", {"title": "المسألة 1 — الدالة <span class='mono'>G=xyz+xyz'+x'yz</span>", "en": "Full chain", "steps": [
@@ -652,9 +652,9 @@ LECTURE = {
                 ("example", {"title": "المسألة 2 — <span class='mono'>F=x(y+z')</span> حتى النهاية", "en": "Extra worked", "steps": [
                     "من الجدول: <span class='mono'>F=1</span> عند <span class='mono'>100,110,111</span> ⇒ <span class='mono'>F=Σ(4,6,7)</span>.",
                     "التفصيل: <span class='mono'>F=xy'z'+xyz'+xyz</span>.",
-                    "التبسيط: <span class='mono'>xy'z'+xyz'=xz(y'+y)=xz</span>، ثم <span class='mono'>xz+xyz=xz</span> ⇒ <span class='mono'>F=xz</span>.",
-                    "تحقق: عند <span class='mono'>111</span> ⇒ <span class='mono'>xz=1</span> ✓؛ عند <span class='mono'>101</span> ⇒ <span class='mono'>xz=0</span> ✓.",
-                ], "answer": "<span class='mono'>x(y+z') = Σ(4,6,7) = xz</span>", "warn": "انتبه: <span class='mono'>xyz</span> ممتصّ في <span class='mono'>xz</span> بعد التبسيط، فلا يبقى حدّ ثالث."}),
+                    "التبسيط: <span class='mono'>xy'z'+xyz'=xz'(y'+y)=xz'</span>، ثم <span class='mono'>xz'+xyz=xz'+xy</span> ⇒ <span class='mono'>F=xy+xz'</span>.",
+                    "تحقق: عند <span class='mono'>111</span> ⇒ <span class='mono'>xy+xz'=1</span> ✓؛ عند <span class='mono'>101</span> ⇒ <span class='mono'>xy+xz'=0</span> ✓.",
+                ], "answer": "<span class='mono'>x(y+z') = Σ(4,6,7) = xy+xz'</span>", "warn": "انتبه: <span class='mono'>xyz</span> ممتصّ في <span class='mono'>xy+xz'</span> بعد التبسيط، فلا يبقى حدّ ثالث."}),
                 ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <defs><marker id="l05j" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#19A93E"/></marker></defs>
 <text x="14" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">The full exam chain</text>
@@ -666,7 +666,7 @@ LECTURE = {
 <text x="218" y="122" fill="#0B2545" font-size="10" text-anchor="middle">SOP + Σ(4,6,7)</text>
 <line x1="274" y1="116" x2="324" y2="116" stroke="#19A93E" stroke-width="1.4" marker-end="url(#l05j)"/>
 <rect x="330" y="104" width="104" height="28" rx="5" fill="#E8F8EE" stroke="#19A93E"/>
-<text x="382" y="122" fill="#14532D" font-size="10" text-anchor="middle">simplify → xz</text>
+<text x="382" y="122" fill="#14532D" font-size="10" text-anchor="middle">simplify → xy+xz'</text>
 <line x1="436" y1="116" x2="486" y2="116" stroke="#19A93E" stroke-width="1.4" marker-end="url(#l05j)"/>
 <rect x="492" y="104" width="150" height="28" rx="5" fill="#FFFBEB" stroke="#B45309"/>
 <text x="567" y="122" fill="#B45309" font-size="10" text-anchor="middle">Π(0,1,2,3,5) + circuit</text>
@@ -678,9 +678,9 @@ LECTURE = {
                     ["<span class='mono'>Σ ↔ Π</span>", "بدّل الرمز واكتب الأرقام الغائبة"],
                     ["التكلفة", "عدد الحدود + عدد الرموز"],
                 ], "cls": "compact", "widths": ["32%", "68%"]}),
-                ("note", "red", "<b>أخطاء قاتلة:</b> اعتبار <span class='mono'>x(y+z')</span> يساوي <span class='mono'>xy+z'</span> (لا — <span class='mono'>x</span> يضرب كلا الحدّين)، وظن أن <span class='mono'>Σ(4,6,7)</span> يبقى ثلاثة حدود بعد التبسيط (الصحيح حدّ واحد <span class='mono'>xz</span>).", "Final traps"),
+                ("note", "red", "<b>أخطاء قاتلة:</b> اعتبار <span class='mono'>x(y+z')</span> يساوي <span class='mono'>xy+z'</span> (لا — <span class='mono'>x</span> يضرب كلا الحدّين)، وظن أن <span class='mono'>Σ(4,6,7)</span> يبقى ثلاثة حدود بعد التبسيط (الصحيح حدّان <span class='mono'>xy+xz′</span>).", "Final traps"),
                 ("drill", {"title": "تدريب سريع — Comprehensive", "en": "Quick Drill — answers in green", "items": [
-                    ("<span class='mono'>Σ(4,6,7)</span> يبسّط إلى؟", "<span class='mono'>xz</span>"),
+                    ("<span class='mono'>Σ(4,6,7)</span> يبسّط إلى؟", "<span class='mono'>xy+xz'</span>"),
                     ("<span class='mono'>Π</span> المقابل لـ <span class='mono'>Σ(4,6,7)</span>؟", "<span class='mono'>(0,1,2,3,5)</span>"),
                     ("<span class='mono'>G=Σ(3,6,7)</span> يبسّط إلى؟", "<span class='mono'>xy+yz</span>"),
                     ("مقياس تكلفة الدائرة؟", "الحدود + الرموز")]}),
@@ -691,7 +691,7 @@ LECTURE = {
                 "اعتبار <span class='mono'>Π</span> و<span class='mono'>Σ</span> نفس مجموعة الأرقام.",
             ],
             "memory": [
-                "<span class='mono'>x(y+z')=Σ(4,6,7)=xz</span>.",
+                "<span class='mono'>x(y+z')=Σ(4,6,7)=xy+xz'</span>.",
                 "<span class='mono'>G=Σ(3,6,7)=xy+yz</span>.",
                 "تحقق دائماً من عمود الناتج بعد كل خطوة.",
             ],
@@ -717,7 +717,7 @@ LECTURE = {
         {"cat": "TF", "q": "كل ماكسترم هو مكمّل المينترم الذي يحمل الرقم نفسه.",
          "answer": True,
          "sol": "صح. بتطبيق دي مورغان: <span class='mono'>(xy'z)'=x'+y+z'</span>، ولذلك <span class='mono'>M₅=(m₅)'</span> و<span class='mono'>m₅=(M₅)'</span>."},
-        {"cat": "TF", "q": "التعبير <span class='mono'>(x+z')(y'+z)</span> مكتوب بصيغة حاصل المجاميع <span class='en'>POS</span>.",
+        {"cat": "TF", "q": "التعبير <span class='mono'>(x+z')(y'+z')</span> مكتوب بصيغة حاصل المجاميع <span class='en'>POS</span>.",
          "answer": True,
          "sol": "صح. هو حاصل (<span class='mono'>AND</span>) لمجاميع (<span class='mono'>OR</span>)، وهو مكمل الدالة <span class='mono'>x'z+yz</span> بعد تطبيق دي مورغان مرتين."},
         {"cat": "TF", "q": "دائرة <span class='en'>SOP</span> من مستويين تبدأ ببوابات <span class='mono'>OR</span> وتنتهي ببوابة <span class='mono'>AND</span>.",
@@ -728,13 +728,13 @@ LECTURE = {
          "answers": ["xy+yz", "yz+xy", "xy+yz"], "ph": "مثال: xy+yz",
          "sol": "الخطوة 1: نضيف نسخة من <span class='mono'>xyz</span> لأن <span class='mono'>a+a=a</span>. الخطوة 2: <span class='mono'>xy(z+z')+yz(x+x')</span>. الخطوة 3: <span class='mono'>z+z'=1</span> و<span class='mono'>x+x'=1</span>. الخطوة 4: <span class='mono'>xy·1+yz·1=xy+yz</span>."},
         {"cat": "CALC", "q": "أوجد مكمل الدالة <span class='mono'>F=x'z+yz</span>.",
-         "answers": ["(x+z')(y'+z)", "(x+z')(y'+z)"], "ph": "صيغة POS",
-         "sol": "الخطوة 1: <span class='mono'>F'=(x'z+yz)'</span>. الخطوة 2: دي مورغان ⇒ <span class='mono'>(x'z)'(yz)'</span>. الخطوة 3: مرة أخرى ⇒ <span class='mono'>(x''+z')(y'+z')</span>. الخطوة 4: <span class='mono'>x''=x</span> ⇒ <span class='mono'>F'=(x+z')(y'+z)</span>."},
+         "answers": ["(x+z')(y'+z')", "(x+z')(y'+z')"], "ph": "صيغة POS",
+         "sol": "الخطوة 1: <span class='mono'>F'=(x'z+yz)'</span>. الخطوة 2: دي مورغان ⇒ <span class='mono'>(x'z)'(yz)'</span>. الخطوة 3: مرة أخرى ⇒ <span class='mono'>(x''+z')(y'+z')</span>. الخطوة 4: <span class='mono'>x''=x</span> ⇒ <span class='mono'>F'=(x+z')(y'+z')</span>."},
         {"cat": "CALC", "q": "اكتب الماكسترم <span class='mono'>M₅</span> للمتغيرات <span class='mono'>x,y,z</span>.",
          "answers": ["x'+y+z'", "x'+y+z'"], "ph": "مثال: x'+y+z'",
          "sol": "الرقم 5 بالثنائي <span class='mono'>101</span>. في الماكسترم البت 1 يعطي متغيراً مكمّلاً والبت 0 يعطي متغيراً غير مكمّل: <span class='mono'>x'+y+z'</span>. التحقق: <span class='mono'>(m₅)'=(xy'z)'=x'+y+z'</span>."},
         {"cat": "CALC", "q": "كم بوابة <span class='mono'>AND</span> وكم بوابة <span class='mono'>OR</span> نحتاج لتنفيذ <span class='mono'>F=xy+yz</span> بصيغة <span class='en'>SOP</span>؟ اكتب: عدد AND ثم فاصلة ثم عدد OR.",
-         "answers": ["2,1", "2and1or"], "ph": "مثال: 2,1",
+         "answers": ["2,1"], "ph": "مثال: 2,1",
          "sol": "التعبير حدّان: <span class='mono'>xy</span> و<span class='mono'>yz</span>، لذا نحتاج بوابتَي <span class='mono'>AND</span>، ثم بوابة <span class='mono'>OR</span> واحدة لجمع مخرجهما. المجموع 3 بوابات."},
 
         {"cat": "ANALYSIS", "q": "لدالة <span class='mono'>G</span> ثلاثة متغيرات ناتجها 1 عند الصفوف <span class='mono'>011,110,111</span>. أكمل التحليل.",
@@ -760,8 +760,8 @@ LECTURE = {
          "answers": ["xy+yz", "yz+xy"], "ph": "التعبير",
          "sol": "ننفّذ <span class='mono'>xy</span> ببوابة <span class='mono'>AND</span> و<span class='mono'>yz</span> ببوابة <span class='mono'>AND</span> أخرى، ثم نجمع المخرجين ببوابة <span class='mono'>OR</span> واحدة. التعبير: <span class='mono'>F=xy+yz</span> — مستويان فقط."},
         {"cat": "DESIGN", "q": "حوّل الدالة <span class='mono'>F=x'z+yz</span> إلى صيغة <span class='en'>POS</span> لكتابتها بدائرة <span class='en'>OR-AND</span>.",
-         "answers": ["(x+z')(y'+z)", "(y'+z)(x+z')"], "ph": "صيغة POS",
-         "sol": "نأخذ المكمل: <span class='mono'>(x'z+yz)'=(x+z')(y'+z)</span>. بما أن مكمل المكمل يعيد الدالة، فإن <span class='mono'>F=(x+z')(y'+z)</span> هي صيغة <span class='en'>POS</span> المطلوبة."},
+         "answers": ["(x+z')(y'+z')", "(y'+z')(x+z')"], "ph": "صيغة POS",
+         "sol": "نأخذ المكمل: <span class='mono'>(x'z+yz)'=(x+z')(y'+z')</span>. بما أن مكمل المكمل يعيد الدالة، فإن <span class='mono'>F=(x+z')(y'+z')</span> هي صيغة <span class='en'>POS</span> المطلوبة."},
         {"cat": "DESIGN", "q": "اكتب أدنى صيغة <span class='en'>SOP</span> للدالة <span class='mono'>F=(x+y')(x'+z)</span>.",
          "answers": ["xz+x'y'", "x'y'+xz"], "ph": "SOP",
          "sol": "نفك التوزيع: <span class='mono'>F=xx'+xz+x'y'+y'z=xz+x'y'+y'z</span>. حد <span class='mono'>y'z</span> هو حدّ <span class='en'>consensus</span> زائد فيُحذف ⇒ <span class='mono'>F=xz+x'y'</span> (حدّان، 4 رموز)."},
@@ -770,8 +770,8 @@ LECTURE = {
          "answers": ["xy+yz", "yz+xy", "الصحيح xy+yz"], "ph": "التصحيح",
          "sol": "الخطأ في الحد الثاني: تجميع <span class='mono'>xyz+x'yz=yz(x+x')=yz</span> وليس <span class='mono'>xz</span>. الإضافة الصحيحة: <span class='mono'>xy(z+z')+yz(x+x')=xy+yz</span>."},
         {"cat": "TRAP", "q": "طالب كتب مكمل الدالة <span class='mono'>x'z+yz</span> هكذا: <span class='mono'>(x'+z)(y+z')</span>. صحّح له.",
-         "answers": ["(x+z')(y'+z)", "(y'+z)(x+z')"], "ph": "التصحيح",
-         "sol": "الطالب لم يكمّل الرموز. الصحيح: <span class='mono'>(x'z+yz)'=(x''+z')(y'+z')=(x+z')(y'+z)</span>. التحقق: عند <span class='mono'>001</span> الدالة الأصلية 1 فمكملها يجب أن يكون 0، والتعبير الصحيح يعطي <span class='mono'>(0+0)(1+0)=0</span> ✓."},
+         "answers": ["(x+z')(y'+z')", "(y'+z')(x+z')"], "ph": "التصحيح",
+         "sol": "الطالب لم يكمّل الرموز. الصحيح: <span class='mono'>(x'z+yz)'=(x''+z')(y'+z')=(x+z')(y'+z')</span>. التحقق: عند <span class='mono'>001</span> الدالة الأصلية 1 فمكملها يجب أن يكون 0، والتعبير الصحيح يعطي <span class='mono'>(0+0)(1+0)=0</span> ✓."},
     ],
     "final": {
         "blocks": [

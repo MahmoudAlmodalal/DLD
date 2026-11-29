@@ -85,7 +85,7 @@ def render_blocks(blocks):
         elif kind == "cols":
             inner, tmpl = b[1], b[2] if len(b) > 2 else "1fr 1fr"
             cells = "".join(f"<div>{render_blocks(col)}</div>" for col in inner)
-            out.append(f'<div style="display:grid;grid-template-columns:{tmpl};gap:2.4mm">{cells}</div>')
+            out.append(f'<div class="cols" style="--cols:{tmpl}">{cells}</div>')
         elif kind == "html":
             out.append(b[1])
         else:
@@ -114,7 +114,7 @@ def header(lec, page_no, total, label="Page"):
   <div class="met-logo" role="img" aria-label="MET Academy logo"></div>
   <div class="hdr-center">
     <div class="hdr-course">تصميم المنطق الرقمي — <span class="en">Digital Logic Design</span></div>
-    <span class="hdr-branch">MET Academy — فرع الجموم | د. محمود المدلل</span>
+    <span class="hdr-branch">MET Academy — فرع الجموم | إعداد وشرح: د. محمود المدلل</span>
   </div>
   <div class="hdr-meta"><span class="lec-pill">Lecture {lec['num']:02d}</span>
   <span class="page-pill">{label} {page_no:02d} / {total:02d}</span></div>
@@ -123,7 +123,7 @@ def header(lec, page_no, total, label="Page"):
 
 def footer(lec, page_no, total):
     return f'''<div class="page-footer">
-  <span><span class="en">Digital Logic Design</span> | د. محمود المدلل</span>
+  <span><span class="en">Digital Logic Design</span> | إعداد وشرح: د. محمود المدلل</span>
   <span>فرع الجموم — <span class="en">MET Academy</span></span>
   <span class="fp">Page {page_no:02d} / {total:02d}</span>
 </div>'''
@@ -220,7 +220,7 @@ def q_body(q, i):
 
 def questions_pages(lec, start_no, total):
     qs = lec["questions"]
-    per = 7
+    per = 5
     chunks = [qs[i:i + per] for i in range(0, len(qs), per)]
     pages = []
     for ci, chunk in enumerate(chunks):
@@ -304,9 +304,9 @@ def lab_modal(lec):
 
 
 def render(lec):
-    total = 1 + len(lec["pages"]) + (len(lec["questions"]) + 6) // 7 + (len(lec["questions"]) + 9) // 10 + 1
+    total = 1 + len(lec["pages"]) + (len(lec["questions"]) + 4) // 5 + (len(lec["questions"]) + 9) // 10 + 1
     # pages: cover + content + question chunks + key chunks + memory/final
-    qpages = (len(lec["questions"]) + 6) // 7
+    qpages = (len(lec["questions"]) + 4) // 5
     kpages = (len(lec["questions"]) + 9) // 10
     total = 1 + len(lec["pages"]) + qpages + kpages + 1
     body = [cover_page(lec, 1, total)]
@@ -347,7 +347,7 @@ def render(lec):
 </head>
 <body data-lecture="{lec['num']}">
 <header class="toolbar no-print">
-  <div class="tb-brand"><span>MET Academy — فرع الجموم</span><span class="badge">Lecture {lec['num']:02d}</span></div>
+  <div class="tb-brand"><span>MET Academy — فرع الجموم | إعداد وشرح: د. محمود المدلل</span><span class="badge">Lecture {lec['num']:02d}</span></div>
   <nav class="tb-nav" id="pageNav">{nav}</nav>
   <div class="tb-actions">
     <button class="btn blue" id="openLab">🧪 المعمل التفاعلي</button>

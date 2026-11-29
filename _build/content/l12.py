@@ -336,8 +336,42 @@ LECTURE = {
             ],
         },
         {
+            "title_ar": "مثال السلايد 12 — آلتا <span class='en'>Moore</span> و<span class='en'>Mealy</span>",
+            "title_en": "Worked Example — S₀ / S₁ / S₂ — slide 12",
+            "blocks": [
+                ("p", "نطبّق الفرق بين النوعين على مثال السلايد 12: ثلاث حالات <span class='mono'>S₀,S₁,S₂</span>، مدخل واحد <span class='mono'>x</span>، ومخرج واحد <span class='mono'>y</span>. بعد إعادة الضبط تبدأ الآلة من <span class='mono'>S₀</span>."),
+                ("cols", [
+                    [("note", "green", "<b>آلة <span class='en'>Moore</span></b>: المخرج ثابت لكل حالة — <span class='mono'>S₀→0 · S₁→0 · S₂→1</span>. نحتاج جدول انتقال وجدول مخرج منفصلين.", "Moore — output per state"),
+                     ("table", {"head": ["الحالة", "<span class='mono'>x=0</span>", "<span class='mono'>x=1</span>", "<span class='mono'>y</span>"], "rows": [
+                         ["<span class='mono'>S₀</span>", "<span class='mono'>S₁</span>", "<span class='mono'>S₀</span>", "0"],
+                         ["<span class='mono'>S₁</span>", "<span class='mono'>S₁</span>", "<span class='mono'>S₂</span>", "0"],
+                         ["<span class='mono'>S₂</span>", "<span class='mono'>S₁</span>", "<span class='mono'>S₀</span>", "1"],
+                     ], "cls": "compact", "widths": ["25%", "25%", "25%", "25%"]})],
+                    [("note", "red", "<b>آلة <span class='en'>Mealy</span></b>: المخرج كتب على الأسهم بصيغة <span class='mono'>x/y</span> — يختلف داخل الحالة الواحدة حسب المدخل.", "Mealy — output on arcs"),
+                     ("table", {"head": ["الحالة", "<span class='mono'>0/y</span>", "<span class='mono'>1/y</span>"], "rows": [
+                         ["<span class='mono'>S₀</span>", "<span class='mono'>S₁ / 0</span>", "<span class='mono'>S₀ / 0</span>"],
+                         ["<span class='mono'>S₁</span>", "<span class='mono'>S₁ / 0</span>", "<span class='mono'>S₀ / 1</span>"],
+                     ], "cls": "compact", "widths": ["30%", "35%", "35%"]})],
+                ], "1fr 1fr"),
+                ("example", {"title": "مقارنة الجدولين خطوة بخطوة", "en": "Same machine, two styles", "steps": [
+                    "نبدأ من <span class='mono'>S₀</span> بعد <span class='en'>reset</span>.",
+                    "في <span class='en'>Moore</span>: حلقة <span class='mono'>S₀</span> عند <span class='mono'>x=1</span> والمخرج <span class='mono'>0</span>، والانتقال <span class='mono'>S₀→S₁</span> عند <span class='mono'>x=0</span>.",
+                    "في <span class='en'>Mealy</span>: تُكتب الحلقة كـ <span class='mono'>1/0</span>، والانتقال كـ <span class='mono'>0/0</span>، ومن <span class='mono'>S₁</span> إلى <span class='mono'>S₀</span> كـ <span class='mono'>1/1</span>.",
+                    "النتيجة: نفس السلوك، لكن مخرج <span class='en'>Mealy</span> يتغيّر فوراً مع المدخل بينما مخرج <span class='en'>Moore</span> يتغيّر بعد الحافة.",
+                ], "answer": "Moore: جدولان · Mealy: جدول واحد بصيغة <span class='mono'>x/y</span>"}),
+            ],
+            "traps": [
+                "نسبة مخرج <span class='en'>Mealy</span> إلى الحالة التالية بدل الحالة الحالية والمدخل.",
+                "ظن أن <span class='mono'>S₂</span> تظهر في جدول <span class='en'>Mealy</span> المختصر؛ المثال يعرض انتقالات <span class='mono'>S₀,S₁</span> فقط.",
+            ],
+            "memory": [
+                "Moore: <span class='mono'>S₀=0 · S₁=0 · S₂=1</span>.",
+                "Mealy: <span class='mono'>1/0</span> على S0، <span class='mono'>0/0</span> S0→S1، <span class='mono'>1/1</span> S1→S0.",
+            ],
+        },
+        {
             "title_ar": "آلة الحالات في المعالج: المسار البياناتي ووحدة التحكم",
-            "title_en": "Datapath + Control — Concept of the State Machine — slides 11–12",
+            "title_en": "Datapath + Control — Concept of the State Machine — slide 13",
             "blocks": [
                 ("p", "قاعدة تصميم المعالج: <b>العَتاد = المسار البياناتي + وحدة التحكم</b> <span class='en'>(hardware = datapath + control)</span>. المسار البياناتي يحتوي على السجلات والوحدات التركيبية مثل <span class='en'>ALU</span> والنواقل <span class='en'>(buses)</span>. وحدة التحكم هي آلة حالة تُنتج <b>تتابعاً من إشارات التحكم</b> تأمر المسار البياناتي بما يفعله تالياً، وتستقبل منه <b>مؤهّلات</b> <span class='en'>(qualifiers)</span> ومدخلات."),
                 ("svg", """<svg viewBox="0 0 660 182" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
@@ -390,7 +424,7 @@ LECTURE = {
         },
         {
             "title_ar": "خطوات تصميم آلة الحالات الأربع",
-            "title_en": "Four-Step FSM Design Procedure — slides 13",
+            "title_en": "Four-Step FSM Design Procedure — slide 14",
             "blocks": [
                 ("p", "آلات الحالات طريقة نظامية لتصميم الدوائر التتابعية من مواصفة مكتوبة. تتلخّص الطريقة في <b>أربع خطوات</b>، وتنطبق على <span class='en'>Moore</span> و<span class='en'>Mealy</span> مع اختلاف بسيط في شكل الجدول."),
                 ("ol", [
@@ -404,15 +438,15 @@ LECTURE = {
                     "الخطوة 1: المدخل <span class='mono'>x</span> واحد، والمخرج <span class='mono'>y</span> واحد، وبتات الحالة <span class='mono'>Q₁Q₀</span> اثنان.",
                     "الخطوة 2: رسمنا المخطط في الصفحة السابقة: <span class='mono'>s₀→s₂→s₃→s₂</span> حسب المدخل.",
                     "الخطوة 3: جدول <span class='en'>Mealy</span> المشترك هو الجدول المعطي؛ نقرأ منه الصفوف الأربعة.",
-                    "الخطوة 4: من الجدول نستخرج <span class='mono'>Q₁⁺ = x + Q₁Q₀'</span>، و<span class='mono'>Q₀⁺ = Q₁x</span>، و<span class='mono'>y = Q₁Q₀x</span>.",
-                ], "answer": "المعادلات النهائية: <span class='mono'>Q₁⁺=x+Q₁Q₀' · Q₀⁺=Q₁x · y=Q₁Q₀x</span>"}),
-                ("formula", "Q₁⁺ = x + Q₁·Q₀' &nbsp;·&nbsp; Q₀⁺ = Q₁·x &nbsp;·&nbsp; y = Q₁·Q₀·x"),
+                    "الخطوة 4: من الجدول نستخرج <span class='mono'>Q₁⁺ = x + Q₀</span>، و<span class='mono'>Q₀⁺ = Q₁x</span>، و<span class='mono'>y = Q₁Q₀x</span>.",
+                ], "answer": "المعادلات النهائية: <span class='mono'>Q₁⁺=x+Q₀ · Q₀⁺=Q₁x · y=Q₁Q₀x</span>"}),
+                ("formula", "Q₁⁺ = x + Q₀ &nbsp;·&nbsp; Q₀⁺ = Q₁·x &nbsp;·&nbsp; y = Q₁·Q₀·x"),
                 ("svg", """<svg viewBox="0 0 660 148" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <defs><marker id="f12f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0B2545"/></marker></defs>
 <text x="20" y="17" fill="#0B2545" font-size="11" font-weight="700">Final schematic from the equations</text>
 <rect x="26" y="44" width="184" height="62" rx="6" fill="#E8F8EE" stroke="#19A93E"/>
 <text x="118" y="64" fill="#14532D" font-size="10.5" font-weight="700" text-anchor="middle">NEXT-STATE LOGIC</text>
-<text x="118" y="82" fill="#334155" font-size="9" font-family="JetBrains Mono,monospace" text-anchor="middle">Q1+=x+Q1Q0' ; Q0+=Q1x</text>
+<text x="118" y="82" fill="#334155" font-size="9" font-family="JetBrains Mono,monospace" text-anchor="middle">Q1+=x+Q0 ; Q0+=Q1x</text>
 <text x="118" y="98" fill="#334155" font-size="9" font-family="JetBrains Mono,monospace" text-anchor="middle">OUTPUT: y=Q1Q0x</text>
 <rect x="290" y="44" width="150" height="62" rx="6" fill="#F5F3FF" stroke="#6D28D9"/>
 <text x="365" y="68" fill="#5B21B6" font-size="10.5" font-weight="700" text-anchor="middle">2-BIT REGISTER</text>
@@ -438,7 +472,7 @@ LECTURE = {
             "memory": [
                 "الخطوات: <span class='en'>inputs/outputs → diagram → tables → equations → circuit</span>.",
                 "<span class='en'>Moore</span>: جدولان · <span class='en'>Mealy</span>: جدول واحد مشترك.",
-                "معادلاتنا: <span class='mono'>Q₁⁺=x+Q₁Q₀' · Q₀⁺=Q₁x · y=Q₁Q₀x</span>.",
+                "معادلاتنا: <span class='mono'>Q₁⁺=x+Q₀ · Q₀⁺=Q₁x · y=Q₁Q₀x</span>.",
             ],
         },
         {
@@ -446,13 +480,13 @@ LECTURE = {
             "title_en": "Full Timing Trace & Extra Exam Examples — slides 3–13 recap",
             "blocks": [
                 ("p", "للتأكد من فهم الآلة، نكتب في كل دورة: <b>الحالة الحالية</b> قبل الحافة، وقيمة <span class='mono'>x</span>، و<b>المخرج</b> الناتج، ثم <b>الحالة التالية</b> التي تُكتب عند الحافة وتصبح حالية في الدورة التالية. تتبّعنا في هذه الصفحة تتابعاً تالياً كاملاً مع رسم موجات زمنية."),
-                ("svg", """<svg viewBox="0 0 660 182" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
+                ("svg", """<svg viewBox="0 0 679 182" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <text x="20" y="17" fill="#0B2545" font-size="11" font-weight="700">Waveforms: x, Q1Q0 and y across four rising edges</text>
 <g fill="#0B2545" font-size="10" font-family="JetBrains Mono,monospace"><text x="16" y="54">CLK</text><text x="16" y="88">x</text><text x="16" y="122">state</text><text x="16" y="166">y</text></g>
 <polyline points="70,46 120,46 120,30 170,30 170,46 220,46 220,30 270,30 270,46 320,46 320,30 370,30 370,46 420,46 420,30 470,30 470,46 520,46" fill="none" stroke="#1D4E89" stroke-width="1.7"/>
-<polyline points="70,80 120,80 120,64 220,64 220,96 320,96 320,64 420,64 420,96 520,96" fill="none" stroke="#B45309" stroke-width="1.7"/>
+<polyline points="70,80 120,80 120,64 220,64 220,96 320,96 320,64 520,64" fill="none" stroke="#B45309" stroke-width="1.7"/>
 <g font-size="9" font-family="JetBrains Mono,monospace" fill="#6D28D9"><text x="95" y="118">00</text><text x="195" y="118">10</text><text x="295" y="118">11</text><text x="395" y="118">10</text><text x="495" y="118">11</text></g>
-<polyline points="70,158 220,158 320,158 320,142 420,142 420,158 520,158" fill="none" stroke="#19A93E" stroke-width="1.7"/>
+<polyline points="70,158 420,158 420,142 520,142" fill="none" stroke="#19A93E" stroke-width="1.7"/>
 <g stroke="#DC2626" stroke-width="1" stroke-dasharray="3 3"><line x1="120" y1="26" x2="120" y2="170"/><line x1="220" y1="26" x2="220" y2="170"/><line x1="320" y1="26" x2="320" y2="170"/><line x1="420" y1="26" x2="420" y2="170"/></g>
 <text x="600" y="90" fill="#475569" font-size="9">y=1 only while</text>
 <text x="600" y="104" fill="#475569" font-size="9">state=11 and x=1</text>
@@ -473,7 +507,7 @@ LECTURE = {
                     "من <span class='mono'>10</span> مع <span class='mono'>1</span>: الانتقال إلى <span class='mono'>11</span> والمخرج <span class='mono'>0</span>.",
                     "الآن الحالة الحالية <span class='mono'>11</span> ومع <span class='mono'>x=1</span> ⇒ المخرج <span class='mono'>1</span> والبقاء في <span class='mono'>11</span>. سلسلة المخرجات: <span class='mono'>0,0,0,0,1</span>.",
                 ], "answer": "الحالات: <span class='mono'>00→10→11→10→11→11</span> · المخرجات: <span class='mono'>0,0,0,0,1</span>"}),
-                ("note", "green", "<b>تحقق بالمعادلات:</b> في الدورة الأخيرة <span class='mono'>Q₁Q₀x = 1·1·1 = 1</span> ⇒ <span class='mono'>y=1</span> ✓، و<span class='mono'>Q₁⁺=1+1·0=1</span> و<span class='mono'>Q₀⁺=1·1=1</span> ⇒ الحالة التالية <span class='mono'>11</span> ✓. المعادلات والجدول متطابقان.", "تحقق مزدوج"),
+                ("note", "green", "<b>تحقق بالمعادلات:</b> في الدورة الأخيرة <span class='mono'>Q₁Q₀x = 1·1·1 = 1</span> ⇒ <span class='mono'>y=1</span> ✓، و<span class='mono'>Q₁⁺=1+1=1</span> و<span class='mono'>Q₀⁺=1·1=1</span> ⇒ الحالة التالية <span class='mono'>11</span> ✓. المعادلات والجدول متطابقان.", "تحقق مزدوج"),
                 ("drill", {"title": "تدريب سريع — التتبّع الزمني", "items": [
                     ("أول انتقال من <span class='mono'>00</span> بـ <span class='mono'>1</span>؟", "<span class='mono'>10</span> والمخرج <span class='mono'>0</span>"),
                     ("متى يظهر <span class='mono'>y=1</span>؟", "عند <span class='mono'>11</span> و<span class='mono'>x=1</span>"),
@@ -530,7 +564,7 @@ LECTURE = {
          "sol": "الخطوة 1: عدد الحالات <span class='mono'>2ᵏ=2³=8</span>. الخطوة 2: لكل حالة صف واحد في جدول الانتقال ⇒ عدد الصفوف <span class='mono'>8</span> أيضاً. الخطوة 3: مع مدخلين توجد <span class='mono'>2²=4</span> تركيبات <span class='mono'>x₁x₀</span> تُقابل بأعمدة داخل كل صف، فيكون عدد خلايا الانتقال <span class='mono'>8×4=32</span>. المطلوب: <span class='mono'>8 states</span> و<span class='mono'>8 rows</span>."},
         {"cat": "CALC", "q": "احسب قيمة <span class='mono'>y</span> و<span class='mono'>Q₁⁺Q₀⁺</span> إذا كانت الحالة <span class='mono'>11</span> والمدخل <span class='mono'>x=1</span>.",
          "answers": ["y=1,Q+=11", "1,11", "y=1 ; Q1Q0+=11"], "ph": "y ثم الحالة التالية",
-         "sol": "من الجدول مباشرة: الصف <span class='mono'>11</span> عمود <span class='mono'>x=1</span> يعطي الحالة التالية <span class='mono'>11</span> والمخرج <span class='mono'>1</span>. بالمعادلات: <span class='mono'>y=1·1·1=1</span>، <span class='mono'>Q₁⁺=1+1·0=1</span>، <span class='mono'>Q₀⁺=1·1=1</span> ⇒ <span class='mono'>Q⁺=11</span> ✓."},
+         "sol": "من الجدول مباشرة: الصف <span class='mono'>11</span> عمود <span class='mono'>x=1</span> يعطي الحالة التالية <span class='mono'>11</span> والمخرج <span class='mono'>1</span>. بالمعادلات: <span class='mono'>y=1·1·1=1</span>، <span class='mono'>Q₁⁺=1+1=1</span>، <span class='mono'>Q₀⁺=1·1=1</span> ⇒ <span class='mono'>Q⁺=11</span> ✓."},
 
         {"cat": "ANALYSIS", "q": "تتبّع الآلة مع المدخلات <span class='mono'>1,1,0</span> بدءاً من <span class='mono'>s₀</span>. حدد الحالة النهائية وسلسلة المخرجات.",
          "fields": [
@@ -552,8 +586,8 @@ LECTURE = {
          "sol": "نقرأ الصف <span class='mono'>s₃=11</span> عمود <span class='mono'>x=0</span>: الحالة التالية <span class='mono'>10</span> أي <span class='mono'>s₂</span>، والمخرج <span class='mono'>0</span>. التسمية على السهم تعني مدخلاً <span class='mono'>0</span> ومخرجاً <span class='mono'>0</span>."},
 
         {"cat": "DESIGN", "q": "اكتب معادلات الحالة التالية ومعادلة المخرج للآلة المعطاة باستخدام <span class='mono'>Q₁Q₀</span> و<span class='mono'>x</span>.",
-         "answers": ["Q1+=x+Q1Q0',Q0+=Q1x,y=Q1Q0x", "Q1+=x+Q1Q0', Q0+=Q1x, y=Q1Q0x", "Q1+=x+Q1Q0' ; Q0+=Q1x ; y=Q1Q0x"], "ph": "ثلاث معادلات",
-         "sol": "نرسم خريطة كارنو لكل من <span class='mono'>Q₁⁺</span> و<span class='mono'>Q₀⁺</span> و<span class='mono'>y</span> من الجدول. الناتج: <span class='mono'>Q₁⁺=x+Q₁Q₀'</span> (لأن <span class='mono'>x=1</span> أو الحالة <span class='mono'>10</span> تجعل البت 1)، و<span class='mono'>Q₀⁺=Q₁x</span> (فقط عند الحالتين <span class='mono'>10,11</span> مع <span class='mono'>x=1</span>)، و<span class='mono'>y=Q₁Q₀x</span> (فقط عند <span class='mono'>11</span> مع <span class='mono'>x=1</span>)."},
+         "answers": ["Q1+=x+Q0,Q0+=Q1x,y=Q1Q0x", "Q1+=x+Q0, Q0+=Q1x, y=Q1Q0x", "Q1+=x+Q0 ; Q0+=Q1x ; y=Q1Q0x"], "ph": "ثلاث معادلات",
+         "sol": "نرسم خريطة كارنو لكل من <span class='mono'>Q₁⁺</span> و<span class='mono'>Q₀⁺</span> و<span class='mono'>y</span> من الجدول. الناتج: <span class='mono'>Q₁⁺=x+Q₁Q₀'</span> (لأن <span class='mono'>x=1</span> أو <span class='mono'>Q₀=1</span> — الحالتان <span class='mono'>01</span> و<span class='mono'>11</span> — تجعل البت 1؛ أما <span class='mono'>10</span> مع <span class='mono'>x=0</span> فتعطي <span class='mono'>00</span>)، و<span class='mono'>Q₀⁺=Q₁x</span> (فقط عند الحالتين <span class='mono'>10,11</span> مع <span class='mono'>x=1</span>)، و<span class='mono'>y=Q₁Q₀x</span> (فقط عند <span class='mono'>11</span> مع <span class='mono'>x=1</span>)."},
         {"cat": "DESIGN", "q": "اكتب خطوات تصميم آلة حالة من مواصفة مكتوبة بترتيبها الصحيح.",
          "answers": ["تحديد المدخلات والمخرجات،رسم مخطط الحالات،كتابة الجداول،كتابة المعادلات،رسم الدائرة", "inputs/outputs,diagram,tables,equations,circuit"], "ph": "أربع خطوات",
          "sol": "الترتيب: (1) تحديد المدخلات والمخرجات؛ (2) رسم مخطط انتقال الحالات؛ (3) كتابة جدول الانتقال وجدول المخرج لـ <span class='en'>Moore</span> أو الجدول المشترك لـ <span class='en'>Mealy</span>؛ (4) كتابة المعادلات <span class='en'>Boolean</span> للحالة التالية والمخرج ثم رسم الدائرة. أي قفز للخطوة 4 قبل الجدول يسبب أخطاء."},
@@ -575,7 +609,7 @@ LECTURE = {
                 ["الحالة الحالية", "قبل الحافة", "<span class='mono'>Q₁Q₀</span> المخزّن"],
                 ["الحالة التالية", "بعد الحافة", "من الجدول/المعادلات"],
                 ["نوع الآلة", "<span class='mono'>y=f(state)</span> أو <span class='mono'>f(state,x)</span>", "<span class='en'>Mealy</span>"],
-                ["المعادلات", "من الجدول", "<span class='mono'>Q₁⁺=x+Q₁Q₀' · Q₀⁺=Q₁x · y=Q₁Q₀x</span>"],
+                ["المعادلات", "من الجدول", "<span class='mono'>Q₁⁺=x+Q₀ · Q₀⁺=Q₁x · y=Q₁Q₀x</span>"],
             ], "cls": "compact", "widths": ["24%", "36%", "40%"]}),
             ("note", "green", "<b>جدول الحالات كاملاً للحفظ:</b> <span class='mono'>00→00/10 (0,0)</span> · <span class='mono'>01→10/10 (0,0)</span> · <span class='mono'>10→00/11 (0,0)</span> · <span class='mono'>11→10/11 (0,1)</span>، حيث بين قوسين المخرجان عند <span class='mono'>x=0</span> و<span class='mono'>x=1</span>.", "الجدول في سطرين"),
             ("note", "amber", "<b>قاعدة زمنية لا تُنسى:</b> المخرج يُقرأ من الحالة الحالية والمدخل <b>قبل</b> الحافة، ثم تُكتب الحالة التالية <b>عند</b> الحافة وتصبح حالية في الدورة التالية. لذلك يظهر <span class='mono'>y=1</span> في الدورة التي تكون فيها الحالة <span class='mono'>11</span> والمدخل <span class='mono'>1</span>.", "التوقيت"),

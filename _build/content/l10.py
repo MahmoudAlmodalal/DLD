@@ -173,7 +173,7 @@ LECTURE = {
                     "عند <span class='mono'>A=1</span>: <span class='mono'>B=0⇒1</span> و<span class='mono'>B=1⇒0</span>، إذن <span class='mono'>D1=B'</span>.",
                     "النتيجة: <span class='mono'>S=A, D0=B, D1=B'</span>. تحقق <span class='mono'>A=1,B=1⇒Y=B'=0=1⊕1</span> ✓",
                 ], "answer": "S=A, D0=B, D1=B'"}),
-                ("svg", """<svg viewBox="0 0 660 175" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 196" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="16" y="16" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Two 2:1 muxes: factored AND (top) and factored XOR (bottom)</text>
 <path d="M160,30 L215,30 L242,58 L215,100 L160,100 Z" fill="#EAF3FC" stroke="#1D4E89"/><text x="170" y="52" fill="#138530" font-size="9">0</text><text x="170" y="84" fill="#138530" font-size="9">1</text>
 <line x1="85" y1="44" x2="160" y2="44"/><line x1="85" y1="86" x2="160" y2="86"/><line x1="85" y1="65" x2="160" y2="65"/>
@@ -257,7 +257,7 @@ LECTURE = {
             "title_en": "Decoder Implementation with AND Gates — slides 11",
             "blocks": [
                 ("p", "يُبنى المفكّك <span class='mono'>N:2ᴺ</span> من <span class='mono'>2ᴺ</span> بوابة <span class='mono'>AND</span>، كل بوابة ذات <span class='mono'>N</span> مداخل، وتستقبل كل واحدة تركيبة مختلفة من الصور الصحيحة أو المعكوسة للمتغيرات. لذلك يمثل كل مخرج <b>حدّاً صغيراً</b> <span class='en'>(minterm)</span> واحداً."),
-                ("svg", """<svg viewBox="0 0 660 165" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 683 165" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="16" y="16" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">2:4 decoder from four 2-input AND gates (true and complemented literals)</text>
 <line x1="60" y1="38" x2="60" y2="150" stroke="#1D4E89" stroke-width="1.4"/><line x1="120" y1="38" x2="120" y2="150" stroke="#19A93E" stroke-width="1.4"/>
 <line x1="180" y1="38" x2="180" y2="150" stroke="#1D4E89" stroke-width="1.4"/><line x1="240" y1="38" x2="240" y2="150" stroke="#19A93E" stroke-width="1.4"/>

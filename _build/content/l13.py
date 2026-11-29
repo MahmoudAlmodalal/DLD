@@ -8,7 +8,7 @@ LECTURE = {
     "slides": 12,
     "topics": ["Microarchitecture", "Architecture vs Implementation", "Datapath", "Control Unit", "Single-Cycle", "Multicycle", "Pipelining", "CPI", "Critical Path", "Bottlenecks"],
     "objectives": [
-        "تعريف المعمارية الدقيقة <span class='en'>(microarchitecture)</span> كترتيب محدد للسجلات والوحدات الحسابية والآلات والحالات الذاكرة.",
+        "تعريف المعمارية الدقيقة <span class='en'>(microarchitecture)</span> كترتيب محدد للسجلات والوحدات الحسابية وآلات الحالات والذاكرة.",
         "التفريق بين بنية التعليمات <span class='en'>(architecture)</span> والتنفيذ الداخلي، مع أمثلة <span class='en'>x86 / Core i7 / 80486</span>.",
         "وصف مسار البيانات وعحدة التحكم في معالج <span class='en'>MIPS</span> ذو الـ 32 بت وإشارات التحكم الصادرة.",
         "مقارنة التصاميم الأحادية الدورة والمتعددة الدورات والأنابيبية من حيث زمن الدورة وعدد التعليمات المنفذة.",
@@ -191,7 +191,7 @@ LECTURE = {
 <g stroke="#0B2545" stroke-width="1.5"><line x1="82" y1="69" x2="100" y2="69" marker-end="url(#m13d)"/><line x1="192" y1="69" x2="210" y2="69" marker-end="url(#m13d)"/><line x1="302" y1="69" x2="322" y2="69" marker-end="url(#m13d)"/><line x1="398" y1="69" x2="416" y2="69" marker-end="url(#m13d)"/><line x1="502" y1="69" x2="522" y2="69" marker-end="url(#m13d)"/></g>
 <rect x="214" y="132" width="232" height="42" rx="6" fill="#FEF2F2" stroke="#DC2626"/>
 <text x="330" y="150" fill="#991B1B" font-size="10.5" font-weight="700" text-anchor="middle">CONTROL UNIT</text>
-<text x="330" y="166" fill="#475569" font-size="8.5" font-family="JetBrains Mono,monospace" text-anchor="middle">RegDst · RegWrite · MemRead · MemWrite · ALUOp · MemtoReg</text>
+<text x="330" y="166" fill="#475569" font-size="8.5" font-family="JetBrains Mono,monospace" text-anchor="middle">RegDst · ALUSrc · RegWrite · MemRead · MemWrite · Branch · ALUOp · MemtoReg</text>
 <line x1="147" y1="88" x2="220" y2="132" stroke="#DC2626" stroke-width="1.4" marker-end="url(#m13d)"/>
 <g stroke="#DC2626" stroke-width="1.3"><line x1="330" y1="132" x2="257" y2="94" marker-end="url(#m13d)"/><line x1="360" y1="132" x2="361" y2="88" marker-end="url(#m13d)"/><line x1="400" y1="132" x2="460" y2="88" marker-end="url(#m13d)"/><line x1="440" y1="132" x2="557" y2="88" marker-end="url(#m13d)"/></g>
 <text x="330" y="192" fill="#138530" font-size="9" font-family="JetBrains Mono,monospace" text-anchor="middle">32-bit datapath: registers, ALU, buses and memories all carry 32-bit words</text>
@@ -225,7 +225,7 @@ LECTURE = {
             "memory": [
                 "<span class='en'>MIPS</span> = 32-bit datapath.",
                 "IF → ID → EX → MEM → WB.",
-                "التحكم: <span class='mono'>RegDst · RegWrite · MemRead · MemWrite · ALUOp · MemtoReg</span>.",
+                "التحكم: <span class='mono'>RegDst · ALUSrc · RegWrite · MemRead · MemWrite · Branch · ALUOp · MemtoReg</span>.",
             ],
         },
         {
@@ -233,7 +233,7 @@ LECTURE = {
             "title_en": "Single-Cycle Microarchitecture — slides 6",
             "blocks": [
                 ("p", "في <b>المعمارية الأحادية الدورة</b> <span class='en'>(single-cycle)</span> تُنفَّذ التعليمة <b>كاملة في دورة ساعة واحدة</b>. يسهل شرحها ولها وحدة تحكم بسيطة، لكن <b>زمن الدورة</b> يجب أن يكفي أبطأ تعليمة، ولذلك يطول زمن كل التعليمات حتى البسيطة منها."),
-                ("svg", """<svg viewBox="0 0 660 148" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
+                ("svg", """<svg viewBox="0 0 677 148" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <defs><marker id="m13e" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0B2545"/></marker></defs>
 <text x="20" y="17" fill="#0B2545" font-size="11" font-weight="700">One full instruction per long clock cycle</text>
 <polyline points="50,90 110,90 110,44 170,44 170,90 230,90 230,44 290,44 290,90 350,90 350,44 410,44 410,90 470,90 470,44 530,44 530,90" fill="none" stroke="#1D4E89" stroke-width="2"/>
@@ -378,7 +378,7 @@ LECTURE = {
             "title_ar": "تحليل الأداء: زمن التنفيذ و<span class='en'>CPI</span> والمسار الحرج",
             "title_en": "Performance Analysis — Execution Time, CPI & Critical Path — slides 8–10",
             "blocks": [
-                ("p", "لقياس أداء الحاسوب نقيس <b>زمن تنفيذ البرنامج المطلوب</span> <span class='en'>(execution time)</span>؛ فالحاسوب الذي ينفّذه أسرع هو الأعلى أداءً. الزمن بالثواني يُحسب من ثلاثة عوامل: عدد التعليمات، ومتوسط الدورات لكل تعليمة، وزمن الدورة."),
+                ("p", "لقياس أداء الحاسوب نقيس <b>زمن تنفيذ البرنامج المطلوب</b> <span class='en'>(execution time)</span>؛ فالحاسوب الذي ينفّذه أسرع هو الأعلى أداءً. الزمن بالثواني يُحسب من ثلاثة عوامل: عدد التعليمات، ومتوسط الدورات لكل تعليمة، وزمن الدورة."),
                 ("formula", "Execution Time = IC × CPI × Tc &nbsp;·&nbsp; Tc = 1 / f &nbsp;·&nbsp; also T = IC × CPI / f"),
                 ("table", {"head": [" العامل", "الرمز", "ما الذي يحدده؟"], "rows": [
                     ["عدد التعليمات", "<span class='mono'>IC</span>", "بنية المعالج وطبيعة البرنامج"],
@@ -450,7 +450,7 @@ LECTURE = {
 <line x1="166" y1="82" x2="224" y2="82" stroke="#0B2545" stroke-width="1.5" marker-end="url(#m13f)"/>
 <line x1="350" y1="82" x2="408" y2="82" stroke="#0B2545" stroke-width="1.5" marker-end="url(#m13f)"/>
 <line x1="534" y1="82" x2="556" y2="82" stroke="#0B2545" stroke-width="1.5" marker-end="url(#m13f)"/>
-<text x="330" y="140" fill="#DC2626" font-size="10" font-family="JetBrains Mono,monospace" text-anchor="middle">overall execution time = slowest limiting factor (bottleneck)</text>
+<text x="330" y="140" fill="#DC2626" font-size="10" font-family="JetBrains Mono,monospace" text-anchor="middle">sequential stages add up; the slowest stage is where optimization pays off</text>
 <text x="330" y="160" fill="#475569" font-size="9" text-anchor="middle">Faster processor alone does not help if disk / memory / network dominates.</text>
 </svg>""", "أداء المعالج قد لا يكون هو الحاسم"),
                 ("cols", [

@@ -122,7 +122,7 @@ LECTURE = {
             "title_en": "Universality of NAND — slides 6, 15",
             "blocks": [
                 ("p", "لأن <span class='mono'>NAND</span> يبني <span class='mono'>NOT</span> و<span class='mono'>AND</span> و<span class='mono'>OR</span>، فإن <b>أي دالة تبديلية</b> يمكن تنفيذها باستخدام بوابات <span class='mono'>NAND</span> وحدها. تسمى هذه البوابة <b>أولية</b> أو <b>شاملة وظيفياً</b> <span class='en'>(primitive / functionally complete)</span>."),
-                ("svg", """<svg viewBox="0 0 660 162" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 194" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="14" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">Three constructions using NAND gates only</text>
 <text x="18" y="50" fill="#138530" font-size="10" font-weight="700">1) NOT = tied NAND inputs</text>
 <path d="M150,38 h26 a18,18 0 0 1 0,36 h-26 z" fill="#E8F8EE" stroke="#19A93E"/>
@@ -232,7 +232,7 @@ LECTURE = {
             "title_en": "Universality of NOR — slides 9, 16",
             "blocks": [
                 ("p", "كما أن <span class='mono'>NAND</span> شامل، فإن <span class='mono'>NOR</span> شامل وظيفياً أيضاً: نستطيع بناء <span class='mono'>NOT</span> و<span class='mono'>OR</span> و<span class='mono'>AND</span> باستخدام <span class='mono'>NOR</span> فقط. لذلك يمكن تحقيق أي تصميم بأي من البوابتين."),
-                ("svg", """<svg viewBox="0 0 660 160" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="14" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">NOR-only constructions of NOT, OR and AND</text>
 <text x="18" y="48" fill="#138530" font-size="10" font-weight="700">1) NOT</text>
 <path d="M120,36 q22,26 0,52 h14 q30,-26 0,-52 z" fill="#E8F8EE" stroke="#19A93E"/>
@@ -289,7 +289,7 @@ LECTURE = {
                 ("table", {"head": ["<span class='mono'>A</span>", "<span class='mono'>B</span>", "<span class='mono'>A⊕B</span>", "<span class='mono'>A⊙B</span>"], "rows": [
                     ["0", "0", "0", "1"], ["0", "1", "1", "0"], ["1", "0", "1", "0"], ["1", "1", "0", "1"],
                 ], "cls": "compact", "widths": ["25%", "25%", "25%", "25%"]}),
-                ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 186" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="14" y="18" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">XOR has an extra curved input line; XNOR adds an output bubble</text>
 <text x="20" y="66" fill="#0B2545" font-size="11">A</text><text x="20" y="102" fill="#0B2545" font-size="11">B</text>
 <path d="M36,58 q22,26 0,52 h16 q34,-26 0,-52 z" fill="#EAF3FC" stroke="#1D4E89"/>

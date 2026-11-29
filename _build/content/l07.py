@@ -45,7 +45,7 @@ LECTURE = {
                     [("note", "sky", "<b>ما الذي ستنجزه؟</b><ul class='clean'><li>قراءة الخريطة ذهنياً.</li><li>تجميع الآحاد في مستطيلات.</li><li>كتابة أبسط صيغة <span class='en'>sum of products</span>.</li></ul>", "أهداف سريعة")],
                     [("note", "green", "<b>الفكرة الذهبية:</b> عدد الآحاد غير المُجمّعة = عدد الحدود في الصيغة غير المُحسَّنة. إذا جمعناهما تناقص عدد الحدود.", "المبدأ")],
                 ], "1fr 1fr"),
-                ("html", km(["0", "1"], [("0", ["1", "1"]), ("1", ["0", "0"])], corner="y\\x", groups=[[1, 1], [0, 0]]) +
+                ("html", km(["0", "1"], [("0", ["1", "1"]), ("1", ["0", "0"])], corner="x\\y", groups=[[1, 1], [0, 0]]) +
                  '<div class="legend"><span><i style="background:#DCFCE7"></i>خانة تحتوي 1</span>'
                  '<span><i style="background:#BBF7D0"></i>دائرة واحدة تضم خانتين</span></div>'),
                 ("table", {"head": ["x", "y", "F", "الحد الأصغري", "الخانة في الخريطة"],
@@ -150,7 +150,7 @@ LECTURE = {
                             corner="A\\BC", groups=[[1, 0, 0, 1], [0, 0, 0, 0]])),
                 ("example", {"title": "مثال الالتفاف — <span class='mono'>Σm(0,2)</span>", "en": "Edge pair", "steps": [
                     "الخانة <span class='mono'>m0</span> عند <span class='mono'>A=0, BC=00</span> والخانة <span class='mono'>m2</span> عند <span class='mono'>A=0, BC=10</span>.",
-                    "رغم بُعدهما على الورق،هما متجاورتان: <span class='mono'>00</span> و<span class='mono'>10</span> يختلفان في <span class='mono'>B</span> فقط.",
+                    "رغم بُعدهما على الورق، هما متجاورتان: <span class='mono'>00</span> و<span class='mono'>10</span> يختلفان في <span class='mono'>B</span> فقط.",
                     "الدائرة الملفّة حول الحافة تُلغي <span class='mono'>B</span> ويبقى <span class='mono'>A=0, C=0</span>.",
                 ], "answer": "<span class='mono'>F = A'C'</span>"}),
                 ("drill", {"title": "تدريب سريع — غراي والالتفاف", "items": [
@@ -172,7 +172,7 @@ LECTURE = {
         },
         {
             "title_ar": "من الدائرة إلى الحد",
-            "title_en": "Circle Size → Literal Count · slides 10–12",
+            "title_en": "Circle Size → Literal Count · slide 12",
             "blocks": [
                 ("p", "قاعدة الترجمة بسيطة: <b>كل متغير يبقى ثابتاً داخل الدائرة يظهر في الحد</b>، وكل متغير يتغير داخلها يُحذف. لذلك كلما كبرت الدائرة قلّت حروف الحد."),
                 ("table", {"head": ["حجم الدائرة", "المتغيرات المحذوفة", "عدد الحروف في 3 متغيرات", "النتيجة"],
@@ -186,16 +186,16 @@ LECTURE = {
                 ("example", {"title": "مثال مركّب — دائرة رباعية ودائرة ثنائية", "en": "4-cell + 2-cell", "steps": [
                     "الصف <span class='mono'>A = 0</span> كامل مملوء بالآحاد ⇒ دائرة من 4 خانات تعطي <span class='mono'>A'</span> (حرف واحد).",
                     "تبقّى خانتان في الصف <span class='mono'>A = 1</span> عند العمودين <span class='mono'>11</span> و<span class='mono'>10</span>.",
-                    "العمودان يتغير فيهما <span class='mono'>C</span> فقط؛ الثابت <span class='mono'>A=1, B=1</span> ⇒ <span class='mono'>AB</span>.",
-                    "المجموع: <span class='mono'>A' + AB</span> — حدان يغطيان كل الآحاد الستة.",
-                ], "answer": "<span class='mono'>F = A' + AB</span>"}),
+                    "العمودان يتغير فيهما <span class='mono'>C</span> فقط؛ الثابت <span class='mono'>A=1, B=1</span> ⇒ <span class='mono'>AB</span> (خطوة وسيطة).",
+                    "المجموع الوسيط <span class='mono'>A' + AB</span>، وبقاعدة الامتصاص <span class='mono'>A' + AB = A' + B</span> — حدان، والثاني بحرف واحد فقط.",
+                ], "answer": "<span class='mono'>F = A' + AB = A' + B</span>"}),
                 ("cols", [
                     [("note", "green", "<b>خانة واحدة:</b> لا شيء يُحذف ⇒ ثلاثة حروف، مثال <span class='mono'>ABC</span>.", "الحالة الأولى")],
                     [("note", "sky", "<b>ثماني خانات:</b> تغطي الخريطة كلها ⇒ <span class='mono'>F = 1</span> دون متغيرات.", "الحالة الثامنة")],
                 ], "1fr 1fr"),
                 ("table", {"head": ["المثال", "الدائرة", "الثابت داخل الدائرة", "الحد"], "rows": [
                     ["<span class='mono'>A'</span>", "صف كامل", "<span class='mono'>A=0</span>", "<span class='mono'>A'</span>"],
-                    ["<span class='mono'>AB</span>", "عمودان في صف واحد", "<span class='mono'>A=1,B=1</span>", "<span class='mono'>AB</span>"],
+                    ["<span class='mono'>AB</span> ⇒ <span class='mono'>B</span>", "عمودان في صف واحد", "<span class='mono'>B=1</span>", "<span class='mono'>B</span>"],
                     ["<span class='mono'>BC</span>", "آحاد في صفين", "<span class='mono'>B=1,C=1</span>", "<span class='mono'>BC</span>"],
                     ["<span class='mono'>1</span>", "كل الخريطة", "لا شيء", "<span class='mono'>1</span>"]],
                     "cls": "compact", "widths": ["16%", "34%", "30%", "20%"]}),
@@ -219,10 +219,10 @@ LECTURE = {
         },
         {
             "title_ar": "أمثلة إضافية على خريطة متغيرين",
-            "title_en": "Extra Worked 2-variable Examples · slides 13–14",
+            "title_en": "Extra Worked 2-variable Examples — slide 11",
             "blocks": [
                 ("p", "قبل الانتقال إلى الجامع، نتدرب على مثالين وردا في السلايدات: الأول يوضح أن الدائرة قد تضم صفاً كاملاً، والثاني يوضح أن الدائرة الرأسية تُنتج متمّم المتغير."),
-                ("html", km(["0", "1"], [("0", ["1", "0"]), ("1", ["1", "0"])], corner="a\\b", groups=[[1, 0], [1, 0]])),
+                ("html", km(["0", "1"], [("0", ["0", "0"]), ("1", ["1", "1"])], corner="a\\b", groups=[[1, 0], [1, 0]])),
                 ("cols", [
                     [("example", {"title": "المثال (أ) — <span class='mono'>f = a</span>", "en": "Row circle", "steps": [
                         "نضع 1 في الصف <span class='mono'>a = 1</span> للعمودين <span class='mono'>b=0</span> و<span class='mono'>b=1</span>.",
@@ -233,6 +233,10 @@ LECTURE = {
                         "الدائرة الرأسية تُلغي <span class='mono'>a</span> ويبقى <span class='mono'>b'</span>.",
                     ], "answer": "<span class='mono'>g = b'</span>"})],
                 ], "1fr 1fr"),
+                ("note", "sky", "<b>من السلايد 11 — مثال ثلاثة متغيرات:</b> خريطة صفوفها <span class='mono'>c</span> وأعمدتها <span class='mono'>ab</span> بالترتيب الرمادي. الآحاد عند <span class='mono'>c=0,ab=11</span> و<span class='mono'>c=1,ab=01,11,10</span> ⇒ <span class='mono'>cout = ab + bc + ac</span>.", "Slide 11 — carry"),
+                ("html", km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])], corner="c\\ab", groups=[[0, 0, 1, 0], [0, 2, 2, 0]])),
+                ("note", "green", "<b>من السلايد 11 — المثال <span class='mono'>f = a</span>:</b> الآحاد في العمودين <span class='mono'>ab=11</span> و<span class='mono'>ab=10</span> في كلا صفّي <span class='mono'>c</span>؛ الدائرة الأفقية تُلغي <span class='mono'>b</span> و<span class='mono'>c</span> ويبقى <span class='mono'>a</span>.", "Slide 11 — f = a"),
+                ("html", km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "1"]), ("1", ["0", "0", "1", "1"])], corner="c\\ab", groups=[[0, 0, 1, 1], [0, 0, 1, 1]])),
                 ("example", {"title": "مثال امتحاني — <span class='mono'>AB + A'B + AB'</span>", "en": "Full reduction", "steps": [
                     "نضع آحاداً في الخانات <span class='mono'>01</span> و<span class='mono'>11</span> و<span class='mono'>10</span>.",
                     "الدائرة الأولى تضم <span class='mono'>01</span> و<span class='mono'>11</span> ⇒ <span class='mono'>B</span>.",
@@ -321,16 +325,16 @@ LECTURE = {
         },
         {
             "title_ar": "خريطة الحمل Cout — ثلاث دوائر",
-            "title_en": "K-map for Cout · slides 17–20",
+            "title_en": "K-map for Cout · slides 13–15",
             "blocks": [
                 ("p", "نرسم الخريطة بصفوف <span class='mono'>A</span> وأعمدة <span class='mono'>BC</span> بالترتيب الرمادي. الآحاد عند <span class='mono'>m3, m5, m6, m7</span>. الهدف: تغطيتها بأكبر المستطيلات وأقلها عدداً، مع قراءة الصف والعمود معاً لتحديد الثوابت."),
                 ("html", km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])],
-                            corner="A\\BC", groups=[[0, 0, 1, 0], [0, 2, 3, 3]])),
+                            corner="A\\BC", groups=[[0, 0, 1, 0], [0, 2, 2, 0]])),
                 ("html", '<div style="display:flex;gap:2mm;justify-content:space-around">'
                  '<div><div style="font-size:7pt;font-weight:800;text-align:center">الدائرة 1</div>'
                  + km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])], corner="A\\BC", groups=[[0, 0, 1, 0], [0, 0, 1, 0]]) + '</div>'
                  '<div><div style="font-size:7pt;font-weight:800;text-align:center">الدائرة 2</div>'
-                 + km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])], corner="A\\BC", groups=[[0, 0, 1, 0], [0, 2, 2, 2]]) + '</div>'
+                 + km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])], corner="A\\BC", groups=[[0, 0, 1, 0], [0, 2, 2, 0]]) + '</div>'
                  '<div><div style="font-size:7pt;font-weight:800;text-align:center">الدائرة 3</div>'
                  + km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])], corner="A\\BC", groups=[[0, 0, 1, 0], [0, 2, 3, 3]]) + '</div></div>'),
                 ("table", {"head": ["الدائرة", "الخانات المغطاة", "المتغير المتغير", "الحد"], "rows": [
@@ -369,7 +373,7 @@ LECTURE = {
         },
         {
             "title_ar": "الاشتقاق الجبري الكامل لـ Cout",
-            "title_en": "Full Algebraic Derivation of Cout · slide 15 revisited",
+            "title_en": "Full Algebraic Derivation of Cout · slide 12",
             "blocks": [
                 ("p", "الخريطة تعطي النتيجة بصرياً؛ والجبر يعطيها خطوة بخطوة. السلايد يكرر الحد <span class='mono'>ABCin</span> ثلاث مرات ليتمكن من تجميع كل زوج على حدة، ثم يطبق <span class='mono'>X + X' = 1</span>."),
                 ("example", {"title": "الاشتقاق كما ورد في السلايد", "en": "Duplicate · group · simplify", "steps": [
@@ -417,7 +421,7 @@ LECTURE = {
         },
         {
             "title_ar": "خريطة المجموع S — لا تصغير ممكن",
-            "title_en": "K-map for Sum — No Possible Reduction · slides 21–26",
+            "title_en": "K-map for Sum — No Possible Reduction · slides 16–20",
             "blocks": [
                 ("p", "آحاد المخرج <span class='mono'>S</span> عند <span class='mono'>m1, m2, m4, m7</span>. عند رسمها على الخريطة نجدها على شكل رقعة شطرنج: لا خانتان متجاورتان، ولا حتى عبر الحافة. لذلك كل دائرة تبقى خانة واحدة."),
                 ("html", km(["00", "01", "11", "10"], [("0", ["0", "1", "0", "1"]), ("1", ["1", "0", "1", "0"])], corner="A\\BC")),
@@ -456,9 +460,9 @@ LECTURE = {
         },
         {
             "title_ar": "التنفيذ الفيزيائي للجامع",
-            "title_en": "Physical Implementation of the One-bit Adder · slides 27–29",
+            "title_en": "Physical Implementation of the One-bit Adder · slides 20–21",
             "blocks": [
-                ("p", "بعد الحصول على الصيغتين النهائيتين نبني الدائرة: ثلاث بوابات <span class='en'>AND</span> ثلاثية المدخلات تغذّي بوابة <span class='en'>OR</span> لـ <span class='mono'>Cout</span>، وأربع بوابات تغذّي بوابة <span class='en'>OR</span> لـ <span class='mono'>S</span>. الدائرة غير المُصغّرة كانت ستحتاج أربعة حدود لكل مخرج."),
+                ("p", "بعد الحصول على الصيغتين النهائيتين نبني الدائرة: ثلاث بوابات <span class='en'>AND</span> ثنائية المدخلات تغذّي بوابة <span class='en'>OR</span> لـ <span class='mono'>Cout</span>، وأربع بوابات <span class='en'>AND</span> ثلاثية المدخلات تغذّي بوابة <span class='en'>OR</span> لـ <span class='mono'>S</span>. الدائرة غير المُصغّرة كانت ستحتاج أربعة حدود لكل مخرج."),
                 ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="18" y="18" fill="#0B2545" font-size="10.5" font-weight="700" font-family="Inter">Cout = AB + ACin + BCin — three AND gates feeding one OR gate</text>
 <g fill="#EAF3FC" stroke="#1D4E89">
@@ -508,7 +512,7 @@ LECTURE = {
         },
         {
             "title_ar": "خلاصة المحاضرة السابعة",
-            "title_en": "Lecture 07 Summary · slides 30–32",
+            "title_en": "Lecture 07 Summary · slides 21–22",
             "blocks": [
                 ("p", "نجمع في هذه الصفحة القواعد الأربع والجامع كاملاً. واحفظ أن الخريطة أداة <b>تصغير بصري</b>، وأن كل دائرة هي تطبيق مباشر لقاعدتي التوزيع والمتمّم."),
                 ("html", km(["00", "01", "11", "10"], [("0", ["0", "0", "1", "0"]), ("1", ["0", "1", "1", "1"])],
@@ -574,7 +578,7 @@ LECTURE = {
          "sol": "صح. في خريطة <span class='mono'>Cout</span> دخلت <span class='mono'>m7</span> ثلاث دوائر، وهذا وفّر حداً رابعاً."},
         {"cat": "TF", "q": "يمكن اختزال <span class='mono'>S = A'B'Cin + A'BCin' + AB'Cin' + ABCin</span> إلى حدين.",
          "answer": False,
-         "sol": "خطأ. لا يوجد أي زوج متجاور من الآحاد، لذا تبقى الأربعة حدود كما هي في السلايد.<span class='en'>No Possible Reduction!</span>"},
+         "sol": "خطأ. لا يوجد أي زوج متجاور من الآحاد، لذا تبقى الأربعة حدود كما هي في السلايد. <span class='en'>No Possible Reduction!</span>"},
 
         {"cat": "CALC", "q": "كم حرفاً في الحد الناتج عن دائرة تضم أربع خانات في خريطة ثلاثة متغيرات؟", "answers": ["1", "حرف واحد"], "ph": "عدد الحروف",
          "sol": "أربع خانات تعني حذف متغيرين من ثلاثة، فيبقى متغير واحد: <span class='mono'>n - log2(4) = 3 - 2 = 1</span>."},
@@ -603,7 +607,7 @@ LECTURE = {
         {"cat": "DESIGN", "q": "اكتب أبسط صيغة <span class='en'>SOP</span> للمخرج <span class='mono'>S</span> في الجامع أحادي البت.", "answers": ["A'B'Cin+A'BCin'+AB'Cin'+ABCin"], "ph": "أربعة حدود",
          "sol": "الخانات <span class='mono'>m1,m2,m4,m7</span> معزولة ⇒ أربعة حدود ثلاثية الحروف، ولا حذف ممكن."},
         {"cat": "DESIGN", "q": "صمّم دائرة <span class='mono'>Cout</span> من صيغتها المُصغّرة: كم بوابة <span class='en'>AND</span> وكم بوابة <span class='en'>OR</span>؟", "answers": ["3 AND + 1 OR", "3AND+1OR"], "ph": "عدد البوابات",
-         "sol": "كل حد يحتاج بوابة <span class='en'>AND</span> ثلاثية المدخلات، ثم بوابة <span class='en'>OR</span> واحدة تجمع الحدود الثلاثة."},
+         "sol": "كل حد يحتاج بوابة <span class='en'>AND</span> ثنائية المدخلات، ثم بوابة <span class='en'>OR</span> واحدة تجمع الحدود الثلاثة."},
 
         {"cat": "TRAP", "q": "طالب قال: «دائرة من أربع خانات في خريطة ثلاثة متغيرات تعطي حداً بحرفين». صحّح له.", "answers": ["حرف واحد", "1"], "ph": "التصحيح",
          "sol": "الصحيح حرف واحد: أربع خانات تعني حذف متغيرين من ثلاثة. مثال: صف كامل عند <span class='mono'>A=0</span> يعطي <span class='mono'>A'</span>."},

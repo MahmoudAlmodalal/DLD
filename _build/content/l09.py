@@ -24,7 +24,7 @@ LECTURE = {
                     [("note", "sky", "<b>ما الذي ستنجزه في هذه المحاضرة؟</b><ul class='clean'><li>فهم قواعد دفع الفقاعات.</li><li>إثبات تكافؤ رموز <span class='mono'>NAND</span> و<span class='mono'>NOR</span>.</li><li>تنفيذ <span class='mono'>F = AB + CD</span> بثلاث طرق.</li><li>تصميم الجامعات وإجراء الجمع متعدد البتات.</li></ul>", "<span class='en'>Learning goals</span>")],
                     [("note", "green", "<b>القاعدة الذهبية:</b> ابدأ من المخرج واتجه يساراً نحو المدخلات. ادفع فقاعة المخرج إلى الوراء، وارسم كل بوابة بحيث <b>تتقابل الفقاعات وتُلغى</b>، فتقرأ الدالة بدلالة <span class='mono'>Y</span> لا بدلالة <span class='mono'>Y'</span>.", "<span class='en'>Golden rule</span>")]
                 ], "1fr 1fr"),
-                ("svg", """<svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 725 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="20" y="20" fill="#0B2545" font-size="10.5" font-weight="700" font-family="Inter">Bubble pushing: two touching bubbles cancel, so the connection reads directly</text>
 <path d="M50,45 L85,45 A30,30 0 0 1 85,105 L50,105 Z" fill="#EAF3FC" stroke="#1D4E89" stroke-width="1.5"/>
 <line x1="16" y1="58" x2="50" y2="58" stroke="#0B2545" stroke-width="1.4"/><line x1="16" y1="92" x2="50" y2="92" stroke="#0B2545" stroke-width="1.4"/>
@@ -193,7 +193,7 @@ LECTURE = {
                     "الطريقة (ج): نفس البوابتين الأولى والثانية، والبوابة النهائية <span class='en'>AND-invert</span>: <span class='mono'>F = ((AB)'·(CD)')' = (AB)'' + (CD)'' = AB + CD</span>.",
                     "التحقق عند <span class='mono'>A=B=1, C=0, D=1</span>: <span class='mono'>AB=1, CD=0 ⇒ F=1</span>؛ وفي (ج) <span class='mono'>(1)'=0</span> و<span class='mono'>(0)'=1</span>، والناتج <span class='mono'>(0·1)'=1</span> ✓",
                 ], "answer": "ثلاث دوائر مكافئة: AND-AND-OR · NAND+NAND+invert-OR · NAND-NAND-NAND", "warn": "الخطوة (ج) تعتمد على دي مورغان: ((AB)'(CD)')' = AB + CD — لا تحذف فقاعة المخرج النهائية."}),
-                ("svg", """<svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 214" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="16" y="15" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">F = AB + CD — three equivalent implementations</text>
 <text x="16" y="48" fill="#1D4E89" font-size="9" font-weight="700" font-family="Inter">(a) AND-AND-OR</text>
 <path d="M170,32 L196,32 A17,17 0 0 1 196,66 L170,66 Z" fill="#EAF3FC" stroke="#1D4E89"/><path d="M170,74 L196,74 A17,17 0 0 1 196,108 L170,108 Z" fill="#EAF3FC" stroke="#1D4E89"/>
@@ -290,7 +290,7 @@ LECTURE = {
                     ["1", "1", "0", "1", "0"], ["1", "1", "1", "1", "1"],
                 ], "cls": "compact", "widths": ["18%", "18%", "18%", "23%", "23%"]}),
                 ("formula", "S = A ⊕ B ⊕ Cin &nbsp;·&nbsp; Cout = A B + A Cin + B Cin = AB + Cin(A ⊕ B)"),
-                ("svg", """<svg viewBox="0 0 660 160" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
+                ("svg", """<svg viewBox="0 0 684 160" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" direction="ltr">
 <text x="18" y="17" fill="#0B2545" font-size="10" font-weight="700" font-family="Inter">A full adder = two half adders + one OR gate</text>
 <rect x="120" y="38" width="120" height="54" rx="4" fill="#EAF3FC" stroke="#1D4E89"/><text x="180" y="58" fill="#0B2545" font-size="9" text-anchor="middle" font-family="Inter">Half adder 1</text><text x="180" y="76" fill="#138530" font-size="11" text-anchor="middle">S₁ = A⊕B</text>
 <rect x="340" y="38" width="120" height="54" rx="4" fill="#EAF3FC" stroke="#1D4E89"/><text x="400" y="58" fill="#0B2545" font-size="9" text-anchor="middle" font-family="Inter">Half adder 2</text><text x="400" y="76" fill="#138530" font-size="11" text-anchor="middle">S = S₁⊕Cin</text>

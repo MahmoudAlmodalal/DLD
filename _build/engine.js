@@ -18,19 +18,28 @@
     document.body.classList.toggle('show-keys', !!keys);
     pages.forEach(p => p.classList.remove('hidden-page'));
     nav.forEach(x => x.classList.toggle('active', x.dataset.target === 'all'));
+    if (!keys) document.querySelectorAll('.quiz-card').forEach(c => c.classList.remove('reveal'));
+    syncKeyToggle();
     setTimeout(() => window.print(), 60);
   }
   const ps = document.getElementById('printStudent');
   const pk = document.getElementById('printKey');
   if (ps) ps.addEventListener('click', () => printMode(false));
   if (pk) pk.addEventListener('click', () => printMode(true));
-  window.addEventListener('afterprint', () => document.body.classList.remove('show-keys'));
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('show-keys');
+    syncKeyToggle();
+  });
 
   /* ---------- answer key toggle ---------- */
   const tk = document.getElementById('toggleKeys');
+  function syncKeyToggle() {
+    if (tk) tk.textContent = document.body.classList.contains('show-keys')
+      ? '🙈 إخفاء نموذج الإجابة' : '👁️ نموذج الإجابة';
+  }
   if (tk) tk.addEventListener('click', () => {
     document.body.classList.toggle('show-keys');
-    tk.textContent = document.body.classList.contains('show-keys') ? '🙈 إخفاء نموذج الإجابة' : '👁️ نموذج الإجابة';
+    syncKeyToggle();
   });
 
   /* ---------- reveal one ---------- */
@@ -49,7 +58,7 @@
       .replace(/[−–—]/g, '-')
       .replace(/[（）()]/g, '')
       .replace(/[،,]/g, '')
-      .replace(/[₂₂]/g, '2')
+      .replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c))
       .replace(/\s+/g, '')
       .replace(/^0+(?=\d)/, '');
   }
@@ -67,6 +76,7 @@
       const fb = document.querySelector('[data-fb="' + i + '"]');
       if (!card || !fb) return;
       let ok = false;
+      fb.textContent = '';
       card.querySelectorAll('.opt').forEach(o => o.classList.remove('correct', 'wrong'));
       if (q.cat === 'MCQ') {
         const sel = card.querySelector('input[type=radio]:checked');
@@ -114,6 +124,7 @@
     const on = !document.body.classList.contains('show-keys');
     document.body.classList.toggle('show-keys', on);
     sb.textContent = on ? '🙈 إخفاء الحلول' : '📖 كل الحلول';
+    syncKeyToggle();
   });
   const rb = document.getElementById('resetBtn');
   if (rb) rb.addEventListener('click', () => {
@@ -123,6 +134,8 @@
     document.querySelectorAll('.opt').forEach(o => o.classList.remove('correct', 'wrong'));
     document.querySelectorAll('.quiz-card').forEach(c => c.classList.remove('reveal'));
     document.body.classList.remove('show-keys');
+    syncKeyToggle();
+    if (sb) sb.textContent = '📖 كل الحلول';
     const box = document.getElementById('scoreBox');
     if (box) box.textContent = 'النتيجة: 0 / ' + QUIZ.length;
     const bar = document.getElementById('progBar');

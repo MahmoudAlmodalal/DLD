@@ -24,7 +24,7 @@ LECTURE = {
                     [("note", "sky", "<b>أين يظهر التتابع؟</b><ul class='clean'><li>الهواتف وأجهزة الملاحة.</li><li>الحاسبات والكاميرات الرقمية.</li><li>مشغّلات الوسائط والأجهزة الاستهلاكية.</li><li>كل جهاز يخزّن أو يسترجع معلومات ثنائية.</li></ul>", "أجهزة رقمية")],
                     [("note", "green", "<b>الحالة <span class='en'>(state)</span>:</b> مجموعة من البتات تسمى <b>متغيرات الحالة</b> <span class='en'>(state variables)</span>، وتحتوي كل المعلومات عن الماضي اللازمة لتفسير سلوك الدائرة مستقبلاً.", "الماضي المخزَّن")],
                 ], "1fr 1fr"),
-                ("svg", """<svg viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
+                ("svg", """<svg viewBox="0 0 674 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <defs><marker id="c11a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0B2545"/></marker></defs>
 <line x1="330" y1="16" x2="330" y2="158" stroke="#CBD5E1" stroke-dasharray="4 3"/>
 <text x="172" y="20" fill="#0B2545" font-size="11" font-weight="700" text-anchor="middle">COMBINATIONAL LOGIC</text>
@@ -78,7 +78,7 @@ LECTURE = {
         },
         {
             "title_ar": "متغيرات الحالة والدائرة ذات التغذية الراجعة",
-            "title_en": "State Variables & Feedback Structure — slides 7–9",
+            "title_en": "State Variables & Feedback Structure — slides 3–6",
             "blocks": [
                 ("p", "تتكوّن الدائرة التتابعية من <b>دائرة تركيبية</b> تُوصَل بها <b>عناصر تخزين</b> لتشكّل مسار تغذية راجعة <span class='en'>(feedback path)</span>. المعلومة الثنائية المخزّنة في أي لحظة هي <b>حالة الدائرة</b> في تلك اللحظة، وتسمى أيضاً <b>الحالة الحالية</b> <span class='en'>(present state)</span>."),
                 ("formula", "Output = f(Inputs , Present State) &nbsp;·&nbsp; Next State = g(Inputs , Present State)"),
@@ -138,7 +138,7 @@ LECTURE = {
         },
         {
             "title_ar": "التزامن وغير التزامن والساعة",
-            "title_en": "Synchronous vs Asynchronous & the Clock — slides 10–12",
+            "title_en": "Synchronous vs Asynchronous & the Clock — slides 7–10",
             "blocks": [
                 ("p", "تُصنَّف الدوائر التتابعية بحسب <b>توقيت إشاراتها</b>. في الدائرة <b>المتزامنة</b> <span class='en'>(synchronous)</span> يُعرَّف السلوك عند لحظات منفصلة من الزمن بواسطة ساعة عامة <span class='en'>(global clock)</span>. أما <b>غير المتزامنة</b> <span class='en'>(asynchronous)</span> فيعتمد سلوكها على أي لحظة وعلى <b>ترتيب</b> تغيّر المدخلات، وتعمل بلا ساعة أو بأكثر من ساعة."),
                 ("table", {"head": [" وجه المقارنة", "Synchronous", "Asynchronous"], "rows": [
@@ -186,10 +186,10 @@ LECTURE = {
         },
         {
             "title_ar": "القلاّب والدوائر التتابعية المُساعة",
-            "title_en": "Flip-Flops & Clocked Sequential Circuits — slides 13–16",
+            "title_en": "Flip-Flops & Clocked Sequential Circuits — slides 11–14",
             "blocks": [
                 ("p", "عناصر التخزين المستخدمة في الدوائر التتابعية المُساعة تُسمى <b>القلاّبات</b> <span class='en'>(flip-flops)</span>. القلاّب جهاز ثنائي يستطيع تخزين <b>بت واحد</b>، وفي حالته المستقرة يكون مخرجه إما <span class='mono'>0</span> أو <span class='mono'>1</span>. ويُبنى من <b>المزالج</b> <span class='en'>(latches)</span> التي تعمل بمستوى الإشارة، بينما يعمل القلاّب بحافة الإشارة."),
-                ("svg", """<svg viewBox="0 0 660 156" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
+                ("svg", """<svg viewBox="0 0 675 156" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <rect x="204" y="26" width="208" height="96" rx="8" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
 <text x="308" y="50" fill="#5B21B6" font-size="11" font-weight="700" text-anchor="middle">D FLIP-FLOP</text>
 <text x="308" y="70" fill="#334155" font-size="9" font-family="JetBrains Mono,monospace" text-anchor="middle">stores one bit</text>
@@ -235,7 +235,7 @@ LECTURE = {
         },
         {
             "title_ar": "مزلاج <span class='en'>SR</span> ببوابات <span class='en'>NOR</span> المتقاطعة",
-            "title_en": "SR Latch with Cross-Coupled NOR Gates — slides 17–18",
+            "title_en": "SR Latch with Cross-Coupled NOR Gates — slides 15–16",
             "blocks": [
                 ("p", "مزلاج <span class='en'>SR</span> دائرة بمدخلين: <span class='mono'>S</span> للضبط <span class='en'>(set)</span> و<span class='mono'>R</span> لإعادة الضبط <span class='en'>(reset)</span>. يُبنى من بوابتي <span class='en'>NOR</span> <b>متقاطعتين</b> <span class='en'>(cross-coupled)</span>: مخرج كل بوابة يعود كمدخل للبوابة الأخرى، ويخرج <span class='mono'>Q</span> ومكمله <span class='mono'>Q'</span>."),
                 ("svg", """<svg viewBox="0 0 660 180" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
@@ -294,10 +294,10 @@ LECTURE = {
         },
         {
             "title_ar": "الحالة غير المعرّفة في مزلاج <span class='en'>NOR</span>",
-            "title_en": "Undefined & Forbidden States of the NOR SR Latch — slides 19–21",
+            "title_en": "Undefined & Forbidden States of the NOR SR Latch — slides 17–21",
             "blocks": [
                 ("p", "عند تطبيق <span class='mono'>1</span> على <span class='mono'>S</span> و<span class='mono'>R</span> معاً في مزلاج <span class='en'>NOR</span>، تُجبر كل من البوابتين <span class='mono'>0</span>، فيصبح <span class='mono'>Q=Q'=0</span> — وهذا يخالف شرط أن يكون المخرجان متكاملين. وإذا أُعيد المدخلان إلى <span class='mono'>0</span> في اللحظة نفسها، فإن الحالة النهائية تعتمد على <b>ترتيب</b> العودة، فتكون غير متوقّعة <span class='en'>(undefined)</span> أو غير مستقرة <span class='en'>(metastable)</span>. لذلك هذه التركيبة <b>ممنوعة</b> عملياً."),
-                ("svg", """<svg viewBox="0 0 660 186" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
+                ("svg", """<svg viewBox="0 0 720 186" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <text x="20" y="16" fill="#0B2545" font-size="11" font-weight="700">SR latch timing — set, hold, reset, hold, forbidden, then ambiguous</text>
 <g fill="#0B2545" font-size="11" font-family="JetBrains Mono,monospace"><text x="18" y="58">S</text><text x="18" y="92">R</text><text x="18" y="126">Q</text><text x="18" y="160">Q'</text></g>
 <g stroke="#E2E8F0" stroke-width="1"><line x1="80" y1="30" x2="80" y2="172"/><line x1="176" y1="30" x2="176" y2="172"/><line x1="272" y1="30" x2="272" y2="172"/><line x1="368" y1="30" x2="368" y2="172"/><line x1="464" y1="30" x2="464" y2="172"/><line x1="560" y1="30" x2="560" y2="172"/></g>
@@ -539,9 +539,9 @@ LECTURE = {
 <text x="415" y="92" fill="#475569" font-size="9" font-family="JetBrains Mono,monospace" text-anchor="middle">transparent at CLK=1</text>
 <line x1="492" y1="78" x2="556" y2="78" stroke="#0B2545" stroke-width="1.6"/>
 <text x="576" y="83" fill="#0B2545" font-size="13" font-family="JetBrains Mono,monospace">Q</text>
-<text x="140" y="138" fill="#0B2545" font-size="11" font-family="JetBrains Mono,monospace">CLK</text>
+<text x="140" y="138" fill="#0B2545" font-size="11" font-family="JetBrains Mono,monospace">CLK'</text>
 <line x1="180" y1="134" x2="180" y2="112" stroke="#0B2545" stroke-width="1.5" marker-end="url(#c11f)"/>
-<text x="390" y="138" fill="#0B2545" font-size="11" font-family="JetBrains Mono,monospace">CLK'</text>
+<text x="390" y="138" fill="#0B2545" font-size="11" font-family="JetBrains Mono,monospace">CLK</text>
 <line x1="426" y1="134" x2="426" y2="112" stroke="#0B2545" stroke-width="1.5" marker-end="url(#c11f)"/>
 <text x="330" y="170" fill="#138530" font-size="9.5" font-family="JetBrains Mono,monospace" text-anchor="middle">one latch is always opaque → no path from D to Q except at the rising edge</text>
 </svg>""", "الرئيسي والتابع والعقدة <span class='mono'>N1</span>"),
@@ -577,16 +577,16 @@ LECTURE = {
         },
         {
             "title_ar": "سلوك الحافة الصاعدة في قلاّب <span class='en'>D</span>",
-            "title_en": "Positive-Edge Behavior & Timing — slides 30–31",
+            "title_en": "Positive-Edge Behavior & Timing — slide 30",
             "blocks": [
                 ("p", "قلاّب <span class='en'>D</span> ينسخ <span class='mono'>D</span> إلى <span class='mono'>Q</span> <b>عند الحافة الصاعدة</b> <span class='en'>(rising edge)</span> فقط، ويحتفظ بحالته في كل الأوقات الأخرى. مدخل <span class='mono'>D</span> يحدد <b>ماذا</b> ستكون الحالة الجديدة، والحافة تحدد <b>متى</b> يحدث التحديث. ويُسمى أيضاً <b>قلاّباً رئيسياً–تابعاً</b> أو <b>قلاّباً حسّاساً للحافة</b> أو <b>حسّاساً للحافة الموجبة</b> <span class='en'>(positive edge-triggered)</span>."),
                 ("svg", """<svg viewBox="0 0 660 194" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <text x="20" y="16" fill="#0B2545" font-size="11" font-weight="700">D flip-flop timing — Q changes only at rising edges</text>
 <g fill="#0B2545" font-size="11" font-family="JetBrains Mono,monospace"><text x="18" y="56">CLK</text><text x="18" y="100">D</text><text x="18" y="144">N1</text><text x="18" y="182">Q</text></g>
 <polyline points="80,48 140,48 140,28 200,28 200,48 260,48 260,28 320,28 320,48 380,48 380,28 440,28 440,48 500,48 500,28 560,28 560,48 620,48" fill="none" stroke="#1D4E89" stroke-width="2"/>
-<polyline points="80,92 140,92 140,76 200,76 200,108 260,108 260,76 320,76 320,92 380,92 380,108 440,108 440,76 500,76 500,92 560,92 560,76 620,76" fill="none" stroke="#B45309" stroke-width="2"/>
+<polyline points="80,76 140,76 140,108 260,108 260,108 380,108 380,76 500,76 500,108 620,108" fill="none" stroke="#B45309" stroke-width="2"/>
 <polyline points="80,136 140,136 140,120 200,120 200,152 260,152 260,120 320,120 320,136 380,136 380,152 440,152 440,120 500,120 500,136 560,136 560,120 620,120" fill="none" stroke="#6D28D9" stroke-width="2"/>
-<polyline points="80,174 140,174 140,158 200,158 260,158 260,190 320,190 380,190 380,174 440,174 440,158 500,158 560,158 560,174 620,174" fill="none" stroke="#19A93E" stroke-width="2"/>
+<polyline points="80,174 140,174 140,158 260,158 260,190 500,190 500,158 620,158" fill="none" stroke="#19A93E" stroke-width="2"/>
 <g stroke="#DC2626" stroke-width="1" stroke-dasharray="3 3"><line x1="140" y1="24" x2="140" y2="190"/><line x1="260" y1="24" x2="260" y2="190"/><line x1="380" y1="24" x2="380" y2="190"/><line x1="500" y1="24" x2="500" y2="190"/></g>
 <g fill="#DC2626" font-size="8.5" text-anchor="middle"><text x="140" y="22">↑e1</text><text x="260" y="22">↑e2</text><text x="380" y="22">↑e3</text><text x="500" y="22">↑e4</text></g>
 </svg>""", "القيم عند أربع حواف صاعدة متتالية"),
@@ -623,7 +623,7 @@ LECTURE = {
         },
         {
             "title_ar": "السجل: بنك من قلاّبات <span class='en'>D</span> متشاركة الساعة",
-            "title_en": "Register — A Bank of N D Flip-Flops — slides 32",
+            "title_en": "Register — A Bank of N D Flip-Flops — slide 31",
             "blocks": [
                 ("p", "السجل ذو <span class='mono'>N</span> بت هو <b>بنك من <span class='mono'>N</span> قلاّب</b> تشترك كلها في مدخل ساعة واحد <span class='en'>(common CLK)</span>، فتُحدَّث كل البتات <b>في اللحظة نفسها</b>. السجل هو اللبنة الأساسية في معظم الدوائر التتابعية، ويُرمَز له بـ <span class='mono'>D₃:₀</span> و<span class='mono'>Q₃:₀</span> كناقلين <span class='en'>(buses)</span> من أربعة بتات."),
                 ("svg", """<svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
@@ -671,7 +671,7 @@ LECTURE = {
         },
         {
             "title_ar": "ملخص المحاضرة وأمثلة امتحانية إضافية",
-            "title_en": "Summary, Comparison & Extra Worked Examples — slides 33",
+            "title_en": "Summary, Comparison & Extra Worked Examples — slide 32",
             "blocks": [
                 ("p", "الخلاصة: المنطق التتابعي يعتمد على الحالي والسابق، والحالة هي ذاكرة النظام. المزالج تبنى أولاً، ثم منها تُبنى القلاّبات، ثم من القلاّبات يُبنى السجل. الفرق الجوهري عملياً هو <b>زمن التحديث</b>: مستوى كامل في المزلاج، حافة واحدة في القلاّب."),
                 ("table", {"head": [" العنصر", "التحكم", "زمن التحديث", "الحالة الممنوعة"], "rows": [
@@ -681,7 +681,7 @@ LECTURE = {
                     ["<span class='en'>D flip-flop</span>", "<span class='mono'>D</span> = البيانات", "الحافة الصاعدة فقط", "لا توجد"],
                     ["<span class='en'>Register</span>", "<span class='mono'>D[N-1:0]</span>", "الحافة نفسها للكل", "لا توجد"],
                 ], "cls": "compact", "widths": ["24%", "32%", "24%", "20%"]}),
-                ("svg", """<svg viewBox="0 0 660 168" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
+                ("svg", """<svg viewBox="0 0 660 180" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial" direction="ltr">
 <text x="20" y="16" fill="#0B2545" font-size="11" font-weight="700">Level-sensitive vs edge-triggered: same D waveform, different Q</text>
 <g fill="#0B2545" font-size="10" font-family="JetBrains Mono,monospace"><text x="14" y="52">CLK</text><text x="14" y="92">D</text><text x="14" y="130">Q latch</text><text x="14" y="162">Q FF</text></g>
 <polyline points="70,44 130,44 130,28 210,28 210,44 270,44 270,28 350,28 350,44 410,44 410,28 490,28 490,44 550,44" fill="none" stroke="#1D4E89" stroke-width="1.8"/>

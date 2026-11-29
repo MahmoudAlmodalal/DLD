@@ -22,7 +22,9 @@ body{
   line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact;
 }
 /* ---------- bidi isolation ---------- */
-.ltr,.en,.mono,.formula,.bitstr,.pill,.num,.kmap,.timing,svg,table,.q-en,.opt,.quiz-cat{
+.ltr,.en,.mono,.formula,.bitstr,.pill,.topic-pill,.num,.kmap,.timing,svg,table,
+.q-en,.opt,.quiz-cat,.lec-pill,.page-pill,.sec-sub,.badge,.tag,.fp,.qnum,
+.ans-input,.lab-field input,.lab-field select,.lab-out,.roadmap-card .n{
   direction:ltr; unicode-bidi:isolate;
 }
 .mono,.formula,.bitstr{font-family:var(--font-mono);font-weight:700}
@@ -121,6 +123,7 @@ body{
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;align-items:stretch}
 .grid-2-1{display:grid;grid-template-columns:1.35fr 1fr;gap:2.4mm;align-items:stretch}
 .grid-1-2{display:grid;grid-template-columns:1fr 1.35fr;gap:2.4mm;align-items:stretch}
+.cols{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:2.4mm;align-items:stretch}
 .info-box{background:#F8FAFC;border:.4mm solid var(--line);border-radius:2mm;padding:2mm 2.6mm;font-size:8.2pt}
 .info-box.green{background:var(--green-soft);border-color:var(--green-border)}
 .info-box.sky{background:var(--sky-soft);border-color:var(--sky-border)}
@@ -141,10 +144,13 @@ ol.clean li::marker{color:var(--green-dark);font-weight:800}
 .xlist{list-style:none;padding-inline-start:0}
 .xlist li{position:relative;padding-inline-start:4.6mm}
 .xlist li::before{content:"✕";position:absolute;inset-inline-start:0;color:var(--red);font-weight:900}
-.pill{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;
+.pill,.topic-pill{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;
   padding:.3mm 2mm;font-size:6.6pt;font-weight:800;white-space:nowrap}
-.pill.g{background:var(--green)} .pill.s{background:var(--sky)} .pill.r{background:var(--red)}
-.pill.a{background:var(--amber)} .pill.v{background:var(--violet)}
+.pill.g,.topic-pill.g{background:var(--green)}
+.pill.s,.topic-pill.s{background:var(--sky)}
+.pill.r,.topic-pill.r{background:var(--red)}
+.pill.a,.topic-pill.a{background:var(--amber)}
+.pill.v,.topic-pill.v{background:var(--violet)}
 .kv{display:flex;gap:1.6mm;align-items:baseline;font-size:8.1pt}
 .kv b{color:var(--navy);flex:0 0 auto}
 .hr{height:.3mm;background:#E2E8F0;margin:.6mm 0}
@@ -206,7 +212,7 @@ td.grp{background:#DBEAFE!important;font-weight:800}
 /* ================= SVG ================= */
 .svg-wrap{background:#fff;border:.35mm solid #E2E8F0;border-radius:2mm;padding:1.4mm;
   display:flex;align-items:center;justify-content:center}
-.svg-wrap svg{width:100%;height:auto;max-height:52mm;display:block}
+.svg-wrap svg{width:100%;height:auto;max-width:100%;display:block;margin:0 auto}
 .svg-cap{font-size:7pt;font-weight:700;color:var(--muted);text-align:center;margin-top:.4mm}
 
 /* ================= COVER ================= */
@@ -339,12 +345,12 @@ body.show-keys .solution{display:block}
   body.show-keys .a4-page.key-page,body.show-keys .a4-page.final-page{display:flex!important}
   .a4-page:last-child{page-break-after:auto;break-after:auto}
   .a4-page::before{display:none}
-  .section-block,.info-box,.example,.quiz-card,table,svg,.callout,.kmap,.svg-wrap{
+  .section-block,.info-box,.example,.quiz-card,table,svg,.callout,.kmap,.svg-wrap,
+  .key-item,.drill,.roadmap-card,.stat,.qr-banner,.page-title-bar,.cover-hero,.score-bar{
     break-inside:avoid;page-break-inside:avoid
   }
   .solution{display:none!important}
   body.show-keys .solution{display:block!important}
-  .quiz-card.reveal .solution{display:block!important}
   .ans-input,.just{border:.3mm solid #64748B!important;background:#fff!important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mini-btn,.score-bar .btn,.progress{display:none!important}
@@ -355,6 +361,7 @@ body.show-keys .solution{display:block}
 @media screen and (max-width:900px){
   .a4-page{width:100%;height:auto;min-height:0}
   .page-body{height:auto}
-  .grid-2,.grid-3,.grid-2-1,.grid-1-2,.roadmap,.cover-stats,.lab-grid{grid-template-columns:1fr}
+  .grid-2,.grid-3,.grid-2-1,.grid-1-2,.roadmap,.cover-stats,.lab-grid,
+  .cols,.opts.two,.ans-row{grid-template-columns:1fr}
   .callout-row{grid-template-columns:1fr}
 }
