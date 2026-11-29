@@ -326,7 +326,7 @@ LECTURE = {
             "memory": [
                 "<span class='mono'>A⊕B=A'B+AB'</span>.",
                 "<span class='mono'>A⊙B=AB+A'B'</span>.",
-                "XOR: مدخل واحد فقط · XNOR: تساوي المدخلين.",
+                "<span class='mono'>XOR</span>: مدخل واحد فقط · <span class='mono'>XNOR</span>: تساوي المدخلين.",
             ],
         },
         {
@@ -475,7 +475,7 @@ LECTURE = {
                     "دي مورغان: <span class='mono'>A'+B'=(AB)'</span> — أي بوابة <span class='mono'>NAND</span> نفسها.",
                     "بالمنطق السالب تُقرأ البوابة كـ <span class='mono'>OR</span> للإشارات الفعّالة منخفضة.",
                 ], "answer": "<span class='mono'>A'+B'=(AB)'</span> — نفس الدالة بقراءتين"}),
-                ("note", "sky", "<b>اتفاق المساق:</b> نستخدم في الغالب <b>المنطق الموجب</b>، أي أن 1 تعني <span class='mono'>HIGH</span>. لكن فهم المنطق السالب ضروري لقراءة الرموز ذات الفقاعات فيDatasheets والدوائر العملية.", "Course convention"),
+                ("note", "sky", "<b>اتفاق المساق:</b> نستخدم في الغالب <b>المنطق الموجب</b>، أي أن 1 تعني <span class='mono'>HIGH</span>. لكن فهم المنطق السالب ضروري لقراءة الرموز ذات الفقاعات في <span class='en'>datasheets</span> والدوائر العملية.", "Course convention"),
                 ("note", "red", "<b>فح قاتل:</b> قراءة الرمز ذي الفقاعات دون تطبيق دي مورغان. دائماً اكتب التعبرة أولاً ثم بسّطها، ولا تحكم من شكل البوابة وحده.", "Deadly trap"),
                 ("drill", {"title": "تدريب سريع — Logic Levels", "en": "Quick Drill — answers in green", "items": [
                     ("في المنطق الموجب 1 تعني؟", "<span class='mono'>HIGH</span>"),
@@ -489,7 +489,7 @@ LECTURE = {
                 "نسيان أن المساق يستخدم المنطق الموجب أساساً.",
             ],
             "memory": [
-                "موجب: HIGH=1 · سالب: LOW=1.",
+                "موجب: <span class='mono'>HIGH=1</span> · سالب: <span class='mono'>LOW=1</span>.",
                 "<span class='mono'>(AB)'=A'+B'</span> يفسّر الرموز ذات الفقاعات.",
                 "البوابة واحدة، والقراءة تتغير بالاتفاق.",
             ],
@@ -591,19 +591,19 @@ LECTURE = {
 
         {"cat": "ANALYSIS", "q": "لدالة ذات مدخلين عمود الناتج <span class='mono'>0110</span> للصفوف <span class='mono'>00,01,10,11</span>. حدّد البوابة والتعبير.",
          "fields": [
-             {"label": "Gate", "answers": ["xor", "XOR"], "ph": "اسم البوابة"},
-             {"label": "Expression", "answers": ["a'b+ab'", "A'B+AB'"], "ph": "A'B+AB'"}],
+             {"label": "البوابة", "answers": ["xor", "XOR"], "ph": "اسم البوابة"},
+             {"label": "التعبير", "answers": ["a'b+ab'", "A'B+AB'"], "ph": "A'B+AB'"}],
          "sol": "الناتج 1 عند <span class='mono'>01</span> و<span class='mono'>10</span> فقط، أي عند اختلاف المدخلين — هذه بوابة <span class='mono'>XOR</span>: <span class='mono'>Y=A'B+AB'</span>."},
         {"cat": "ANALYSIS", "q": "لكل من <span class='mono'>(AB)'</span> و<span class='mono'>(A'+B')'</span> حدد اسم البوابة وقيمة الناتج عند <span class='mono'>A=1,B=0</span>.",
          "fields": [
-             {"label": "(AB)' gate", "answers": ["nand", "NAND"], "ph": "..."},
-             {"label": "(A'B')' simplified", "answers": ["AB", "ab"], "ph": "..."},
-             {"label": "value of (AB)' at 1,0", "answers": ["1"], "ph": "0 أو 1"}],
+             {"label": "بوابة <span class='mono'>(AB)'</span>", "answers": ["nand", "NAND"], "ph": "..."},
+             {"label": "تبسيط <span class='mono'>(A'B')'</span>", "answers": ["AB", "ab"], "ph": "..."},
+             {"label": "ناتج <span class='mono'>(AB)'</span> عند <span class='mono'>1,0</span>", "answers": ["1"], "ph": "0 أو 1"}],
          "sol": "<span class='mono'>(AB)'</span> بوابة <span class='mono'>NAND</span> وعند <span class='mono'>1,0</span> يعطي <span class='mono'>(0)'=1</span>. و<span class='mono'>(A'+B')'=A''B''=AB</span> بدي مورغان."},
         {"cat": "ANALYSIS", "q": "دائرة بوابة <span class='mono'>NOR</span> ثلاثية المدخلات <span class='mono'>A,B,C'</span>. اكتب التعبير الخام والمبسّط.",
          "fields": [
-             {"label": "Raw", "answers": ["(A+B+C')'", "(A+B+C')'"], "ph": "..."},
-             {"label": "Simplified", "answers": ["A'B'C", "C A' B'"], "ph": "..."}],
+             {"label": "التعبير الخام", "answers": ["(A+B+C')'", "(A+B+C')'"], "ph": "..."},
+             {"label": "المبسّط", "answers": ["A'B'C", "C A' B'"], "ph": "..."}],
          "sol": "الخام <span class='mono'>(A+B+C')'</span>؛ بدي مورغان <span class='mono'>A'B'(C')'=A'B'C</span>. لاحظ الفرق عن <span class='mono'>NAND</span> الذي يعطي <span class='mono'>A'+B'+C</span>."},
 
         {"cat": "DESIGN", "q": "صمّم بوابة <span class='mono'>NOT</span> وبوابة <span class='mono'>AND</span> باستخدام <span class='mono'>NAND</span> فقط، واكتب المعادلتين.",
