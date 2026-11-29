@@ -82,7 +82,7 @@ body { font-family: var(--font-ar); background: var(--bg-canvas); color: var(--t
 .mistakes-card { background: var(--red-soft); border: 1.5px solid var(--red-border); border-right: 5px solid var(--red); border-radius: 12px; padding: 11px 14px; }
 .mistakes-title { font-weight: 900; font-size: 0.86rem; color: var(--red); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
 .mistakes-list { padding-right: 17px; font-size: 0.78rem; font-weight: 700; color: #7F1D1D; line-height: 1.62; }
-table.met-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
+table.met-table { direction: ltr; unicode-bidi: isolate; width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
 table.met-table th { background: var(--navy); color: #fff; padding: 5px 6px; font-weight: 800; }
 table.met-table th.green-th { background: var(--green); }
 table.met-table td { padding: 4px 6px; border-bottom: 1px solid #E2E8F0; font-weight: 600; }
@@ -470,7 +470,6 @@ body:not(.show-solutions) .solutions-only { display:none; }
 /* ============================================================
    PRINT — A4 portrait, exact colors, no split cards
    ============================================================ */
-@page { size:A4 portrait; margin:10mm; }
 @media print {
   html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { font-size:10.5pt; }
@@ -505,7 +504,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
   .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
   .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
-  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .trap-box, .mcq-grid, .ans-step, .kmap-card, .diagram-svg-wrap { break-inside:avoid !important; page-break-inside:avoid !important; }
   .solutions-only { display:none !important; }
   body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
   .quiz-solution { display:none !important; }
@@ -576,7 +575,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
           <div class="section-content">
             <div class="grid-2" style="align-items:center;">
-              <table class="met-table">
+              <table dir="ltr" class="met-table">
                 <thead>
                   <tr><th>الخاصية</th><th>Latches (الماسكات)</th><th class="green-th">Flip-Flops (القلابات)</th></tr>
                 </thead>
@@ -683,7 +682,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                   <strong>قاعدة Slide 6–7:</strong> بوابة <span class="mono">NAND ≡ -ve OR</span> (دي مورغان). في NOR تكون الحالة المستقرة عند <span class="mono">S=0, R=0</span>، وتُطبَّق نبضة لحظية (momentary HIGH) على S للضبط أو R للتصفير لتجنب الحالة المحظورة.
                 </div>
               </div>
-              <table class="met-table tbl-ltr">
+              <table dir="ltr" class="met-table tbl-ltr">
                 <thead>
                   <tr><th colspan="5">NOR Active-HIGH S-R Latch (Slide 7)</th></tr>
                   <tr><th>S</th><th>R</th><th>Q</th><th>Q'</th><th>Comments</th></tr>
@@ -710,7 +709,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box">
                 <span class="box-tag">Gated S-R Latch (Slide 8)</span>
                 <p style="font-size:0.77rem;margin-bottom:5px;">يُضاف مدخل التمكين <span class="mono">EN</span> عبر بوابتي AND قبل ماسك NOR. يجب أن يكون <span class="mono">EN = 1</span> ليستجيب الماسك لـ S و R.</p>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead><tr><th>EN</th><th>S</th><th>R</th><th>Next State of Q</th></tr></thead>
                   <tbody>
                     <tr><td>0</td><td>X</td><td>X</td><td>No Change (NC)</td></tr>
@@ -724,7 +723,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box green">
                 <span class="box-tag green">Gated D Latch (Slide 9)</span>
                 <p style="font-size:0.77rem;margin-bottom:5px;">للتخلص من الحالة المحظورة (<span class="mono">S=R=1</span>)، نربط <span class="mono">S = D</span> و <span class="mono">R = D'</span> عبر عاكس (NOT). <strong>القاعدة الذهبية: Q يتبع D عندما يكون EN=1.</strong></p>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead><tr><th>D</th><th>EN</th><th>Q</th><th>Q'</th><th>Comments</th></tr></thead>
                   <tbody>
                     <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>RESET</td></tr>
@@ -773,7 +772,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box">
                 <span class="box-tag">1. S-R Flip-Flop (Slide 11)</span>
                 <p style="font-size:0.77rem;margin-bottom:5px;">المثلث <span class="mono">&gt;</span> على مدخل <span class="mono">C</span> يُسمى <span class="mono">Dynamic Input Indicator</span> (+ve edge ↑)، وإضافة دائرة نفي قبله تعني (-ve edge ↓).</p>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead><tr><th>S</th><th>R</th><th>CLK</th><th>Q(t+1)</th><th>Mode</th></tr></thead>
                   <tbody>
                     <tr><td>0</td><td>0</td><td>X</td><td>Q₀</td><td>No Change</td></tr>
@@ -788,7 +787,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box sky">
                 <span class="box-tag blue">2. D Flip-Flop (Slides 12–13)</span>
                 <p style="font-size:0.77rem;margin-bottom:5px;">يُبنى بإضافة عاكس لقلاب SR. <strong>الحالة التالية تعتمد فقط على D ولا تعتمد على الحالة الحالية Q(t).</strong></p>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead><tr><th>D</th><th>CLK (+ve)</th><th>CLK (-ve)</th><th>Q(t+1)</th><th>Q'(t+1)</th><th>Mode</th></tr></thead>
                   <tbody>
                     <tr class="hi-row"><td>1</td><td>↑</td><td>↓</td><td>1</td><td>0</td><td>SET</td></tr>
@@ -856,7 +855,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box green">
                 <span class="box-tag green">3. J-K Flip-Flop (Slide 14)</span>
                 <p style="font-size:0.76rem;margin-bottom:5px;">يطابق SR في NC/Reset/Set، لكنه <strong>يلغي الحالة المحظورة</strong> ويحول <span class="mono">J=1, K=1</span> إلى وضع <strong>Toggle (عكس الحالة)</strong> عبر تغذية راجعة من <span class="mono">Q</span> إلى بوابة <span class="mono">G₂</span> ومن <span class="mono">Q'</span> إلى <span class="mono">G₁</span>.</p>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead><tr><th>J</th><th>K</th><th>CLK</th><th>Q(t+1)</th><th>Comments</th></tr></thead>
                   <tbody>
                     <tr><td>0</td><td>0</td><td>↑</td><td>Q₀</td><td>No Change</td></tr>
@@ -911,7 +910,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                     <polyline points="294,42 294,20 166,20 166,39 180,39" fill="none" stroke="#DC2626" stroke-width="1.3"></polyline>
                   </svg>
                 </div>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead><tr><th>T</th><th>Q(t+1)</th><th>Comments</th></tr></thead>
                   <tbody>
                     <tr><td>0</td><td>Q(t)</td><td>No Change</td></tr>
@@ -1070,7 +1069,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="grid-2" style="align-items:center;">
               <div>
                 <div style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:4px;">2. جدول الحالة (State Table — Slide 19)</div>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead>
                     <tr><th colspan="2">Present State</th><th>Input</th><th colspan="2" class="green-th">Next State</th><th>Output</th></tr>
                     <tr><th class="sub-th">A</th><th class="sub-th">B</th><th class="sub-th">x</th><th class="sub-th">A(t+1)</th><th class="sub-th">B(t+1)</th><th class="sub-th">y</th></tr>
@@ -1179,7 +1178,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 <div style="text-align:center;"><span class="eq navy">A(t+1) = A ⊕ x ⊕ y</span></div>
                 <p style="font-size:0.73rem;margin-top:5px;">إذا كان <span class="mono">xy ∈ {00, 11}</span> تبقى الحالة كما هي، وإذا كان <span class="mono">xy ∈ {01, 10}</span> تنعكس الحالة.</p>
               </div>
-              <table class="met-table tbl-ltr">
+              <table dir="ltr" class="met-table tbl-ltr">
                 <thead><tr><th>A</th><th>x</th><th>y</th><th class="green-th">A(t+1)</th></tr></thead>
                 <tbody>
                   <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -1233,7 +1232,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                     <span><strong>F/F B:</strong> <span class="mono">J_B = x', K_B = A⊕x</span> ⇒ <span class="eq">B(t+1) = B'x' + ABx + A'Bx'</span></span>
                   </div>
                 </div>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead>
                     <tr><th colspan="2">Present</th><th>In</th><th colspan="2" class="green-th">Next</th><th colspan="4">F/F Inputs (مساعدة)</th></tr>
                     <tr><th class="sub-th">A</th><th class="sub-th">B</th><th class="sub-th">x</th><th class="sub-th">A</th><th class="sub-th">B</th><th class="sub-th">JA</th><th class="sub-th">KA</th><th class="sub-th">JB</th><th class="sub-th">KB</th></tr>
@@ -1308,7 +1307,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                     <span><span class="eq">B(t+1) = x ⊕ B</span>  |  <span class="eq green">y = AB (Moore)</span></span>
                   </div>
                 </div>
-                <table class="met-table tbl-ltr">
+                <table dir="ltr" class="met-table tbl-ltr">
                   <thead>
                     <tr><th colspan="2">Present</th><th>In</th><th colspan="2" class="green-th">Next</th><th>Out</th></tr>
                     <tr><th class="sub-th">A</th><th class="sub-th">B</th><th class="sub-th">x</th><th class="sub-th">A</th><th class="sub-th">B</th><th class="sub-th">y</th></tr>
@@ -1418,7 +1417,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box sky" style="font-size:0.75rem;">
                 <strong>تعيين الحالات (Moore):</strong> <span class="mono">S0=00 (y=0)</span> بداية، <span class="mono">S1=01 (y=0)</span> واحد، <span class="mono">S2=10 (y=0)</span> واحدان، <span class="mono">S3=11 (y=1)</span> ثلاث واحدات فأكثر. أي <span class="mono">x=0</span> يعيد الدائرة فوراً إلى <span class="mono">S0</span>. لأن القلاب <strong>D</strong>، فإن <span class="mono">D_A=A(t+1)</span> و <span class="mono">D_B=B(t+1)</span> مباشرة.
               </div>
-              <table class="met-table tbl-ltr">
+              <table dir="ltr" class="met-table tbl-ltr">
                 <thead>
                   <tr><th>A</th><th>B</th><th>x</th><th class="green-th">A⁺=DA</th><th class="green-th">B⁺=DB</th><th>y</th></tr>
                 </thead>
@@ -1487,7 +1486,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <span class="sec-sub">Synthesis with JK Flip-Flops</span>
           </div>
           <div class="section-content">
-            <table class="met-table tbl-ltr" style="margin-bottom:7px;">
+            <table dir="ltr" class="met-table tbl-ltr" style="margin-bottom:7px;">
               <thead>
                 <tr><th colspan="2">Present State</th><th>In</th><th colspan="2">Next State (Given)</th><th colspan="4" class="green-th">JK Excitation Inputs</th></tr>
                 <tr><th class="sub-th">A</th><th class="sub-th">B</th><th class="sub-th">x</th><th class="sub-th">A⁺</th><th class="sub-th">B⁺</th><th class="sub-th">J_A</th><th class="sub-th">K_A</th><th class="sub-th">J_B</th><th class="sub-th">K_B</th></tr>
@@ -1597,7 +1596,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
           <div class="section-content">
             <div class="grid-2" style="align-items:center;margin-bottom:6px;">
-              <table class="met-table tbl-ltr">
+              <table dir="ltr" class="met-table tbl-ltr">
                 <thead>
                   <tr><th colspan="3">Present</th><th colspan="3">Next</th><th colspan="3" class="green-th">T Inputs</th></tr>
                   <tr><th class="sub-th">A2</th><th class="sub-th">A1</th><th class="sub-th">A0</th><th class="sub-th">A2⁺</th><th class="sub-th">A1⁺</th><th class="sub-th">A0⁺</th><th class="sub-th">TA2</th><th class="sub-th">TA1</th><th class="sub-th">TA0</th></tr>
@@ -1679,7 +1678,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
           <div class="section-content">
             <div class="grid-2" style="align-items:center;margin-bottom:6px;">
-              <table class="met-table tbl-ltr">
+              <table dir="ltr" class="met-table tbl-ltr">
                 <thead>
                   <tr><th colspan="3">Present (مرتبة)</th><th colspan="3">Next (من المخطط)</th><th colspan="3" class="green-th">T Inputs</th></tr>
                   <tr><th class="sub-th">A2</th><th class="sub-th">A1</th><th class="sub-th">A0</th><th class="sub-th">A2⁺</th><th class="sub-th">A1⁺</th><th class="sub-th">A0⁺</th><th class="sub-th">TA2</th><th class="sub-th">TA1</th><th class="sub-th">TA0</th></tr>

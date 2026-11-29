@@ -82,7 +82,7 @@ body { font-family: var(--font-ar); background: var(--bg-canvas); color: var(--t
 .mistakes-card { background: var(--red-soft); border: 1.5px solid var(--red-border); border-right: 5px solid var(--red); border-radius: 12px; padding: 11px 14px; }
 .mistakes-title { font-weight: 900; font-size: 0.86rem; color: var(--red); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
 .mistakes-list { padding-right: 17px; font-size: 0.78rem; font-weight: 700; color: #7F1D1D; line-height: 1.62; }
-table.met-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
+table.met-table { direction: ltr; unicode-bidi: isolate; width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
 table.met-table th { background: var(--navy); color: #fff; padding: 5px 6px; font-weight: 800; }
 table.met-table th.green-th { background: var(--green); }
 table.met-table td { padding: 4px 6px; border-bottom: 1px solid #E2E8F0; font-weight: 600; }
@@ -470,7 +470,6 @@ body:not(.show-solutions) .solutions-only { display:none; }
 /* ============================================================
    PRINT — A4 portrait, exact colors, no split cards
    ============================================================ */
-@page { size:A4 portrait; margin:10mm; }
 @media print {
   html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { font-size:10.5pt; }
@@ -505,7 +504,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
   .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
   .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
-  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .trap-box, .mcq-grid, .ans-step, .kmap-card, .diagram-svg-wrap { break-inside:avoid !important; page-break-inside:avoid !important; }
   .solutions-only { display:none !important; }
   body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
   .quiz-solution { display:none !important; }
@@ -645,7 +644,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                 <div>
                   <span class="box-tag">مثال الشريحة 11 المحلول</span>
                   <p class="step-note" style="margin-bottom:6px;">إذا كانت التقنية تعرّف <span class="mono">3V–4V = Logic 1</span> و <span class="mono">0V–1V = Logic 0</span>، فما القيمة المنطقية لكل جهد؟</p>
-                  <table class="met-table">
+                  <table dir="ltr" class="met-table">
                     <thead>
                       <tr><th>الجهد (<span class="ltr">Voltage</span>)</th><th>القيمة المنطقية (<span class="ltr">Logic</span>)</th><th>السبب</th></tr>
                     </thead>
@@ -779,7 +778,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <p class="lead-explain">
               في أي <strong>نظام عددي موزون (<span class="ltr">Weighted Number System</span>)</strong> بأساس <span class="mono">r</span> (<span class="ltr">Base / Radix</span>)، تحمل كل خانة وزناً يساوي قوة للأساس: يسار الفاصلة <span class="mono">… r³, r², r¹, r⁰</span> ويمين الفاصلة <span class="mono">r⁻¹, r⁻², r⁻³ …</span>. في الثنائي: الخانة الواحدة <strong><span class="ltr">Bit</span></strong>، الـ 8 بتات <strong><span class="ltr">Byte</span></strong>، الـ 32 بت <strong><span class="ltr">Word</span></strong>، أقصى اليسار <strong><span class="ltr">MSB</span></strong> وأقصى اليمين <strong><span class="ltr">LSB</span></strong>.
             </p>
-            <table class="met-table">
+            <table dir="ltr" class="met-table">
               <thead>
                 <tr>
                   <th>النظام (<span class="ltr">System</span>)</th>
@@ -1127,7 +1126,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <div class="info-box sky">
                 <span class="box-tag blue">الأعداد الموقّعة: المتمم الأول والثاني (Slides 43–47)</span>
                 <p style="font-size:0.79rem; margin-bottom:5px;">في الأعداد الموقّعة: <strong><span class="ltr">MSB = 0</span></strong> يعني عدداً موجباً (يُخزَّن بصورته الحقيقية)، و <strong><span class="ltr">MSB = 1</span></strong> يعني عدداً سالباً (يُخزَّن بصورة المتمم).</p>
-                <table class="met-table">
+                <table dir="ltr" class="met-table">
                   <thead>
                     <tr><th>الخاصية</th><th><span class="ltr">1's Complement</span></th><th class="green-th"><span class="ltr">2's Complement</span></th></tr>
                   </thead>
@@ -1369,7 +1368,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
                     <strong><span class="ltr">Register</span>:</strong> مجموعة <span class="mono">n</span> خلايا تخزّن <span class="mono">n</span> بتات (<span class="mono">2ⁿ</span> حالة من <span class="mono">0</span> إلى <span class="mono">2ⁿ−1</span>؛ مثل سجل 3-bit يخزن 8 حالات <span class="mono">000..111</span>).
                   </p>
                 </div>
-                <table class="met-table">
+                <table dir="ltr" class="met-table">
                   <thead><tr><th>المستوى</th><th>عدد البوابات</th><th>أمثلة (Slide 62)</th></tr></thead>
                   <tbody>
                     <tr><td class="mono">SSI</td><td>&lt; 10 gates</td><td>بوابات مفردة (<span class="mono">7408</span>)</td></tr>
@@ -1426,7 +1425,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <ul class="exam-memory-list">
               <li><strong>فرق حاسم:</strong> <span class="ltr">BCD</span> شيفرة <strong>موزونة</strong> (4 بتات لكل خانة عشرية)، بينما <span class="ltr">Gray</span> شيفرة <strong>غير موزونة</strong> (تغير بت واحد فقط).</li>
               <li><strong>قاعدة <span class="ltr">BCD + 6</span>:</strong> أضف <span class="mono">0110</span> لكل مجموعة تجاوزت <span class="mono">9</span> أو ولّدت <span class="ltr">Carry-out</span> (حتى لو بدا الناتج <span class="mono">≤ 9</span> مثل <span class="mono">9+8=17→1 0001</span>!).</li>
-              <li><strong>عائلة <span class="mono">74XX</span>:</strong> شرائح <span class="ltr">TTL</span> تجارية (مثل <span class="mono">7408</span> لـ AND، <span class="mono">7404</span> لـ NOT).</li>
+              <li><strong>عائلة <span class="mono">74XX</span>:</strong> شرائح <span class="ltr">TTL</span> تجارية (مثل <span class="mono">7408</span> لـ AND، <span class="mono">7404</span> لـ NOT، <span class="mono">74S86</span> لـ XOR — Slide 61). البادئة <span class="mono">74</span> تحدد العائلة، والحرف <span class="mono">S</span> يحدد التقنية/السرعة.</li>
             </ul>
           </div>
           <div class="mistakes-card">

@@ -82,7 +82,7 @@ body { font-family: var(--font-ar); background: var(--bg-canvas); color: var(--t
 .mistakes-card { background: var(--red-soft); border: 1.5px solid var(--red-border); border-right: 5px solid var(--red); border-radius: 12px; padding: 11px 14px; }
 .mistakes-title { font-weight: 900; font-size: 0.86rem; color: var(--red); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
 .mistakes-list { padding-right: 17px; font-size: 0.78rem; font-weight: 700; color: #7F1D1D; line-height: 1.62; }
-table.met-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
+table.met-table { direction: ltr; unicode-bidi: isolate; width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
 table.met-table th { background: var(--navy); color: #fff; padding: 5px 6px; font-weight: 800; }
 table.met-table th.green-th { background: var(--green); }
 table.met-table td { padding: 4px 6px; border-bottom: 1px solid #E2E8F0; font-weight: 600; }
@@ -470,7 +470,6 @@ body:not(.show-solutions) .solutions-only { display:none; }
 /* ============================================================
    PRINT — A4 portrait, exact colors, no split cards
    ============================================================ */
-@page { size:A4 portrait; margin:10mm; }
 @media print {
   html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { font-size:10.5pt; }
@@ -505,7 +504,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
   .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
   .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
-  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .trap-box, .mcq-grid, .ans-step, .kmap-card, .diagram-svg-wrap { break-inside:avoid !important; page-break-inside:avoid !important; }
   .solutions-only { display:none !important; }
   body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
   .quiz-solution { display:none !important; }
@@ -597,7 +596,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <span class="sec-sub">Slide 2</span>
       </div>
       <div class="section-content">
-        <table class="met-table dense-table">
+        <table dir="ltr" class="met-table dense-table">
           <thead><tr><th style="width:9%;">الخطوة</th><th style="width:45%;">التعبير الناتج (Expression)</th><th>القاعدة المطبقة (Law / Rule Applied)</th></tr></thead>
           <tbody>
             <tr><td>1</td><td class="mono">(AB'C + AB'BD + A'B')C</td><td>التوزيع داخل الأقواس (Distributive Law)</td></tr>
@@ -1109,7 +1108,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <div class="grid-2" style="align-items:center;">
           <div>
             <p class="sm-text" style="margin-bottom:6px;">في شيفرة <strong>BCD</strong> توجد 6 تركيبات غير صالحة (<span class="mono">1010, 1011, 1100, 1101, 1110, 1111</span>) لا تحدث أبداً في المدخلات، فنضع لها الرمز <span class="mono" style="color:var(--amber);">X</span> ونستغلها كـ <span class="mono">1</span> عند الحاجة لتكبير المجموعات (أو <span class="mono">0</span> إن لم تلزم).</p>
-            <table class="met-table dense-table" style="margin-bottom:8px;">
+            <table dir="ltr" class="met-table dense-table" style="margin-bottom:8px;">
               <thead><tr><th>الوضع</th><th>المجموعات</th><th>المعادلة الناتجة</th></tr></thead>
               <tbody>
                 <tr><td><strong>بدون Don't Cares</strong></td><td>ثنائية (8,9) + مفردة (7)</td><td class="mono" style="color:var(--red);">Y = AB'C' + A'BCD</td></tr>
@@ -1178,7 +1177,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           </div>
         </div>
 
-        <table class="met-table dense-table" style="margin-bottom:8px;">
+        <table dir="ltr" class="met-table dense-table" style="margin-bottom:8px;">
           <thead>
             <tr><th>Digit</th><th class="mono">D C B A</th><th class="green-th mono">a</th><th class="mono">b</th><th class="mono">c</th><th class="mono">d</th><th class="mono">e</th><th class="mono">f</th><th class="mono">g</th><th>المقاطع المضيئة</th></tr>
           </thead>
@@ -1472,7 +1471,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
 
           </div>
         </div>
-        <table class="met-table dense-table" style="margin-top:8px;">
+        <table dir="ltr" class="met-table dense-table" style="margin-top:8px;">
           <thead><tr><th>البوابة المطلوبة</th><th>عدد بوابات NAND</th><th>عدد بوابات NOR</th><th>الأساس الرياضي (DeMorgan)</th></tr></thead>
           <tbody>
             <tr><td><strong>Inverter (NOT)</strong></td><td class="mono">1</td><td class="mono">1</td><td class="mono">(A·A)' = A'  |  (A+A)' = A'</td></tr>
@@ -1497,7 +1496,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="info-box green">
             <span class="box-tag green">XOR: X = A'B + AB' = A ⊕ B</span>
             <p class="sm-text">الخرج يكون <strong>HIGH (1)</strong> عندما <strong>يختلف</strong> المدخلان (<span class="ltr">disagree</span>). وتُسمى <strong>Odd Function</strong>.</p>
-            <table class="met-table dense-table" style="margin-top:5px;">
+            <table dir="ltr" class="met-table dense-table" style="margin-top:5px;">
               <thead><tr><th class="mono">A</th><th class="mono">B</th><th class="mono green-th">A ⊕ B</th></tr></thead>
               <tbody>
                 <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td></tr>
@@ -1510,7 +1509,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <div class="info-box sky">
             <span class="box-tag blue">XNOR: X = A'B' + AB = A ⊙ B</span>
             <p class="sm-text">الخرج يكون <strong>HIGH (1)</strong> عندما <strong>يتطابق</strong> المدخلان (<span class="ltr">agree</span>). وتُستخدم كمقارن تساوٍ.</p>
-            <table class="met-table dense-table" style="margin-top:5px;">
+            <table dir="ltr" class="met-table dense-table" style="margin-top:5px;">
               <thead><tr><th class="mono">A</th><th class="mono">B</th><th class="mono">A ⊙ B</th></tr></thead>
               <tbody>
                 <tr class="hi-row"><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr>
@@ -1555,7 +1554,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
               <p class="sm-text" style="margin-top:4px;">بوابة XOR متعددة المداخل هي <strong>دالة فردية (Odd Parity)</strong>؛ أي يكون الخرج <span class="mono">1</span> <strong>فقط عندما يكون عدد الآحاد فردياً</strong> (<span class="mono">1</span> أو <span class="mono">3</span>):</p>
               <div class="mono" style="font-size:0.8rem; color:#DC2626; margin-top:4px;">011 → 0 (وليس 1!) | 101 → 0 | 110 → 0 | 111 → 1 (وليس 0!)</div>
             </div>
-            <table class="met-table dense-table">
+            <table dir="ltr" class="met-table dense-table">
               <thead><tr><th class="mono">A B C</th><th style="background:#DC2626;">جدول Slide 15 (خطأ ❌)</th><th class="green-th">الصحيح A⊕B⊕C ✓</th></tr></thead>
               <tbody>
                 <tr><td class="mono">0 0 0 / 0 0 1</td><td class="mono">0 / 1</td><td class="mono">0 / 1</td></tr>
@@ -1617,7 +1616,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <span class="sec-sub">Slide 19</span>
         </div>
         <div class="section-content" style="padding:8px 10px;">
-          <table class="met-table dense-table">
+          <table dir="ltr" class="met-table dense-table">
             <thead><tr><th>Letter</th><th class="mono">H₃ H₂ H₁ H₀</th><th class="mono green-th">a</th><th class="mono green-th">b</th><th class="mono green-th">c</th><th class="mono">d</th><th class="mono">e</th><th class="mono">f</th><th class="mono">g</th></tr></thead>
             <tbody>
               <tr><td><strong>A</strong></td><td class="mono">1 0 1 0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td></tr>
@@ -1791,7 +1790,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <span class="sec-sub">Slides 21 &amp; 23</span>
         </div>
         <div class="section-content">
-          <table class="met-table dense-table" style="margin-bottom:6px;">
+          <table dir="ltr" class="met-table dense-table" style="margin-bottom:6px;">
             <thead><tr><th>المقطع</th><th>المعادلة المبسطة (Active-LOW OFF)</th></tr></thead>
             <tbody>
               <tr><td class="mono">d</td><td class="mono">H₂'H₁H₀' + H₂H₁H₀</td></tr>

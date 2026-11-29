@@ -82,7 +82,7 @@ body { font-family: var(--font-ar); background: var(--bg-canvas); color: var(--t
 .mistakes-card { background: var(--red-soft); border: 1.5px solid var(--red-border); border-right: 5px solid var(--red); border-radius: 12px; padding: 11px 14px; }
 .mistakes-title { font-weight: 900; font-size: 0.86rem; color: var(--red); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
 .mistakes-list { padding-right: 17px; font-size: 0.78rem; font-weight: 700; color: #7F1D1D; line-height: 1.62; }
-table.met-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
+table.met-table { direction: ltr; unicode-bidi: isolate; width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
 table.met-table th { background: var(--navy); color: #fff; padding: 5px 6px; font-weight: 800; }
 table.met-table th.green-th { background: var(--green); }
 table.met-table td { padding: 4px 6px; border-bottom: 1px solid #E2E8F0; font-weight: 600; }
@@ -470,7 +470,6 @@ body:not(.show-solutions) .solutions-only { display:none; }
 /* ============================================================
    PRINT — A4 portrait, exact colors, no split cards
    ============================================================ */
-@page { size:A4 portrait; margin:10mm; }
 @media print {
   html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { font-size:10.5pt; }
@@ -505,7 +504,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
   .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
   .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
-  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .trap-box, .mcq-grid, .ans-step, .kmap-card, .diagram-svg-wrap { break-inside:avoid !important; page-break-inside:avoid !important; }
   .solutions-only { display:none !important; }
   body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
   .quiz-solution { display:none !important; }
@@ -731,7 +730,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
       <span class="sec-sub">Identity, Null, Idempotent, Complement &amp; Involution</span>
     </div>
     <div class="section-content">
-      <table class="met-table">
+      <table dir="ltr" class="met-table">
         <thead>
           <tr>
             <th>#</th><th>القاعدة (OR / NOT)</th><th>التفسير المنطقي</th>
@@ -845,7 +844,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div><span class="mono">              = A·1 + AB + BC = A(1 + B) + BC</span> <span class="rule-ref">Rule 2 + Factoring</span></div>
             <div><span class="mono">              = A·1 + BC = <strong>A + BC</strong></span> <span class="rule-ref">Rules 2 &amp; 4</span></div>
           </div>
-          <table class="met-table compact-tbl">
+          <table dir="ltr" class="met-table compact-tbl">
             <thead><tr><th>A</th><th>B</th><th>C</th><th>A+B</th><th>A+C</th><th>(A+B)(A+C)</th><th>A+BC</th></tr></thead>
             <tbody>
               <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -931,7 +930,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   <text x="339" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#138530">A'+B'</text>
   <text x="280" y="77" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2545">Negative-OR</text>
 </svg>
-          <table class="met-table compact-tbl" style="margin-top:6px;">
+          <table dir="ltr" class="met-table compact-tbl" style="margin-top:6px;">
             <thead><tr><th>A</th><th>B</th><th><span class="ov">AB</span> (NAND)</th><th><span class="ov">A</span>+<span class="ov">B</span> (Neg-OR)</th></tr></thead>
             <tbody>
               <tr class="hi-row"><td>0</td><td>0</td><td>1</td><td>1</td></tr>
@@ -974,7 +973,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   <text x="339" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#138530">A'·B'</text>
   <text x="280" y="77" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0B2545">Negative-AND</text>
 </svg>
-          <table class="met-table compact-tbl" style="margin-top:6px;">
+          <table dir="ltr" class="met-table compact-tbl" style="margin-top:6px;">
             <thead><tr><th>A</th><th>B</th><th><span class="ov">A+B</span> (NOR)</th><th><span class="ov">A</span>·<span class="ov">B</span> (Neg-AND)</th></tr></thead>
             <tbody>
               <tr class="hi-row"><td>0</td><td>0</td><td>1</td><td>1</td></tr>
@@ -1118,7 +1117,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   <text x="266" y="32" font-size="11" font-weight="800" fill="#DC2626">F1</text>
 </svg>
         </div>
-        <table class="met-table compact-tbl">
+        <table dir="ltr" class="met-table compact-tbl">
           <thead><tr><th>x</th><th>y</th><th>z</th><th>F₁</th></tr></thead>
           <tbody>
             <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -1270,11 +1269,11 @@ body:not(.show-solutions) .solutions-only { display:none; }
         </div>
 
         <div class="grid-2" style="gap:6px;">
-          <table class="met-table tiny-tbl">
+          <table dir="ltr" class="met-table tiny-tbl">
             <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>CD</th><th>B+CD</th><th>F</th></tr></thead>
             <tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td><strong>0</strong></td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td><strong>0</strong></td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><strong>0</strong></td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td></tr></tbody>
           </table>
-          <table class="met-table tiny-tbl">
+          <table dir="ltr" class="met-table tiny-tbl">
             <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>CD</th><th>B+CD</th><th>F</th></tr></thead>
             <tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr class="hi-row"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>1</strong></td></tr><tr class="hi-row"><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td><strong>1</strong></td></tr><tr class="hi-row"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td><strong>1</strong></td></tr><tr class="hi-row"><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><strong>1</strong></td></tr><tr class="hi-row"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><strong>1</strong></td></tr></tbody>
           </table>
@@ -1490,7 +1489,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   <text x="305" y="55" font-size="10.5" font-weight="800" fill="#0B2545">F</text>
 </svg>
         </div>
-        <table class="met-table tiny-tbl">
+        <table dir="ltr" class="met-table tiny-tbl">
           <thead><tr><th>A</th><th>B</th><th>C</th><th><span class="ov">A</span>B</th><th>A+C</th><th>F = <span class="ov">A</span>B ⊕ (A+C)</th></tr></thead>
           <tbody>
             <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>

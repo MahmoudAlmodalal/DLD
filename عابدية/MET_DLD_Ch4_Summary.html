@@ -82,7 +82,7 @@ body { font-family: var(--font-ar); background: var(--bg-canvas); color: var(--t
 .mistakes-card { background: var(--red-soft); border: 1.5px solid var(--red-border); border-right: 5px solid var(--red); border-radius: 12px; padding: 11px 14px; }
 .mistakes-title { font-weight: 900; font-size: 0.86rem; color: var(--red); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
 .mistakes-list { padding-right: 17px; font-size: 0.78rem; font-weight: 700; color: #7F1D1D; line-height: 1.62; }
-table.met-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
+table.met-table { direction: ltr; unicode-bidi: isolate; width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: center; border-radius: 8px; overflow: hidden; }
 table.met-table th { background: var(--navy); color: #fff; padding: 5px 6px; font-weight: 800; }
 table.met-table th.green-th { background: var(--green); }
 table.met-table td { padding: 4px 6px; border-bottom: 1px solid #E2E8F0; font-weight: 600; }
@@ -470,7 +470,6 @@ body:not(.show-solutions) .solutions-only { display:none; }
 /* ============================================================
    PRINT — A4 portrait, exact colors, no split cards
    ============================================================ */
-@page { size:A4 portrait; margin:10mm; }
 @media print {
   html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { font-size:10.5pt; }
@@ -505,7 +504,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
   .page-header, .page-footer { break-inside:avoid; page-break-inside:avoid; }
   .section-block, .exam-footer-grid, .quiz-card, .info-box, .example-card, .gate-card,
   .qr-banner, .ans-card, table, svg, .chapter-banner, .u-head, .lab-card, .cheat-card,
-  .trap-box, .mcq-grid, .ans-step { break-inside:avoid !important; page-break-inside:avoid !important; }
+  .trap-box, .mcq-grid, .ans-step, .kmap-card, .diagram-svg-wrap { break-inside:avoid !important; page-break-inside:avoid !important; }
   .solutions-only { display:none !important; }
   body.mode-answers .solutions-only, body.show-solutions .solutions-only { display:block !important; }
   .quiz-solution { display:none !important; }
@@ -645,7 +644,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             </div>
           </div>
           <div>
-            <table class="met-table mono">
+            <table dir="ltr" class="met-table mono">
               <thead>
                 <tr><th>A</th><th>B</th><th>C</th><th class="green-th">F₂</th><th>F₂'</th><th>T₁</th><th>T₂</th><th>T₃</th><th class="green-th">F₁</th></tr>
               </thead>
@@ -799,7 +798,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
       <div class="section-content">
         <div class="grid-2" style="margin-bottom:8px;">
           <div>
-            <table class="met-table mono">
+            <table dir="ltr" class="met-table mono">
               <thead>
                 <tr><th>Dec</th><th>A</th><th>B</th><th>C</th><th>D</th><th class="green-th">w</th><th class="green-th">x</th><th class="green-th">y</th><th class="green-th">z</th></tr>
               </thead>
@@ -982,7 +981,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <span class="sec-sub">3 Inputs → 8 Rows</span>
         </div>
         <div class="section-content">
-          <table class="met-table mono" style="margin-bottom:6px;">
+          <table dir="ltr" class="met-table mono" style="margin-bottom:6px;">
             <thead><tr><th>L_max</th><th>L_min</th><th>F_inlet</th><th class="green-th">V_inlet</th><th>الحالة</th></tr></thead>
             <tbody>
               <tr class="hi-row"><td>0</td><td>0</td><td>0</td><td>1</td><td>تحت الأدنى (ابدأ تعبئة)</td></tr>
@@ -1005,7 +1004,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
           <span class="sec-sub">4 Inputs → 16 Rows (Condensed)</span>
         </div>
         <div class="section-content">
-          <table class="met-table mono" style="margin-bottom:6px;">
+          <table dir="ltr" class="met-table mono" style="margin-bottom:6px;">
             <thead><tr><th>L_max</th><th>L_min</th><th>F_inlet</th><th>T</th><th class="green-th">V_outlet</th><th>الحالة</th></tr></thead>
             <tbody>
               <tr><td>0</td><td>0</td><td>0/1</td><td>0/1</td><td>0</td><td>تحت الأدنى (4 صفوف = 0)</td></tr>
@@ -1118,7 +1117,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             <div class="mono" style="font-size:0.76rem;">Σ = (A ⊕ B) ⊕ C_in<br>C_out = AB + (A ⊕ B)C_in</div>
             <div style="font-size:0.74rem;margin-top:3px;">يُبنى من <strong>2 Half Adders + بوابة OR واحدة</strong>.</div>
           </div>
-          <table class="met-table mono">
+          <table dir="ltr" class="met-table mono">
             <thead><tr><th>C_in</th><th>A</th><th>B</th><th class="green-th">Σ (Sum)</th><th class="green-th">C_out</th></tr></thead>
             <tbody>
               <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -1142,7 +1141,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <div class="section-content">
           <div class="info-box amber" style="margin-bottom:7px;">
             <span class="box-tag amber">مثال محلول (Slide 15): جمع A = 1100 و B = 1100 مع C₀ = 0</span>
-            <table class="met-table mono" style="margin-top:5px;">
+            <table dir="ltr" class="met-table mono" style="margin-top:5px;">
               <thead><tr><th>المرحلة n</th><th>Aₙ</th><th>Bₙ</th><th>Cₙ₋₁</th><th class="green-th">Σₙ</th><th class="green-th">Cₙ</th></tr></thead>
               <tbody>
                 <tr><td>n = 1 (LSB)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -1421,7 +1420,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
             • <strong>Active-LOW</strong> (بوابة NAND): يخرج <span class="mono">0</span> عند تحقق التوليفة.<br>
             • <strong>أسئلة Slide 20:</strong> لفك <span class="mono">1011</span> بـ Active-HIGH نستخدم <span class="mono">X = A₃A₂'A₁A₀</span>. وإذا كان مخرج الدائرة المعطاة = 1 فإن المداخل هي <span class="mono">A₃A₂A₁A₀ = 1010</span>.
           </div>
-          <table class="met-table mono" style="margin-bottom:6px;">
+          <table dir="ltr" class="met-table mono" style="margin-bottom:6px;">
             <thead><tr><th>E</th><th>A₁</th><th>A₀</th><th class="green-th">Y₃</th><th class="green-th">Y₂</th><th class="green-th">Y₁</th><th class="green-th">Y₀</th></tr></thead>
             <tbody>
               <tr><td>0</td><td>X</td><td>X</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
@@ -1773,7 +1772,7 @@ body:not(.show-solutions) .solutions-only { display:none; }
         <span class="sec-sub">State Decoder + Light Outputs (MR,MY,MG,SR,SY,SG) + Triggers</span>
       </div>
       <div class="section-content">
-        <table class="met-table mono" style="margin-bottom:7px;">
+        <table dir="ltr" class="met-table mono" style="margin-bottom:7px;">
           <thead>
             <tr><th>S₁</th><th>S₀</th><th>SO₁</th><th>SO₂</th><th>SO₃</th><th>SO₄</th><th class="green-th">MR</th><th class="green-th">MY</th><th class="green-th">MG</th><th class="green-th">SR</th><th class="green-th">SY</th><th class="green-th">SG</th><th>LONG</th><th>SHORT</th></tr>
           </thead>
